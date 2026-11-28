@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4d3185"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Мяобанк — Фікс</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4d3185"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Мяобанк — Фікс</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--p:#4d3185;--p2:#6a4bb0;--bg:#f3effb;--tx:#22163f;--card:#fff;--mut:#7b6fa0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1230;--tx:#efe9ff;--card:#2a1f4a;--mut:#a79bd0}}
@@ -168,12 +169,247 @@ body{background:var(--bg)}#sky{position:fixed;inset:0;overflow:hidden;z-index:0;
 @keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
 #app #wc.sit{width:143px;height:140px}
 #app #wc.sit #wcf{animation:none}
+
+html,body{overflow-x:hidden;max-width:100%}
+#app{overflow-x:clip;overflow-y:visible;width:100%}
+#cp,.drawer{max-width:100%}
+@media (min-width:700px){
+#app{max-width:480px;box-shadow:0 0 0 1px #ffffff14,0 10px 60px #0008;background:linear-gradient(180deg,#ffffff06,#0000 30%)}
+body{background:var(--bg)}
+.top{box-shadow:none;clip-path:none}
+.top .ib{margin-left:0}
+.ver{left:max(10px,calc(50% - 480px/2 - 140px))}
+.sheet,#ov .sheet{max-width:480px}
+}
+
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;display:flex;justify-content:space-around;align-items:center;gap:6px;background:var(--card);border-radius:22px 22px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0003;z-index:4}
+.tabbar button{height:44px;min-width:52px;border:0;border-radius:14px;background:transparent;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;padding:0 14px;font:inherit;font-weight:800;font-size:13.5px;transition:background .25s,color .25s}
+.tabbar button svg{width:22px;height:22px;display:block;flex:none}
+.tabbar button span{display:none;white-space:nowrap}
+.tabbar button.on{background:var(--p);color:#fff}
+.tabbar button.on span{display:inline}
+body:has(.tabbar) .ver{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body:has(.tabbar) #app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (min-width:700px){.tabbar{max-width:480px}body:has(.tabbar) .ver{bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
+.atile{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;cursor:pointer;box-shadow:0 4px 14px #4d318514;overflow:hidden;transition:transform .15s}
+.atile:active{transform:scale(.98)}
+.atile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ac)}
+.atile .aic{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px var(--acs)}
+.atile .aic svg{width:25px;height:25px;display:block}
+.atile .att{flex:1;min-width:0;padding-right:22px}
+.atile .att b{display:block;font-size:15px;color:var(--tx)}
+.atile .att small{color:var(--mut);font-size:12.5px}
+.atile .alk{position:absolute;top:9px;right:10px;width:22px;height:22px;border-radius:50%;background:#8883;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.atile .alk svg{width:12px;height:12px;display:block}
+.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sitem{background:var(--card);border-radius:14px;padding:20px 10px;text-align:center;opacity:.55}
+.sitem .six{font-size:26px;margin-bottom:6px}
+.sitem small{display:block;color:var(--mut);font-size:11px;margin-top:4px}
+.shopmsg{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.5}
+/* v1.1.3 */
+.top:has(.achb) b{margin-right:0}
+.achb{position:relative;width:36px;height:36px;flex:none;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-right:2px}
+.achb svg{width:20px;height:20px;display:block}
+.achn{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:#afcb1f;color:#2a2a00;font:800 10.5px/17px Nunito,system-ui,sans-serif;font-style:normal;padding:0 4px;text-align:center}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin:10px 0 6px}
+.ach{text-align:center;cursor:pointer}
+.ach small{display:block;font-size:11.5px;line-height:1.25;margin-top:6px;color:var(--mut);font-weight:700}
+.ach.on small{color:var(--tx)}
+.ac{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#8883;display:flex;align-items:center;justify-content:center;font-size:30px;filter:grayscale(.2);box-shadow:inset 0 0 0 3px #fff3}
+.ach:not(.on) .ac{font-size:22px;opacity:.75}
+.ach.on .ac{box-shadow:0 4px 14px #0003,inset 0 0 0 3px #fff6}
+.ac.big{width:96px;height:96px;font-size:44px}
+#achpop{position:fixed;left:50%;top:12px;transform:translateX(-50%);width:min(92%,400px);display:flex;align-items:center;gap:12px;background:#fff;color:#22163f;border-radius:18px;padding:10px 14px;box-shadow:0 10px 30px #0005;z-index:80;animation:apin .45s cubic-bezier(.2,.8,.2,1)}
+#achpop.out{transition:opacity .4s,transform .4s;opacity:0;transform:translate(-50%,-20px)}
+#achpop .apc{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+#achpop small{display:block;color:#7b6fa0;font-size:12px}
+#achpop b{font-size:16px}
+@keyframes apin{from{opacity:0;transform:translate(-50%,-30px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+#scam{position:fixed;left:50%;top:12px;transform:translateX(-50%);width:min(94%,410px);background:#fff;color:#22163f;border-radius:18px;padding:12px 14px 14px;box-shadow:0 12px 36px #0006;z-index:90;animation:apin .5s cubic-bezier(.2,.8,.2,1)}
+#scam .sh{display:flex;align-items:center;gap:8px;font-size:13.5px}
+#scam .sh b{flex:1}
+#scam .sh small{color:#8a83a3}
+#scam .si{width:28px;height:28px;border-radius:8px;background:#4d3185;display:flex;align-items:center;justify-content:center;font-size:15px}
+#scam p{margin:8px 0 10px;font-size:14.5px;line-height:1.4}
+#scam input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:11px;border:1px solid #cfc6e6;font-size:15px;background:#f6f3fc;color:#22163f}
+#scam .sb{display:flex;gap:8px}
+#scam .sb .btn{flex:1;font-size:14.5px;padding:11px 6px}
+#scam .sb .btn.s{background:#fff;color:#d33;border:1.5px solid #d33}
+.back{color:var(--p2,#6a4bb0);font-weight:800;cursor:pointer;margin-bottom:10px;display:inline-block}
+.kbal{background:var(--card);border-radius:14px;padding:11px 14px;margin-bottom:12px;color:var(--mut)}
+.kbal b{color:var(--tx)}
+.kit{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px #4d318514}
+.kph{width:92px;height:70px;flex:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 70%,#afcb1f33,transparent 70%);border-radius:14px}
+.kimg{max-width:100%;max-height:100%;display:block}
+.kimg.cosmic{animation:cosm 4s linear infinite}
+@keyframes cosm{0%{filter:hue-rotate(0) saturate(1.6) brightness(1.2) drop-shadow(0 0 5px #8af)}100%{filter:hue-rotate(360deg) saturate(1.6) brightness(1.2) drop-shadow(0 0 5px #8af)}}
+.kin{flex:1;min-width:0}
+.kin>b{display:block;font-size:15px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kam{font-weight:800;font-size:17px;color:var(--tx);margin:2px 0 4px}
+.kam span{font-size:12.5px;color:var(--mut);font-weight:600}
+.kbar{height:8px;border-radius:5px;background:#8883;overflow:hidden;margin-bottom:8px}
+.kbar i{display:block;height:100%;background:linear-gradient(90deg,#afcb1f,#7fb800);border-radius:5px}
+.kbt{display:flex;gap:6px}
+.kbt button{flex:1;border:0;border-radius:10px;padding:8px 4px;background:var(--p);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.kbt button:nth-child(2){background:#8882;color:var(--tx)}
+.kbt .kset{flex:none;width:36px;background:#8882;color:var(--tx)}
+.knew{border:2px dashed #8a83a366;border-radius:18px;padding:16px;text-align:center;color:var(--mut);font-weight:800;cursor:pointer}
+.knew span{font-size:22px;margin-right:6px;color:var(--p)}
+.knew small{display:block;font-weight:600;margin-top:2px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.sk{text-align:center;cursor:pointer;border-radius:14px;padding:6px 2px;border:2px solid transparent}
+.sk.on{border-color:var(--p);background:#4d318514}
+.skc{width:70px;height:70px;margin:0 auto;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;box-shadow:inset 0 0 0 1px #8a83a333}
+.sk small{display:block;font-weight:800;font-size:12px;color:var(--tx);margin-top:4px}
+.sk i{display:block;font-style:normal;font-size:10.5px;font-weight:700}
+.wbox{background:var(--card);border-radius:18px;padding:14px}
+.wbox input{margin-bottom:4px}
+.whint{color:var(--mut);font-size:13px;margin-bottom:2px}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+.wrow small{display:block;color:var(--mut);font-size:11.5px}
+.wrow>span{text-align:right;font-weight:700;font-size:12.5px;max-width:45%}
+.atile .aar{font-size:26px;color:var(--mut);flex:none;line-height:1}
+.wn{background:#d33;color:#fff;border-radius:9px;padding:0 7px;font-size:12px;margin-left:4px}
+/* v1.1.4 */
+.kph{position:relative}
+.kitem{position:absolute;left:-6px;bottom:-6px;width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0003;font-size:24px;filter:drop-shadow(0 3px 4px #0004);animation:kbob 2.4s ease-in-out infinite}
+@keyframes kbob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.kph.big{width:170px;height:120px;margin:6px auto 4px}
+.kph.big .kitem{width:62px;height:62px;font-size:38px;left:0}
+.kdh{margin:18px 0 8px;font-size:15px}
+.kdone{background:linear-gradient(135deg,#afcb1f22,var(--card) 60%)}
+.kgot{color:#2fa36b;font-size:14px}
+.kcur{display:flex;gap:8px;margin:2px 0 4px}
+.kcur button{flex:1;border:1.5px solid var(--p);background:transparent;color:var(--p);border-radius:20px;padding:8px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.kcur button.on{background:var(--p);color:#fff}
+.sk.lk .kimg{filter:brightness(0) opacity(.28)!important;animation:none}
+.skc{position:relative}
+.skl{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 2px 6px #0003}
+.sk.lk small{color:var(--mut)}
+.arew{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:6px 12px;font-weight:700;font-size:13.5px}
+.arew .kimg{width:52px}
+.kimg.sad{filter:grayscale(.4) brightness(.9)}
+body:has(#achpop) #toast{top:92px}
+/* v1.1.5 */
+.ash{font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 0 2px}
+.ac{position:relative}
+.ac.lost{background:#d332!important;color:#d33;font-size:24px}
+.alv{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;color:#fff;font:900 12px/22px Nunito,system-ui,sans-serif;font-style:normal;border:2px solid var(--bg,#fff);text-align:center}
+.ac.big .alv{width:30px;height:30px;line-height:30px;font-size:15px}
+.aprog{height:10px;border-radius:6px;background:#8883;overflow:hidden;margin:10px 20px 0}
+.aprog i{display:block;height:100%;background:linear-gradient(90deg,#afcb1f,#7fb800)}
+.atiers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.atiers span{border:2px solid;border-radius:14px;padding:2px 10px;font-weight:800;font-size:13px}
+.arow{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #8a83a322}
+.arow small{display:block;color:var(--mut);font-size:12.5px}
+.ac.sm{width:38px;height:38px;font-size:18px;flex:none;margin:0}
+.asec{font-style:normal;font-size:11px;font-weight:800;background:#7a4fd0;color:#fff;border-radius:8px;padding:1px 7px}
+.rate{text-align:center;color:var(--mut);font-size:13.5px;margin:10px 16px 0}
+.rate b{color:var(--tx)}
+.fsrch input{margin:0 0 6px}
+.frh{margin:16px 0 8px;font-size:15px;font-weight:900;color:var(--tx)}
+.frow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:9px 10px;margin-bottom:8px}
+.fcard .frow{margin:0;box-shadow:none;padding:0 0 6px;background:none}
+.fav{width:40px;height:40px;border-radius:50%;background:#7a4fd0;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.fav img{width:100%;height:100%;object-fit:cover}
+.fnm{flex:1;min-width:0;font-weight:800;font-size:14.5px;color:var(--tx)}
+.fnk{color:var(--mut);font-weight:600}
+.fmut{display:block;color:#2fa36b;font-weight:700;font-size:12px}
+.fstar{border:0;background:none;font-size:28px;line-height:1;color:#c9bde8;cursor:pointer;padding:0 4px}
+.fstar.on{color:#f2c230;text-shadow:0 2px 6px #f2c23066}
+.fcard{background:var(--card);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px #4d318514}
+.fkit{display:flex;align-items:center;gap:10px;padding:8px 0 0;border-top:1px solid #8a83a322}
+.fkit .kin b{font-size:13.5px}
+.fkit .kin small{display:block;color:var(--mut);font-size:12px}
+.fkit .kbar{margin:4px 0 2px}
+.kph.sm{width:64px;height:48px}
+.fhelp{border:0;border-radius:12px;background:#e0558f;color:#fff;font:inherit;font-weight:800;font-size:13px;padding:9px 10px;cursor:pointer;flex:none}
+.fempty{color:var(--mut);font-size:13.5px;padding:6px 2px}
+.fempty.sm{font-size:12.5px;padding:6px 0 0}
+/* v1.1.6 */
+.wt{animation:wf .6s ease both!important}
+.wb{animation:wf .6s ease .3s both!important}
+.rate{line-height:1.6}
+.rate .rk{font-size:13px}
+.rate .fx{display:inline-flex;vertical-align:-2px}
+.sheet.achs{height:88%;max-height:88%;display:flex;flex-direction:column;overscroll-behavior:contain}
+.avh{display:flex;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--bg);margin:-18px -18px 6px;padding:14px 16px 10px;z-index:3}
+.avh b{font-size:20px;flex:1}
+.avh span{color:var(--mut);font-weight:700;flex:1}
+.avh b+span{flex:none}
+.avx,.avbk{width:36px;height:36px;border-radius:50%;border:0;background:#8882;color:var(--tx);font-size:18px;font-weight:900;cursor:pointer;flex:none;line-height:1}
+.avbk{font-size:24px}
+.avstat{width:100%;border:0;border-radius:14px;padding:13px;margin:2px 0 4px;background:linear-gradient(135deg,#4d3185,#7a52c4);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.ach{position:relative}
+.anew{position:absolute;top:-2px;left:calc(50% + 18px);min-width:20px;height:20px;border-radius:10px;background:#e53935;color:#fff;font:900 11.5px/20px Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 2px 6px #0004}
+.avbody{flex:1;display:flex;align-items:center;gap:6px;user-select:none;-webkit-user-select:none}
+.avbody.inR .avc{animation:avR .3s ease}.avbody.inL .avc{animation:avL .3s ease}
+@keyframes avR{from{opacity:0;transform:translateX(40px)}}@keyframes avL{from{opacity:0;transform:translateX(-40px)}}
+.avc{flex:1;text-align:center;min-width:0}
+.avc h2{font-size:26px;margin:16px 0 8px;line-height:1.2}
+.avd{font-size:18px;line-height:1.45;color:var(--tx);opacity:.85;margin:0 0 12px}
+.avsm{color:var(--mut);margin-top:6px;font-size:15px}
+.avok{color:#2fa36b;font-weight:800;font-size:16px}
+.avbad{color:#d33;font-weight:800;font-size:16px}
+.ac.huge{width:140px;height:140px;font-size:66px;margin:6px auto 0}
+.ac.huge .alv{width:38px;height:38px;line-height:38px;font-size:18px}
+.avar{width:34px;height:60px;border:0;border-radius:12px;background:#8881;color:var(--mut);font-size:30px;cursor:pointer;flex:none}
+.avhint{text-align:center;color:var(--mut);font-size:12px;margin:6px 0 0}
+.avpct{color:var(--mut);margin:8px 10px}.avpct b{color:var(--tx);font-size:20px}
+.avwho{text-align:left;margin-top:10px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #8a83a322;cursor:pointer}
+.sin{flex:1;min-width:0}.sin b{font-size:14.5px;display:block;margin-bottom:4px}
+.aprog.sm{height:7px;margin:0}
+.spct{text-align:right;font-weight:900;font-size:16px;min-width:52px}.spct small{display:block;font-weight:600;font-size:11px;color:var(--mut)}
+.asep{height:1px;background:#8a83a344;margin:18px 6px 16px}
+.atile .wn{margin-right:4px}
+.scst{display:flex;gap:8px;margin:0 0 12px}
+.scst>div{flex:1;background:var(--card);border-radius:14px;padding:10px 6px;text-align:center}
+.scst b{display:block;font-size:20px;color:var(--tx)}.scst small{color:var(--mut);font-size:11.5px;line-height:1.2;display:block}
+.scrule{background:#d3315f1a;border:1.5px solid #d3315f55;border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:14.5px}
+.sccard{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px}
+.sci{width:44px;height:44px;border-radius:50%;background:#8882;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.sccard p{margin:4px 0;font-size:13.5px;line-height:1.4}
+.scm{font-style:italic;color:var(--mut)}
+.scok{color:#2fa36b;font-weight:800}
+.ordu{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.ordu>small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:4px}
+.ordi{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid #8a83a322;font-size:14px}
+.ordi>span{flex:1}.ordi small{color:var(--mut);display:block;font-size:11.5px}
+.ob{border:0;border-radius:10px;padding:7px 10px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;background:#8882;color:var(--tx)}
+.ob.ok{background:#2fa36b;color:#fff}.ob.no{background:#fff;color:#d33;border:1.5px solid #d33}
+.exr{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.exr small{display:block;color:var(--mut);font-size:12px}
+.chk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:0;flex:none;accent-color:#7a4fd0}
+.chk span{flex:1;font-weight:700;font-size:14px}.chk small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.bgch{display:flex;gap:8px;margin-bottom:10px}
+.bgch button{flex:1;border:2px solid #8a83a344;border-radius:14px;background:var(--card);padding:10px 4px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--tx)}
+.bgch button span{display:block;font-size:26px}.bgch button small{display:block;color:var(--mut);font-weight:600}
+.bgch button.on{border-color:#7a4fd0;background:#7a4fd01a}
+.bgp{display:flex;align-items:center;gap:8px;background:#2fa36b1f;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700;font-size:14px}
+.bgp button{margin-left:auto;border:0;border-radius:10px;background:#d33;color:#fff;font:inherit;font-weight:800;padding:7px 10px;cursor:pointer}
+.auth.rg{padding-top:7vh}
+.rg h2{text-align:center;margin:18px 0 14px}
+.rgp{height:6px;border-radius:4px;background:#ffffff33;overflow:hidden}.rgp i{display:block;height:100%;background:#afcb1f;transition:width .3s}
+.rgs{text-align:center;font-size:12.5px;opacity:.8;margin-top:6px}
+.rnote{text-align:center;font-size:13.5px;opacity:.85;margin:10px 6px 4px}
+.whs{position:relative}
+.whsel{position:absolute;left:0;right:0;top:40px;height:40px;border-radius:10px;background:#afcb1f33;border:1.5px solid #afcb1f88;pointer-events:none;z-index:1}
+.wi{opacity:.45;transition:opacity .15s,transform .15s;cursor:pointer}
+.wi.on{opacity:1;transform:scale(1.08)}
+.syspick{display:flex;gap:12px;margin:6px 0 10px}
+.sysc{flex:1;aspect-ratio:1.586;border-radius:16px;background:linear-gradient(135deg,#afcb1f,#8fae0f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:3px solid transparent;box-shadow:0 6px 16px #0003;color:#1f2a00}
+.sysc.on{border-color:#fff;box-shadow:0 0 0 3px #7a4fd0,0 6px 16px #0003}
+.sysc small{font-weight:800;font-size:12px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
 </style></head><body>
-<div id="app"></div><div class="ver">v1.1.0</div>
+<div id="app"></div><div class="ver">v1.1.9</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
 const FBCFG={apiKey:"AIzaSyBHkE6SLI_T8JwLeN0oWc6KjFmkPCB22w0",authDomain:"bank-fiks.firebaseapp.com",projectId:"bank-fiks",storageBucket:"bank-fiks.firebasestorage.app",messagingSenderId:"381304976464",appId:"1:381304976464:web:b8ba564953064097cd0d55"};
 async function fbInit(){firebase.initializeApp(FBCFG);return firebase.firestore()}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
 
 const R=14,$=s=>document.querySelector(s),app=$('#app');
 let DB,me=null,ci=0,st=0,ADM=false,realMe=null,tmOn=false,tm=null,ct=null,dbh=null,last={},pt=null,ready=false,rem={};
@@ -187,7 +423,7 @@ const rnd=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
 const allNums=()=>DB.users.flatMap(u=>u.cards.map(c=>c.num)).concat(['2512152025121520','2512152025126209','2512152025126223']);
 function newCard(sys){let n;do{n='25121520'+rnd(8)}while(allNums().includes(n));return{num:n,cvv:rnd(3),sys,bal:0,ops:[]}}
 const spc=n=>n.replace(/(\d{4})/g,'$1 ').trim();
-const now=()=>new Date().toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const now=()=>kNowStr();
 const uname=u=>(u.name+' '+u.surname).trim();
 const card=()=>me.cards[ci]||me.cards[0];
 
@@ -210,11 +446,11 @@ DB.users.push(u);me=u;ci=0;sv();home()}
 function login(){app.innerHTML=`<div class="auth"><h2>Вхід</h2><select id="lu">${DB.users.map(u=>`<option value="${u.id}">${uname(u)}</option>`).join('')}</select>
 <input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="Пароль (4 цифри)"><div class="err" id="er"></div>
 <button class="btn" onclick="doLogin()">Увійти</button><div class="lnk" onclick="reg()">Нова реєстрація</div></div>`}
-function doLogin(){const u=DB.users.find(x=>x.id===$('#lu').value);if(u&&u.pin===$('#lp').value){me=u;ci=0;st=0;sv();home()}else $('#er').textContent='Невірний пароль'}
+function doLogin(){const u=DB.users.find(x=>x.id===$('#lu').value);if(u&&pinOk(u,$('#lp').value)){me=u;ci=0;st=0;sv();home()}else $('#er').textContent='Невірний пароль'}
 
 function cardHTML(c){const logo=c.sys==='Visa'?'<span class="vs">VISA</span>':'<span class="mc"><i></i><i></i></span>';
 return `<div class="card s${st}" id="cd" onclick="flip()"><div class="face"><div class="row"><b style="font-size:18px">Мяобанк</b>${logo}</div><div class="chip"></div>
-<div class="num">${spc(c.num)}</div><div class="row"><span style="font-size:13px">${uname(me).toUpperCase()}</span><span>01/27</span></div>
+<div class="num">${spc(c.num)}</div><div class="row"><span style="font-size:13px">${uname(me).toUpperCase()}</span><span>06/27</span></div>
 <div style="font-size:12px;margin-top:6px">Дитяча картка</div></div>
 <div class="face bk"><div class="stripe"></div><div class="cvv">${c.cvv}</div></div></div>`}
 function flip(){st=(st+1)%3;$('#cd').className='card s'+st;$('#bl').style.opacity=st?0:1}
@@ -265,12 +501,12 @@ function saveP(){if(!$('#ps').value.trim()||!$('#pn').value.trim())return $('#er
 me.surname=$('#ps').value.trim();me.name=$('#pn').value.trim();me.nick=$('#pk').value.trim();if(newAv)me.avatar=newAv;newAv=null;sv();closeS();home()}
 function acts(){drawer(0);sheet(`<h3>Дії з карткою</h3><button class="btn s" onclick="chPin()">Зміна паролю</button><button class="btn s" onclick="chCvv()">Зміна CVV</button><button class="btn s" onclick="addC()">Додати ще одну картку</button>`)}
 function chPin(){sheet(`<h3>Змінити пароль</h3><input id="o" type="password" inputmode="numeric" maxlength="4" placeholder="Старий пароль"><input id="n" type="password" inputmode="numeric" maxlength="4" placeholder="Новий пароль (4 цифри)"><div class="err" id="er"></div><button class="btn" onclick="doPin()">Змінити</button>`)}
-function doPin(){if($('#o').value!==me.pin)return $('#er').textContent='Старий пароль невірний';if(!/^\d{4}$/.test($('#n').value))return $('#er').textContent='Потрібно 4 цифри';me.pin=$('#n').value;sv();closeS()}
+function doPin(){if(!pinOk(me,$('#o').value))return $('#er').textContent='Старий пароль невірний';if(!/^\d{4}$/.test($('#n').value))return $('#er').textContent='Потрібно 4 цифри';setPin(me,$('#n').value);sv();closeS()}
 function chCvv(){sheet(`<h3>Змінити CVV</h3><input id="o" type="password" inputmode="numeric" maxlength="4" placeholder="Пароль від акаунта"><input id="n" inputmode="numeric" maxlength="3" value="${rnd(3)}"><div class="err" id="er"></div><button class="btn" onclick="doCvv()">Змінити</button>`)}
-function doCvv(){if($('#o').value!==me.pin)return $('#er').textContent='Невірний пароль';if(!/^\d{3}$/.test($('#n').value))return $('#er').textContent='CVV — 3 цифри';card().cvv=$('#n').value;sv();closeS();home()}
+function doCvv(){if(!pinOk(me,$('#o').value))return $('#er').textContent='Невірний пароль';if(!/^\d{3}$/.test($('#n').value))return $('#er').textContent='CVV — 3 цифри';card().cvv=$('#n').value;sv();closeS();home()}
 function addC(){sheet(`<h3>Нова картка</h3><select id="ry"><option>Visa</option><option>Mastercard</option></select><button class="btn" onclick="me.cards.push(newCard($('#ry').value));ci=me.cards.length-1;st=0;sv();closeS();home()">Створити</button>`)}
 function admin(){drawer(0);sheet(`<h3>Адмін-доступ</h3><input id="w" placeholder="Слово-код"><div class="err" id="er"></div><button class="btn" onclick="chkA()">Увійти</button>`)}
-function chkA(){if($('#w').value==='dimple')admPanel();else $('#er').textContent='Невірне слово-код'}
+function chkA(){if(wordOk($('#w').value))admPanel();else $('#er').textContent='Невірне слово-код'}
 function admPanel(){sheet(`<h3>Адмінка</h3>${DB.users.map(u=>u.cards.map(c=>`<div class="res"><b>${uname(u)}</b> · ${spc(c.num)}<br><small>CVV ${c.cvv} · ${fmt(c.bal)} Ф</small></div>`).join('')).join('')||'Користувачів немає'}
 <select id="ac">${DB.users.flatMap(u=>u.cards.map(c=>`<option value="${c.num}">${uname(u)} •••• ${c.num.slice(-4)}</option>`)).join('')}</select>
 <input id="aa" type="number" step="0.01" placeholder="Нарахувати Фікси (можна мінус)"><button class="btn" onclick="admAdd()">Нарахувати</button>`)}
@@ -280,7 +516,7 @@ function cardHTML(c){const logo=c.sys==='Visa'?'<span class="vs">VISA</span>':'<
 return `<div class="card s${st}" id="cd" onclick="flip()"><div class="face"><i class="g1"></i><i class="g2"></i>
 <div class="row"><b style="font-size:20px">Мяобанк</b><svg class="cl" viewBox="0 0 24 24" fill="none" stroke="#2b3300" stroke-width="2" stroke-linecap="round"><path d="M7 7a7 7 0 0 1 0 10M11 4a11 11 0 0 1 0 16M15 1a15 15 0 0 1 0 22" transform="translate(2 0)"/></svg></div>
 <div class="chip"></div><div class="num">${spc(c.num)}</div>
-<div class="row"><div><div class="dc">Дитяча картка</div><div style="font-size:11px;margin-top:3px">${uname(me).toUpperCase()}</div></div><div style="text-align:right"><div style="font-size:13px;margin-bottom:3px">01/27</div>${logo}</div></div></div>
+<div class="row"><div><div class="dc">Дитяча картка</div><div style="font-size:11px;margin-top:3px">${uname(me).toUpperCase()}</div></div><div style="text-align:right"><div style="font-size:13px;margin-bottom:3px">06/27</div>${logo}</div></div></div>
 <div class="face bk"><i class="g1"></i><div class="stripe"></div><div class="sig"><b>${c.cvv}</b></div><div style="position:absolute;bottom:14px;right:16px;font-weight:700">Мяобанк</div></div></div>`}
 const avt=u=>u.avatar?`<img class="ca" src="${u.avatar}">`:`<div class="ca">${u.name[0]}</div>`;
 function fvl(){me.fav=me.fav||[];return me.fav}
@@ -305,7 +541,7 @@ const bl=c.blocked?'<div class="blk">🔒 Заблоковано</div>':'';
 return `<div class="card s${st}" id="cd" onclick="flip()"><div class="face" style="${cs(c)}"><i class="g1"></i><i class="g2"></i>
 <div class="row"><b style="font-size:20px">Мяобанк</b><svg class="cl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7a7 7 0 0 1 0 10M11 4a11 11 0 0 1 0 16M15 1a15 15 0 0 1 0 22" transform="translate(2 0)"/></svg></div>
 <div class="chip"></div><div class="num">${spc(c.num)}</div>
-<div class="row"><div><div class="dc">${c.label||lbl(me)}</div><div style="font-size:11px;margin-top:3px">${uname(me).toUpperCase()}</div></div><div style="text-align:right"><div style="font-size:13px;margin-bottom:3px">01/27</div>${logo}</div></div>${bl}</div>
+<div class="row"><div><div class="dc">${c.label||lbl(me)}</div><div style="font-size:11px;margin-top:3px">${uname(me).toUpperCase()}</div></div><div style="text-align:right"><div style="font-size:13px;margin-bottom:3px">06/27</div>${logo}</div></div>${bl}</div>
 <div class="face bk" style="${cs(c)}"><i class="g1"></i><div class="stripe"></div><div class="sig"><b>${c.cvv}</b></div><div style="position:absolute;bottom:14px;right:16px;font-weight:700">Мяобанк</div>${bl}</div></div>`}
 function home(){const c=card();
 app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Мяобанк</b></div>
@@ -344,7 +580,7 @@ function timer(){let s=60;tmOn=true;const sh=()=>{const e=$('#ctm');if(e)e.textC
 tm=setInterval(()=>{s--;sh();if(s<=0){clearInterval(tm);tmOn=false;give(500,'p5','Тримай 5 Фіксів!')}},1000)}
 function drain(c){let left=Math.min(5000,c.bal);const iv=setInterval(()=>{const d=Math.min(50,left);c.bal-=d;left-=d;const b=$('#bl');if(b)b.innerHTML=FX(fmt(c.bal));sv();if(left<=0)clearInterval(iv)},120)}
 function chkA(){const a=AD(),v=$('#w').value;
-if(v==='dimple'){clearInterval(tm);tmOn=false;catX();return enterA()}
+if(wordOk(v)){clearInterval(tm);tmOn=false;catX();return enterA()}
 $('#w').value='';$('#er').textContent='Невірне слово-код';a.w++;clearInterval(tm);if(tmOn){tmOn=false;catX()}
 const c=a.pn&&allCards().find(x=>x.num===a.pn);
 if(a.p5&&c){c.bal=Math.max(0,c.bal-500);a.p5=false;addOp(c,'Повернення 5 Ф',-500);cat('Не думай мене дурити',{peek:1,ms:5000})}
@@ -386,7 +622,7 @@ function smoke(){const e=$('#tmr');if(!e)return;e.id='';e.classList.add('smk');s
 function timer(){let s=60;tmOn=true;const sh=()=>{tmrEl().textContent='⏳ 5 Ф · 0:'+String(s).padStart(2,'0')};sh();
 tm=setInterval(()=>{s--;sh();if(s<=0){clearInterval(tm);tmOn=false;smoke();give(500,'p5','Тримай 5 Фіксів!')}},1000)}
 function chkA(){const a=AD(),v=$('#w').value;
-if(v===(DB.word||'dimple')){clearInterval(tm);if(tmOn){tmOn=false;smoke()}catX();return enterA()}
+if(wordOk(v)){clearInterval(tm);if(tmOn){tmOn=false;smoke()}catX();return enterA()}
 $('#w').value='';$('#er').textContent='Невірне слово-код';a.w++;clearInterval(tm);if(tmOn){tmOn=false;smoke();catX()}
 const c=a.pn&&allCards().find(x=>x.num===a.pn);
 if(a.p5&&c){c.bal=Math.max(0,c.bal-500);a.p5=false;addOp(c,'Повернення 5 Ф',-500);cat('Не думай мене дурити',{peek:1,ms:5000})}
@@ -402,7 +638,7 @@ const _h=home;home=function(){_h();if(ADM)app.insertAdjacentHTML('beforeend','<b
 function base(){sheet(`<h3>Клієнтська база</h3>${DB.users.map(u=>`<div class="box" style="padding:12px"><b>${uname(u)}</b>${u.nick?' (@'+u.nick+')':''}<br><small>${u.phone||''} · ${u.dob||u.email||''}</small>${u.cards.map(c=>`<div class="res" onclick="oc('${c.num}')">${spc(c.num)} · ${c.sys}<br><small>${fmt(c.bal)} Ф${c.blocked?' · 🔒':''}${c.phys?' · 🪪':''}</small></div>`).join('')}</div>`).join('')||'Користувачів ще немає'}<button class="btn" onclick="closeS()">Назад</button>`)}
 function cw(){drawer(0);sheet(`<h3>Змінити код-слово</h3><input id="o" placeholder="Старе код-слово"><input id="n1" placeholder="Нове код-слово"><input id="n2" placeholder="Повторіть нове код-слово"><div class="err" id="er"></div><button class="btn" onclick="cwOk()">Змінити</button><button class="btn s" onclick="closeS();drawer(1)">Назад</button>`)}
 function cwOk(){const a=AD(),E=t=>$('#er').textContent=t,n=$('#n1').value;
-if($('#o').value!==(DB.word||'dimple'))return E('Старе код-слово невірне');if(!n)return E('Введіть нове слово');if(n!==$('#n2').value)return E('Слова не збігаються');DB.word=n;sv();closeS();drawer(1)}
+if(!wordOk($('#o').value))return E('Старе код-слово невірне');if(!n)return E('Введіть нове слово');if(n!==$('#n2').value)return E('Слова не збігаються');DB.wordH=wH(n);DB.word=null;sv();closeS();drawer(1)}
 function acts(){drawer(0);const c=card();sheet(`<h3>${ADM?'Дії із власною карткою':'Дії з карткою'}</h3><button class="btn s" onclick="colr()">Змінити колір</button>${ADM?'':'<button class="btn s" onclick="chPin()">Змінити пароль</button>'}<button class="btn s" onclick="chCvv()">Змінити CVV</button>${ADM?'':'<button class="btn s" onclick="addC()">Додати ще одну картку</button>'}<button class="btn s" onclick="phys()">Виготовити фізичну картку</button><button class="btn s" style="color:#d33;border-color:#d33" onclick="tgB()">${c.blocked?'Розблокувати':'Заблокувати'} картку</button><button class="btn" onclick="closeS();drawer(1)">Назад</button>`)}
 function phys(){const c=card();sheet(`<h3>Фізична картка</h3>${c.phys?"<p>Заявку вже подано ✅ Школа Фікс зв'яжеться з вами.</p>":'<p style="margin-bottom:8px">Виготовити фізичну картку •••• '+c.num.slice(-4)+'?</p><button class="btn" onclick="physOk()">Подати заявку</button>'}`+bk())}
 function physOk(){card().phys=1;sv();phys()}
@@ -435,14 +671,14 @@ if(!(a>0))return E('Вкажіть суму');if(a>c.bal)return E('Недост�
 const ru=lst().find(u=>u.cards.includes(rc));c.bal-=a;rc.bal+=a;addOp(c,'Переказ → '+uname(ru),-a);addOp(rc,'Переказ від '+uname(me),a);sv();closeS();home()}
 // ---- спільна база (db)
 function docsOf(){const o={},add=u=>{const{cards,...r}=u,cs=cards||[];o['users/'+u.id]=JSON.stringify({...r,cn:cs.map(c=>c.num)});cs.forEach(c=>o['cards/'+c.num]=JSON.stringify({...c,own:u.id}))};
-DB.users.forEach(add);if(DB.fix)add(DB.fix);o['meta/adm']=JSON.stringify({word:DB.word||'dimple'});return o}
-function build(m){const us={},cs={};for(const k in m){const[c,i]=k.split('/'),v=JSON.parse(m[k]);if(c==='users')us[i]=v;else if(c==='cards')cs[i]=v;else if(i==='adm')DB.word=v.word}
+DB.users.forEach(add);if(DB.fix)add(DB.fix);o['meta/adm']=JSON.stringify({wh:DB.wordH||ADM_H});return o}
+function build(m){const us={},cs={};for(const k in m){const[c,i]=k.split('/'),v=JSON.parse(m[k]);if(c==='users')us[i]=v;else if(c==='cards')cs[i]=v;else if(i==='adm'){DB.word=v.word||null;if(v.wh)DB.wordH=v.wh}}
 const arr=Object.values(us).map(u=>{const{cn,...r}=u;r.cards=(cn||[]).map(n=>{const c=cs[n];if(!c)return null;const{own,...cc}=c;return cc}).filter(Boolean);return r});
 DB.users=arr.filter(u=>u.id!=='fix');DB.fix=arr.find(u=>u.id==='fix')||DB.fix}
 function push(){if(!dbh||!ready)return;clearTimeout(pt);pt=setTimeout(async()=>{const o=docsOf();for(const k in o){if(last[k]===o[k])continue;last[k]=o[k];const[c,i]=k.split('/');try{await dbh.collection(c).doc(i).set({j:o[k]});rem[k]=o[k]}catch(e){delete last[k]}}pt=null},150)}
 function rebind(){if(ADM){me=DB.fix;if(realMe)realMe=DB.users.find(u=>u.id===realMe.id)||realMe}else if(me){me=DB.users.find(x=>x.id===me.id)||null}}
 function refresh(){rebind();if(!me)return;const o=$('#ov'),d=$('#dr');if((o&&o.classList.contains('on'))||(d&&d.classList.contains('on'))){const b=$('#bl');if(b)b.innerHTML=FX(fmt(card().bal));return}home()}
-function badge(t){const v=document.querySelector('.ver');if(v)v.textContent='v1.1.0 · '+t}
+function badge(t){const v=document.querySelector('.ver');if(v)v.textContent='v1.1.9 · '+t}
 badge('локально');
 (async()=>{try{const db=await fbInit();if(!db)return;
 for(const c of ['users','cards','meta']){const q=await db.collection(c).get();q.docs.forEach(d=>{const j=(d.data()||{}).j;if(j)rem[c+'/'+d.id]=j})}
@@ -545,7 +781,7 @@ app.innerHTML=`<div class="auth">${bkL}<h2 style="text-align:center">Вхід</h
 <input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="Пароль (4 цифри)">${chkH}<div class="err" id="er"></div><button class="btn" onclick="doLogin()">Увійти</button><div class="lnk" onclick="loginList()">Не ви? Обрати інший акаунт</div></div>`}
 function loginList(){LU=null;app.innerHTML=`<div class="auth">${bkL}<h2 style="text-align:center">Вхід</h2><select id="lu">${DB.users.map(u=>`<option value="${u.id}">${uname(u)}</option>`).join('')}</select>
 <input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="Пароль (4 цифри)">${chkH}<div class="err" id="er"></div><button class="btn" onclick="doLogin()">Увійти</button></div>`}
-function doLogin(){const id=$('#lu')?$('#lu').value:LU,u=DB.users.find(x=>x.id===id);if(u&&u.pin===$('#lp').value){me=u;ci=0;st=0;sv();home()}else $('#er').textContent='Невірний пароль'}
+function doLogin(){const id=$('#lu')?$('#lu').value:LU,u=DB.users.find(x=>x.id===id);if(u&&pinOk(u,$('#lp').value)){me=u;ci=0;st=0;sv();home()}else $('#er').textContent='Невірний пароль'}
 function forgot(){const id=$('#lu')?$('#lu').value:LU,u=DB.users.find(x=>x.id===id);if(!u)return;FU=u;
 const m=(u.phone||'').replace(/^(\+38)(\d)(\d{2})(\d{3})(\d{2})(\d{2})$/,'$1$2** *** **$6');
 app.innerHTML=`<div class="auth"><div class="lnk" style="text-align:left;margin:0 0 6px" onclick="login()">← Назад</div><h2 style="text-align:center">Відновлення доступу</h2><p style="text-align:center;margin:8px 0">Підтвердіть номер телефону або вкажіть новий.</p>
@@ -558,7 +794,7 @@ app.innerHTML=`<div class="auth"><div class="lnk" style="text-align:left;margin:
 <input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="Новий пароль (4 цифри)"><input id="cd2" inputmode="numeric" maxlength="6" placeholder="Код з SMS (6 цифр)"><div class="err" id="er"></div><button class="btn" onclick="verify()">Підтвердити</button><div class="lnk" onclick="sendCode(${n})">Надіслати код ще раз</div></div>`;smsDemo(FC,to)}
 function verify(){const E=t=>$('#er').textContent=t;if(Date.now()>FT)return E('Код прострочено. Надішліть новий.');
 if(!/^\d{4}$/.test($('#np').value))return E('Пароль — рівно 4 цифри');if($('#cd2').value.trim()!==FC)return E('Невірний код');
-FU.pin=$('#np').value;if(FN)FU.phone=FN;FC=null;me=FU;ci=0;st=0;sv();home()}
+setPin(FU,$('#np').value);if(FN)FU.phone=FN;FC=null;me=FU;ci=0;st=0;sv();home()}
 function cat(t,o={}){clearTimeout(ct);clearTimeout(rm);let e=$('#cat');if(!e){e=document.createElement('div');e.id='cat';app.appendChild(e)}
 const pose=/Привіт/.test(t)?'hi':/дурити/.test(t)?'wow':/фікс|Фікс|кота у мішку/.test(t)?'think':'front';
 e.className=o.peek?'peek':'';e.innerHTML=`<div class="bub">${t}${o.yn?'<div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="margin:0" onclick="catY()">Так</button><button class="btn s" style="margin:0" onclick="catN()">Ні</button></div>':''}</div><img src="${CATIMG[pose]}" alt="">`;
@@ -573,7 +809,7 @@ app.innerHTML=`<div class="auth">${bkL}<h2 style="text-align:center">Вхід</h
 function loginTyped(){LU=null;app.innerHTML=`<div class="auth">${bkL}<h2 style="text-align:center">Вхід</h2><div class="lb">Логін — номер телефону</div><div class="ph"><span>+38</span><input id="lg" inputmode="numeric" maxlength="10" placeholder="0XXXXXXXXX" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'')"></div>
 <input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="Пароль (4 цифри)">${chkH}<div class="err" id="er"></div><button class="btn" onclick="doLogin()">Увійти</button></div>`}
 const curU=()=>{if(LU)return DB.users.find(x=>x.id===LU);const g=$('#lg');return g&&g.value.trim()?DB.users.find(x=>x.phone==='+38'+g.value.trim()):null};
-function doLogin(){const u=curU();if(u&&u.pin===$('#lp').value){me=u;ci=0;st=0;sv();home()}else $('#er').textContent='Невірний логін або пароль'}
+function doLogin(){const u=curU();if(u&&pinOk(u,$('#lp').value)){me=u;ci=0;st=0;sv();home()}else $('#er').textContent='Невірний логін або пароль'}
 const _fg=forgot;forgot=function(){if(!LU){const u=curU(),e=$('#er');if(!u){document.querySelectorAll('.chk input').forEach(c=>c.checked=false);if(e)e.textContent='Спершу введіть номер телефону свого акаунта';return}LU=u.id}_fg()};
 const KY={lat:50.45,lon:30.52};
 function sunTimes(t){let ds;try{ds=new Date(t).toLocaleDateString('en-CA',{timeZone:'Europe/Kyiv'})}catch(e){ds=new Date(t+10800000).toISOString().slice(0,10)}
@@ -611,5 +847,808 @@ function welcome(){LU=null;app.innerHTML=`<div class="auth wl"><div class="wt">�
 <div id="wc" class="walk"><div id="wcf"><img id="wci" src="${CATIMG.walkR[0]}" alt=""></div><span class="zz">z z z</span></div>`;startCat()}
 function startCat(){}
 function welcome(){LU=null;app.innerHTML=`<div class="auth wl"><div class="wt">МЯОБАНК</div><div class="ws">Банк для твоїх фіксів</div><div class="wb"><button class="btn" onclick="reg()">Зареєструватись</button><button class="btn s" onclick="login()">Увійти</button></div></div>`}
+const ICO={cards:'<svg viewBox="0 0 24 24"><rect x="2" y="8" width="16" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6.3" y="4" width="16" height="11" rx="2.6" fill="currentColor" opacity=".16" stroke="currentColor" stroke-width="1.7"/></svg>',
+acts:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg>'};
+function tabbarHTML(){return `<div class="tabbar">
+<button class="${TAB==='home'?'on':''}" onclick="goTab('home')" title="Картки">${ICO.cards}<span>Картки</span></button>
+<button class="${TAB==='acts'?'on':''}" onclick="goTab('acts')" title="Дії з карткою">${ICO.acts}<span>Дії з карткою</span></button>
+<button class="${TAB==='shop'?'on':''}" onclick="goTab('shop')" title="Фі-магазин">${ICO.shop}<span>Фі-магазин</span></button>
+</div>`}
+function showTabs(){if(!me)return;app.insertAdjacentHTML('beforeend',tabbarHTML())}
+function goTab(t){if(t==='home')home();else if(t==='acts')actsTab();else shopTab()}
+function drawerHTML(){return `<div class="ov" id="ov" onclick="closeS()"></div><div class="ov" id="dov" onclick="drawer(0)"></div>
+<div class="drawer" id="dr"><div style="text-align:center">${me.avatar?`<img class="av" src="${me.avatar}">`:'<div class="av"></div>'}<b>${uname(me)}</b><div style="font-size:12px;color:var(--mut)">${ADM?'Адміністраторський мішок':(me.nick?'@'+me.nick:'')}</div></div>
+${ADM?`<div class="it" style="margin-top:14px" onclick="acts()">Налаштування власної картки</div><div class="it" onclick="oth()">Дії із іншими картками</div><div class="it" onclick="cw()">Змінити код-слово</div><div class="it" onclick="exitA()">Вийти з мішка</div>`
+:`<div class="it" style="margin-top:14px" onclick="profile()">Профіль</div><div class="it" onclick="acts()">Налаштування картки</div><div class="it" onclick="me=null;sv();st=0;welcome()">Вийти</div><div class="adm" onclick="admin()">адміністраторський мішок</div>`}</div>`}
+const AIC={
+cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1"/><path d="M20 20v-4.5h-4.5"/></svg>',
+cat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11V4.5l4.2 3h6.6l4.2-3V11a7.5 7.5 0 0 1-15 0z"/><circle cx="9.3" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="14.7" cy="11.6" r=".9" fill="currentColor" stroke="none"/><path d="M11 14.3h2l-1 1z"/></svg>',
+parts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/><path d="M12 12H3.5"/></svg>',
+bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5"/><path d="M3 20h18"/></svg>'};
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const AITEMS=[['cash','Замовити зняття готівки','Обміняти Фікси на готівку','#2fa36b','#5fd08f'],['back','Кешбек','Повертати Фікси за покупки','#f08a24','#ffb45c'],['cat','Покласти котику під животик','Скарбничка для Фіксів','#e0558f','#ff8fbf'],['parts','Оплата частинами','Розбити покупку на частини','#3a7bd5','#6fa8ff'],['bank','Оформити кредит','Взяти Фікси в борг у банку','#7a4fd0','#a882ff']];
+function actsTab(){TAB='acts';
+app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Дії з карткою</b></div>
+<div style="padding:16px 16px 90px">${AITEMS.map(([ic,t,s,c1,c2])=>`<div class="atile" style="--ac:${c1};--ac2:${c2};--acs:${c1}55" onclick="toast('🔒 Ще в розробці — скоро буде доступно')"><div class="aic">${AIC[ic]}</div><div class="att"><b>${t}</b><small>${s}</small></div><span class="alk" title="Скоро">${LOCK}</span></div>`).join('')}</div>
+${drawerHTML()}`;
+showTabs()}
+function shopTab(){TAB='shop';
+app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Фі-магазин</b></div>
+<div style="padding:16px 16px 90px">
+<div class="shopmsg">🐾 Крамниця ще готується.<br>Скоро тут можна буде купувати товари та бонуси за Фікси.</div>
+<div class="shopgrid">${[1,2,3,4].map(()=>`<div class="sitem"><div class="six">🔒</div>Незабаром<small>в розробці</small></div>`).join('')}</div>
+</div>
+${drawerHTML()}`;
+showTabs()}
+const _hFinal=home;home=function(){TAB='home';_hFinal();showTabs()};
+// ===== v1.1.3: досягнення, шахраї, котики-скарбнички, зняття готівки =====
+const DAY=864e5;
+const KF=n=>Math.round(parseFloat(String(n).replace(',','.'))*100);
+const SKINS=[
+ ['violet','Фіолетовий','common','none'],
+ ['gray','Сірий','common','grayscale(1) brightness(1.15)'],
+ ['black','Чорний','common','grayscale(1) brightness(.5) contrast(1.35)'],
+ ['ginger','Рудий','common','hue-rotate(125deg) saturate(2.2) brightness(1.7)'],
+ ['blue','Блакитний','rare','hue-rotate(-75deg) saturate(1.4) brightness(1.25)'],
+ ['pink','Рожевий','rare','hue-rotate(45deg) saturate(1) brightness(1.8)'],
+ ['mint','М\'ятний','rare','hue-rotate(-130deg) saturate(.9) brightness(1.8)'],
+ ['gold','Золотий','legend','sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.2) drop-shadow(0 0 6px #ffd54a)'],
+ ['cosmic','Космічний','legend','cosmic']];
+const RAR={common:['Звичайний','#8a83a3'],rare:['Рідкісний','#3a7bd5'],legend:['Легендарний','#d9a400']};
+const skinOf=id=>SKINS.find(s=>s[0]===id)||SKINS[0];
+const catImg=(id,cls='')=>{const s=skinOf(id);return `<img class="kimg ${cls} ${s[3]==='cosmic'?'cosmic':''}" src="${CATIMG.sleep}" style="${s[3]!=='cosmic'?'filter:'+s[3]:''}" alt="">`};
+
+
+function prep(u){if(!u||u.id==='fix')return;u.ach=u.ach||{};u.kits=u.kits||[];u.wd=u.wd||[];
+ if(!u.sc)u.sc={next:kNow()+(1+Math.random()*2)*DAY,ok:0,fail:0,types:[]}}
+let achQ=[],achT=null;
+function giveAch(id){if(!me||ADM||me.id==='fix')return;prep(me);if(me.ach[id])return;me.ach[id]=kNow();sv();achQ.push(id);if(!achT)achNext();updAchBtn()}
+function achNext(){const id=achQ.shift();if(!id){achT=null;return}const a=ACH.find(x=>x[0]===id);
+ const o=$('#achpop');if(o)o.remove();const e=document.createElement('div');e.id='achpop';
+ e.innerHTML=`<div class="apc" style="background:${a[4]}">${a[3]}</div><div><small>Нове досягнення!</small><b>${a[1]}</b></div>`;document.body.appendChild(e);
+ achT=setTimeout(()=>{e.classList.add('out');setTimeout(()=>{e.remove();achNext()},400)},3000)}
+const kitSum=()=>(me.kits||[]).reduce((s,k)=>s+k.bal,0);
+function chkAch(){if(!me||ADM||me.id==='fix')return;prep(me);
+ const ops=me.cards.flatMap(c=>c.ops||[]);const trs=ops.filter(o=>/^Переказ →/.test(o.t)).length;
+ if(trs>=1)giveAch('tr1');if(trs>=5)giveAch('tr5');
+ if(ops.some(o=>o.s&&o.a>0))giveAch('secret');
+ const m=(me.dob||'').match(/^(\d{2})\.(\d{2})\./),n=new Date();
+ if(m&&+m[1]===n.getDate()&&+m[2]===n.getMonth()+1)giveAch('bday');
+ const ks=kitSum();me.kmax=Math.max(me.kmax||0,ks);
+ if(me.kmax>=10000)giveAch('kit100');if(me.kmax>=50000)giveAch('kit500');if(me.kmax>=100000)giveAch('kit1000');
+ if(me.kits.filter(k=>!k.done).length>=3)giveAch('kit3');
+ if(me.kits.some(k=>k.done||(k.goal>0&&k.bal>=k.goal)))giveAch('kitGoal');
+ const sc=me.sc;if(sc.ok>=1)giveAch('scam1');if(sc.ok>=3)giveAch('scam3');if(sc.ok>=5)giveAch('scam5');if((sc.types||[]).length>=5)giveAch('scamAll')}
+
+// --- кнопка досягнень вгорі справа
+const TROPHY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg>';
+function achBtn(){const t=document.querySelector('.top');if(!t||ADM||!me||t.querySelector('.achb'))return;
+ t.insertAdjacentHTML('beforeend',`<button class="achb" onclick="achOpen()" title="Досягнення">${TROPHY}<i class="achn"></i></button>`);updAchBtn()}
+function updAchBtn(){const n=document.querySelector('.achn');if(!n||!me)return;const k=Object.keys(me.ach||{}).length;n.textContent=k;n.style.display=k?'':'none'}
+function achOpen(){prep(me);const got=Object.keys(me.ach).length;
+ sheet(`<h3>Досягнення <span style="color:var(--mut);font-size:15px">${got} / ${ACH.length}</span></h3><div class="agrid">${ACH.map(a=>{const on=me.ach[a[0]],sec=a[5]&&!on;
+ return `<div class="ach ${on?'on':''}" onclick="achInfo('${a[0]}')"><div class="ac" style="${on?'background:'+a[4]:''}">${on?a[3]:sec?'❓':'🔒'}</div><small>${sec?'Секрет':a[1]}</small></div>`}).join('')}</div><button class="btn" onclick="closeS()">Закрити</button>`)}
+function achInfo(id){const a=ACH.find(x=>x[0]===id),on=me.ach[id],sec=a[5]&&!on;
+ sheet(`<div style="text-align:center"><div class="ac big" style="${on?'background:'+a[4]:''}">${on?a[3]:sec?'❓':'🔒'}</div><h3 style="margin-top:12px">${sec?'Секретне досягнення':a[1]}</h3>
+ <p style="color:var(--mut)">${sec?'Як його отримати — таємниця. Шукай!':a[2]}</p>${(()=>{const sk=Object.keys(SKUNL).find(x=>SKUNL[x]===id);return sk?`<div class="arew">Нагорода: ${on?catImg(sk):'<span>🔒</span>'} кіт «${on?skinOf(sk)[1]:'???'}»</div>`:''})()}${on?`<p style="color:#2fa36b;font-weight:700">Отримано ${new Date(on).toLocaleDateString('uk-UA')}</p>`:''}</div><button class="btn" onclick="achOpen()">Назад</button>`)}
+
+// --- шахраї
+const SCAMS={
+ cvv:{f:'CVV-код (3 цифри)',m:['Ваша картка буде заблокована через 10 хвилин! Щоб зберегти Фікси, введіть CVV-код зі зворотного боку картки.','Вам нараховано бонус 50 Ф 🎁 Щоб його отримати, вкажіть три цифри на звороті картки.'],
+  x:'CVV — це секретний код картки. Справжній банк НІКОЛИ його не просить: ні в повідомленнях, ні по телефону.'},
+ pass:{f:'Пароль від застосунку',m:['Ми оновлюємо застосунок. Підтвердіть свій пароль, інакше акаунт буде видалено.','Хтось намагається увійти у ваш акаунт! Введіть пароль, щоб ми його захистили.'],
+  x:'Пароль знаєш тільки ти. Банк ніколи не просить його надіслати — навіть «для захисту».'},
+ pin:{f:'ПІН-код картки (4 цифри)',m:['Для активації нового кешбеку введіть ПІН-код вашої картки.','Банкомат не зміг зчитати вашу картку. Надішліть ПІН-код для перевірки.'],
+  x:'ПІН-код вводять тільки в банкоматі чи терміналі, і лише ти сам. Банк ніколи не питає його в повідомленні.'},
+ sms:{f:'Код із SMS',m:['Ми надіслали вам код у SMS. Введіть його, щоб скасувати підозрілий переказ на 200 Ф.','Підтвердіть вхід з нового пристрою: введіть код, який щойно прийшов у SMS.'],
+  x:'Код із SMS підтверджує дії саме тобі. Хто просить його надіслати — хоче зайти у твій акаунт чи переказати твої гроші.'},
+ card:{f:'Номер картки і термін дії',m:['Вітаємо! Ви виграли в розіграші Мяобанку 🏆 Вкажіть повний номер картки і термін дії, щоб отримати приз.','Ваша картка застаріла. Надішліть номер картки та термін дії, щоб ми випустили нову безкоштовно.'],
+  x:'Справжні призи не вимагають даних картки. «Ти виграв — надішли дані» — це найчастіший трюк шахраїв.'}};
+const SND=['Служба безпеки Мяобанку','Мяо6анк Підтримка','МЯОБАНК-БОНУС 🎁','Мяобанк ✔ Офіційно','Відділ захисту клієнтів'];
+let scamOn=false,scamT=null,scamK=null;
+function scamCheck(){if(!me||ADM||me.id==='fix'||scamOn||scamT)return;prep(me);if(kNow()<me.sc.next)return;
+ scamT=setTimeout(()=>{scamT=null;if(!me||ADM||scamOn||kNow()<me.sc.next)return;scamShow()},2500+Math.random()*4000)}
+function scamShow(){const ks=Object.keys(SCAMS),sc=me.sc;const fresh=ks.filter(k=>!(sc.types||[]).includes(k));
+ const pool=(fresh.length&&Math.random()<.7)?fresh:ks;scamK=pool[Math.floor(Math.random()*pool.length)];
+ const s=SCAMS[scamK],msg=s.m[Math.floor(Math.random()*s.m.length)],from=SND[Math.floor(Math.random()*SND.length)];
+ scamOn=true;const o=$('#scam');if(o)o.remove();const e=document.createElement('div');e.id='scam';
+ e.innerHTML=`<div class="sh"><span class="si">🔔</span><b>${from}</b><small>зараз</small></div><p>${msg}</p>
+ <input id="scin" placeholder="${s.f}" autocomplete="off"><div class="sb"><button class="btn" onclick="scamDo(0)">Надіслати</button><button class="btn s" onclick="scamDo(1)">🚨 Це шахрай!</button></div>`;
+ document.body.appendChild(e)}
+function scamDo(ok){const s=SCAMS[scamK],sc=me.sc,c=card(),f=DB.fix&&DB.fix.cards[0];const e=$('#scam');if(e)e.remove();scamOn=false;
+ sc.next=kNow()+(6+Math.random()*2)*DAY;
+ if(ok){sc.ok=(sc.ok||0)+1;sc.types=sc.types||[];if(!sc.types.includes(scamK))sc.types.push(scamK);
+  c.bal+=300;if(f){f.bal-=300;addOp(f,'Нагорода за пильність: '+uname(me),-300)}addOp(c,'Нагорода: розпізнав шахрая',300);sv();
+  sheet(`<div style="text-align:center"><div style="font-size:54px">🎉</div><h3>Молодець! Це справді був шахрай</h3><p>${s.x}</p><p style="color:#2fa36b;font-weight:800;font-size:18px">+3 Ф на картку</p></div><button class="btn" onclick="closeS();home()">Супер!</button>`)}
+ else{sc.fail=(sc.fail||0)+1;const a=Math.min(500,Math.max(0,c.bal));
+  if(a>0){c.bal-=a;if(f){f.bal+=a;addOp(f,'Від шахрая (урок): '+uname(me),a)}addOp(c,'Шахрай вкрав Фікси',-a)}sv();
+  sheet(`<div style="text-align:center"><div style="font-size:54px">😿</div><h3>Ой! Це був шахрай</h3><p>${s.x}</p><p style="color:#d33;font-weight:800;font-size:18px">${a>0?'−'+fmt(a)+' Ф з картки':'Добре, що на картці не було Фіксів'}</p>
+  <p style="color:var(--mut);font-size:13px">Як розпізнати: тиснуть («через 10 хвилин!»), обіцяють приз, просять секретні дані, а ім'я відправника буває з помилкою.</p></div><button class="btn" onclick="closeS();home()">Зрозуміло</button>`)}
+ chkAch()}
+
+// --- котики-скарбнички
+const KMAX=3;let kSel='violet',kEd=null,kCur='F';
+const ITEMS=[[/навушн|airpods|еірпод/,'🎧'],[/телефон|смартфон|айфон|iphone|samsung/,'📱'],[/ноутбук|комп|макбук|laptop/,'💻'],[/планшет|ipad|айпад/,'📲'],[/велосипед|велик/,'🚲'],[/самокат/,'🛴'],[/скейт|ролик/,'🛹'],[/м.?яч|футбол/,'⚽'],[/баскет/,'🏀'],[/кросів|кеди|кед|взутт|черевик/,'👟'],[/футболк|худі|кофт|одяг|светр|куртк|штани|джинс/,'👕'],[/книг|комікс|манг/,'📚'],[/приставк|playstation|плейстейшн|xbox|nintendo|джойстик|гра|ігр|гейм|steam|робукс|roblox|minecraft/,'🎮'],[/лего|lego|конструктор/,'🧱'],[/іграшк|плюш|ведмед/,'🧸'],[/квіт|букет|мам/,'💐'],[/торт|солод|цукерк|шоколад|печив/,'🍫'],[/морозив/,'🍦'],[/піц/,'🍕'],[/кав|чай|бабл|напій/,'🧋'],[/годинник|watch/,'⌚'],[/фото|камер/,'📷'],[/гітар/,'🎸'],[/музик|колонк/,'🎵'],[/квит|кіно|концерт/,'🎟️'],[/поїздк|подорож|мор|відпочин|табір/,'🏖️'],[/собак|пес|цуцен/,'🐶'],[/кіт|кот|кошен/,'🐱'],[/рюкзак|сумк/,'🎒'],[/косметик|помад|туш/,'💄'],[/прикрас|сережк|каблучк|браслет|намист/,'💍'],[/малюв|фарб|олівц|маркер|скетч/,'🎨'],[/подар/,'🎁']];
+const itemOf=n=>{const t=(n||'').toLowerCase().replace(/[’ʼ`]/g,"'");const f=ITEMS.find(x=>x[0].test(t));return f?f[1]:'🎁'};
+const UAH=a=>(Math.round(a/10)/100).toFixed(2).replace(/\.00$/,'').replace('.',',');
+const goalTxt=k=>k.gcur==='U'?UAH(k.goal)+' грн':fmt(k.goal)+' Ф';
+const actK=()=>me.kits.filter(k=>!k.done);
+function kitTab(){TAB='acts';SCR='kit';prep(me);const c=card();const act=me.kits.map((k,i)=>[k,i]).filter(x=>!x[0].done),dn=me.kits.map((k,i)=>[k,i]).filter(x=>x[0].done);
+ app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Котик під животик</b></div>
+ <div style="padding:14px 16px 90px"><div class="back" onclick="actsTab()">‹ Дії з карткою</div>
+ <div class="kbal">На картці: <b>${FX(fmt(c.bal))}</b></div>
+ ${act.map(([k,i])=>{const p=k.goal>0?Math.min(100,Math.round(k.bal/k.goal*100)):0;return `<div class="kit"><div class="kph">${catImg(k.skin)}</div><div class="kin"><b>Збираю на: ${esc(k.name||'')}</b>
+ <div class="kam">${FX(fmt(k.bal))}${k.goal>0?` <span>з ${goalTxt(k)}</span>`:''}</div>${k.goal>0?`<div class="kbar"><i style="width:${p}%"></i></div>`:''}
+ <div class="kbt"><button onclick="kPut(${i})">Покласти</button><button onclick="kTake(${i})">Забрати</button><button class="kset" onclick="kEdit(${i})" title="Налаштування">⚙</button></div></div></div>`}).join('')}
+ ${act.length<KMAX?`<div class="knew" onclick="kNew()"><span>＋</span>Новий котик <small>${act.length} / ${KMAX}</small></div>`:''}
+ ${dn.length?`<h4 class="kdh">Зібрано 🎉</h4>${dn.map(([k,i])=>`<div class="kit kdone"><div class="kph">${catImg(k.skin)}<span class="kitem">${itemOf(k.name)}</span></div><div class="kin"><b>${esc(k.name||'')}</b>
+ <div class="kam">${k.bal>0?FX(fmt(k.bal)):'<span class="kgot">Отримано ✓</span>'}</div>
+ <div class="kbt">${k.bal>0?`<button onclick="kDoneTake(${i})">Забрати на картку</button><button onclick="kDoneWd(${i})">Обміняти на готівку</button>`:''}<button class="kset" onclick="kDel(${i})" title="Вигнати котика">✕</button></div></div></div>`).join('')}`:''}
+ </div>${drawerHTML()}`;showTabs()}
+function skinGrid(sel){return `<div class="sgrid">${SKINS.map(s=>{const o=skinOpen(s[0]);return `<div class="sk ${s[0]===sel?'on':''} ${o?'':'lk'}" onclick="kPick('${s[0]}')"><div class="skc">${catImg(s[0])}${o?'':'<span class="skl">🔒</span>'}</div><small>${o?s[1]:'???'}</small><i style="color:${RAR[s[2]][1]}">${RAR[s[2]][0]}</i></div>`}).join('')}</div>`}
+function kPick(id){if(!skinOpen(id))return toast('🔒 Відкривається за досягнення «'+achName(SKUNL[id])+'»');kSel=id;document.querySelectorAll('.sk').forEach((e,j)=>e.classList.toggle('on',SKINS[j][0]===id))}
+function goalFields(k){kCur=k&&k.gcur==='U'?'U':'F';const v=k&&k.goal?(kCur==='U'?UAH(k.goal).replace(',','.'):k.goal/100):'';
+ return `<input id="kn" maxlength="30" value="${k?esc(k.name||''):''}" placeholder="На що збираєш?"><input id="kg" type="number" min="0" step="0.01" inputmode="decimal" value="${v}" placeholder="Сума" oninput="kgLive()">
+ <div class="kcur" id="kcu" style="${v?'':'display:none'}"><button id="kcF" class="${kCur==='F'?'on':''}" onclick="kCurSet('F')">Фікси</button><button id="kcU" class="${kCur==='U'?'on':''}" onclick="kCurSet('U')">Гривні</button></div><div class="err" id="er"></div>`}
+function kgLive(){$('#kcu').style.display=$('#kg').value?'':'none'}
+function kCurSet(c){kCur=c;$('#kcF').classList.toggle('on',c==='F');$('#kcU').classList.toggle('on',c==='U')}
+function readGoal(){const v=$('#kg').value;if(!v)return 0;const n=parseFloat(String(v).replace(',','.'));if(!(n>0))return NaN;return Math.round(n*(kCur==='U'?1000:100))}
+function kNew(){if(actK().length>=KMAX)return;kSel='violet';
+ sheet(`<h3>Новий котик</h3><p style="color:var(--mut);margin:0 0 6px">Обери кота</p>${skinGrid(kSel)}${goalFields(null)}
+ <button class="btn" onclick="kNewOk()">Створити котика</button><button class="btn s" onclick="closeS()">Скасувати</button>`)}
+function kNewOk(){const n=$('#kn').value.trim(),g=readGoal();if(!n)return $('#er').textContent='Напиши, на що збираєш';if(isNaN(g))return $('#er').textContent='Некоректна сума';
+ me.kits.push({id:'k'+kNow(),skin:kSel,name:n,goal:g,gcur:kCur,bal:0});sv();closeS();kitTab();chkAch()}
+function moneySheet(title,max,maxLbl,btn,fn,errTxt){sheet(`<h3>${title}</h3><p style="color:var(--mut);margin:0 0 6px">${maxLbl}: ${fmt(max)} Ф</p>
+ <input id="km" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Сума у Фіксах" oninput="mLive(${max})"><div id="kok" style="display:none"><button class="btn" onclick="${fn}">${btn}</button></div><div class="err" id="ker" style="display:none">${errTxt}</div>
+ <button class="btn s" onclick="closeS()">Скасувати</button>`)}
+function mLive(max){const a=KF($('#km').value||0),ok=a>0&&a<=max;$('#kok').style.display=ok?'':'none';$('#ker').style.display=a>max?'':'none'}
+function kDoneCheck(k){if(!k.done&&k.goal>0&&k.bal>=k.goal){k.done=kNow();return true}return false}
+function kPut(i){kEd=i;const c=card();if(c.blocked)return toast('Картку заблоковано');moneySheet('Покласти котику під животик',c.bal,'На картці','Покласти','kPutOk()','Недостатньо фіксів на картці')}
+function kPutOk(){const k=me.kits[kEd],c=card(),a=KF($('#km').value);if(!k||!(a>0)||a>c.bal)return;
+ c.bal-=a;k.bal+=a;addOp(c,'Котику під животик: '+k.name,-a);const fin=kDoneCheck(k);sv();closeS();kitTab();giveAch('kit1');const h=new Date().getHours();if(h>=22||h<5)giveAch('night');
+ if(fin)kCongrats(k);chkAch()}
+function kCongrats(k){sheet(`<div style="text-align:center"><div class="kph big">${catImg(k.skin)}<span class="kitem">${itemOf(k.name)}</span></div><h3>Зібрано на: ${esc(k.name)}!</h3>
+ <p style="color:var(--mut)">Котик лежить у розділі «Зібрано» внизу. Звідти можна забрати Фікси на картку або замовити зняття готівки.</p></div><button class="btn" onclick="closeS()">Ура!</button>`)}
+function kTake(i){kEd=i;const k=me.kits[i];if(!k.bal)return toast('Під цим котиком поки порожньо');moneySheet('Забрати з-під котика',k.bal,'Під котиком','Забрати на картку','kTakeOk()','Під котиком немає стільки фіксів')}
+function kTakeOk(){const k=me.kits[kEd],c=card(),a=KF($('#km').value);if(!k||!(a>0)||a>k.bal)return;
+ k.bal-=a;c.bal+=a;addOp(c,'З-під котика: '+k.name,a);sv();closeS();kitTab()}
+function kDoneTake(i){const k=me.kits[i],c=card();if(!k||!k.bal)return;c.bal+=k.bal;addOp(c,'Зібрано на: '+k.name,k.bal);k.bal=0;sv();kitTab();toast('Фікси на картці ✅')}
+function kDoneWd(i){const k=me.kits[i];if(!k||!k.bal)return;
+ sheet(`<h3>Обміняти на готівку?</h3><p>Заявка на <b>${fmt(k.bal)} Ф</b> піде вчителю. Якщо вчитель відхилить, Фікси повернуться на картку.</p><button class="btn" onclick="kDoneWdOk(${i})">Замовити</button><button class="btn s" onclick="closeS()">Скасувати</button>`)}
+function kDoneWdOk(i){const k=me.kits[i],c=card();if(!k||!k.bal)return;me.wd.unshift({id:'w'+kNow(),a:k.bal,num:c.num,d:now(),st:'wait',kit:k.name});k.bal=0;sv();closeS();kitTab();toast('Заявку надіслано вчителю ✅')}
+function kEdit(i){kEd=i;const k=me.kits[i];kSel=k.skin;
+ sheet(`<h3>Налаштування котика</h3>${skinGrid(kSel)}${goalFields(k)}
+ <button class="btn" onclick="kEditOk()">Зберегти</button><button class="btn s" style="color:#d33" onclick="kDel(kEd)">Вигнати котика</button><button class="btn s" onclick="closeS()">Скасувати</button>`)}
+function kEditOk(){const k=me.kits[kEd],n=$('#kn').value.trim(),g=readGoal();if(!n)return $('#er').textContent='Напиши, на що збираєш';if(isNaN(g))return $('#er').textContent='Некоректна сума';
+ k.name=n;k.goal=g>0?g:0;k.gcur=kCur;k.skin=kSel;const fin=kDoneCheck(k);sv();closeS();kitTab();if(fin)kCongrats(k);chkAch()}
+function kDel(i){kEd=i;const k=me.kits[i];sheet(`<div style="text-align:center"><div class="kph big">${catImg(k.skin,'sad')}</div><h3>Точно вигнати котика «${esc(k.name)}»?</h3>${k.bal>0?`<p>${fmt(k.bal)} Ф повернуться на картку.</p>`:''}</div><button class="btn" style="background:#d33" onclick="kDelOk()">Так, вигнати</button><button class="btn s" onclick="closeS()">Ні, залишити</button>`)}
+function kDelOk(){const k=me.kits[kEd],c=card();if(!k)return;if(k.bal>0){c.bal+=k.bal;addOp(c,'З-під котика: '+k.name,k.bal)}me.kits.splice(kEd,1);sv();closeS();kitTab()}
+
+// --- зняття готівки
+const WST={wait:['⏳','Очікує вчителя','#f08a24'],ok:['✅','Видано','#2fa36b'],no:['❌','Відхилено, Фікси повернуто','#d33']};
+function wdTab(){TAB='acts';SCR='wd';prep(me);const c=card();
+ app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Обмін на готівку</b></div>
+ <div style="padding:14px 16px 90px"><div class="back" onclick="actsTab()">‹ Дії з карткою</div>
+ <div class="wbox"><div class="kbal" style="margin:0 0 10px">На картці: <b>${FX(fmt(c.bal))}</b></div>
+ <input id="wa" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Введіть суму, яку хочете вивести" oninput="wLive()">
+  <div id="wok" style="display:none"><button class="btn" onclick="wdOk()">Замовити</button></div><div class="err" id="wer" style="display:none">Недостатньо фіксів на картці</div></div>
+ ${me.wd.length?`<h4 style="margin:18px 0 8px">Мої заявки</h4>${me.wd.slice(0,10).map(w=>`<div class="wrow"><div><b>${fmt(w.a)} Ф</b>${w.kit?` <span style="color:var(--mut)">з котика «${esc(w.kit)}»</span>`:''}<small>${w.d}</small></div><span style="color:${WST[w.st][2]}">${WST[w.st][0]} ${WST[w.st][1]}</span></div>`).join('')}`:''}
+ </div>${drawerHTML()}`;showTabs()}
+function wLive(){const c=card(),a=KF($('#wa').value||0),ok=a>0&&a<=c.bal&&!c.blocked;$('#wok').style.display=ok?'':'none';$('#wer').style.display=a>c.bal?'':'none'}
+function wdOk(){const c=card(),a=KF($('#wa').value);if(!(a>0)||a>c.bal||c.blocked)return;
+ c.bal-=a;addOp(c,'Заявка на зняття готівки',-a);me.wd.unshift({id:'w'+kNow(),a,num:c.num,d:now(),st:'wait'});sv();wdTab();toast('Заявку надіслано вчителю ✅')}
+
+// --- мішок: заявки і тест шахрая
+function admWd(){drawer(0);const L=DB.users.flatMap(u=>(u.wd||[]).filter(w=>w.st==='wait').map(w=>({u,w})));
+ sheet(`<h3>Заявки на зняття готівки</h3>${L.length?L.map(({u,w})=>`<div class="res"><b>${uname(u)}</b> — ${fmt(w.a)} Ф <span style="color:var(--mut)">(≈ ${(w.a/1000).toFixed(2).replace('.',',')} грн)</span><br><small>•••• ${w.num.slice(-4)} · ${w.d}</small>
+ <div class="row" style="gap:8px;margin-top:6px"><button class="btn" style="margin:0" onclick="admWdDo('${u.id}','${w.id}',1)">Видати</button><button class="btn" style="margin:0;background:#fff;color:#d33;border:1.5px solid #d33" onclick="admWdDo('${u.id}','${w.id}',0)">Відхилити</button></div></div>`).join(''):'<p style="color:var(--mut)">Нових заявок немає</p>'}<button class="btn s" onclick="closeS();drawer(1)">Назад</button>`)}
+function admWdDo(uid,wid,ok){const u=DB.users.find(x=>x.id===uid),w=u&&(u.wd||[]).find(x=>x.id===wid);if(!w||w.st!=='wait')return admWd();
+ const f=DB.fix.cards[0];if(ok){w.st='ok';f.bal+=w.a;addOp(f,'Зняття готівки: '+uname(u),w.a)}
+ else{w.st='no';const c=u.cards.find(x=>x.num===w.num)||u.cards[0];if(c){c.bal+=w.a;addOp(c,'Повернення заявки на зняття',w.a)}}sv();admWd()}
+function admScam(){drawer(0);sheet(`<h3>Тест шахрая</h3><p style="color:var(--mut)">Обраний учень побачить повідомлення шахрая, щойно відкриє Мяобанк.</p><select id="scu">${DB.users.map(u=>`<option value="${u.id}">${uname(u)}</option>`).join('')}</select>
+ <button class="btn" onclick="admScamOk()">Надіслати шахрая</button><button class="btn s" onclick="closeS();drawer(1)">Назад</button>`)}
+function admScamOk(){const u=DB.users.find(x=>x.id===$('#scu').value);if(!u)return;prep(u);u.sc.next=0;sv();toast('Шахрая надіслано 🕵️')}
+function admDrawer(){if(!ADM)return;const d=$('#dr');if(!d||d.querySelector('.it-wd'))return;const ex=[...d.querySelectorAll('.it')].find(e=>/Вийти з мішка/.test(e.textContent));
+ const n=DB.users.reduce((s,u)=>s+(u.wd||[]).filter(w=>w.st==='wait').length,0);
+ const h=`<div class="it it-wd" onclick="admWd()">Заявки на зняття готівки${n?` <b class="wn">${n}</b>`:''}</div><div class="it" onclick="admScam()">Тест шахрая</div>`;
+ if(ex)ex.insertAdjacentHTML('beforebegin',h);else d.insertAdjacentHTML('beforeend',h)}
+
+// --- вкладка «Дії з карткою» з робочими пунктами
+function actsTab(){TAB='acts';SCR='acts';
+ const go={cash:'wdTab()',cat:'kitTab()'};
+ app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Дії з карткою</b></div>
+ <div style="padding:16px 16px 90px">${AITEMS.map(([ic,t,s,c1,c2])=>`<div class="atile" style="--ac:${c1};--ac2:${c2};--acs:${c1}55" onclick="${go[ic]||"toast('🔒 Ще в розробці — скоро буде доступно')"}"><div class="aic">${AIC[ic]}</div><div class="att"><b>${t}</b><small>${s}</small></div>${go[ic]?'<span class="aar">›</span>':`<span class="alk" title="Скоро">${LOCK}</span>`}</div>`).join('')}</div>
+ ${drawerHTML()}`;showTabs()}
+function showTabs(){if(!me)return;app.insertAdjacentHTML('beforeend',tabbarHTML());achBtn();admDrawer();if(!ADM){prep(me);chkAch();scamCheck()}}
+
+// --- оновлення з бази не викидає з поточного екрана
+let SCR='home';const _hF2=home;home=function(){SCR='home';_hF2()};
+function goTab(t){if(t==='home')home();else if(t==='acts')actsTab();else{SCR='shop';shopTab()}}
+function refresh(){rebind();if(!me)return;const o=$('#ov'),d=$('#dr'),ae=document.activeElement;
+ if((o&&o.classList.contains('on'))||(d&&d.classList.contains('on'))||(ae&&ae.tagName==='INPUT'&&app.contains(ae))){const b=$('#bl');if(b)b.innerHTML=FX(fmt(card().bal));return}
+ if(ADM)return home();({kit:kitTab,wd:wdTab,acts:actsTab,shop:shopTab}[SCR]||home)()}
+
+// ===== v1.1.5: нові досягнення, друзі, допомога котикам, вигнані котики =====
+const TIERC=['#cd7f32','#aeb8c2','#f2c230','#59c8f0','#e0115f'],TIERN=['Бронза','Срібло','Золото','Діамант','Рубін'];
+const MONTH=30*DAY;
+// [id, назва, опис, емодзі, колір, {tiers, val, sec, soon, lose}]
+const ACHS=[
+ ['Котики',[
+  ['kit1','Перша схованка','Вперше покласти Фікси котику під животик','🐾','#e0558f'],
+  ['rainy','На чорний день','Покласти котику весь баланс картки за один раз','☔','#3a7bd5'],
+  ['shelter','Котячий прихисток','Мати трьох котиків із заощадженнями одночасно','🏠','#f08a24'],
+  ['saver','Бережливий','Накопичити під котиками {n} Ф загалом','💰','#2fa36b',{tiers:[50,100,500,1000],val:()=>(me.kmax||0)/100,u:' Ф'}],
+  ['weekly','Щотижневий внесок','Класти під котика 4 тижні поспіль','📅','#3a7bd5'],
+  ['daily','Хороший господар','Класти щось під котика щодня протягом тижня','🧹','#4fb3c8'],
+  ['g100','Вмотивований','Зібрати ціль котика від 100 Ф','🎯','#e0558f'],
+  ['g200','Завзятий','Зібрати ціль котика від 200 Ф','🔥','#f08a24'],
+  ['g500','Амбітний','Зібрати ціль котика від 500 Ф','🚀','#7a4fd0'],
+  ['focused','Цілеспрямований','Зібрати ціль, жодного разу не забравши Фікси з-під цього котика','🏹','#2fa36b'],
+  ['clean','Ці руки нічого не крали','Жодного разу не забирати Фікси з-під котиків. Забереш хоч раз — втратиш назавжди!','🙌','#4fb3c8',{lose:1}],
+  ['sadcat','Розчарований','Вигнати котика, не зібравши ціль','😿','#8a83a3'],
+  ['heartless','Бездушний','Вигнати 10 котиків','🖤','#2b2a3a',{val:()=>stt().exp||0,max:10}],
+  ['family','Щаслива родина','Мати 10 котиків — активних чи зібраних (вигнані не рахуються)','👨‍👩‍👧','#e0558f',{val:()=>(me.kits||[]).length,max:10}],
+  ['returned','Благодійник','Пустити назад котика, якого вигнав','🏡','#2fa36b'],
+  ['rose','Рожеві окуляри','Зібрати ціль, не поклавши під котика жодного свого Фікса','🌸','#ff8fbf'],
+  ['fairy','Життя в казці','Зібрати так 10 цілей','🧚','#a882ff',{val:()=>stt().rose||0,max:10}],
+  ['g3m','Цей день настав','Зібрати ціль через 3 місяці після створення котика','🗓️','#3a7bd5'],
+  ['g1y','Мотивація то є сильна','Зібрати ціль через рік після створення котика','💪','#d9a400'],
+  ['selfback',"Я собі напам'ятаю",'Повернутися до своєї цілі після півроку перерви','📝','#7a4fd0']]],
+ ['Друзі й перекази',[
+  ['paw','Щедра лапка','Зробити переказ іншому користувачу (не банку «Фікс»)','💸','#2fa36b'],
+  ['pawClub','Клуб щедрих лапок','Зробити {n} переказів іншим користувачам','🤝','#f08a24',{tiers:[20,40,60,80,100],val:()=>stt().tr||0}],
+  ['noble','Шляхтич','Вперше допомогти котику, розкривши себе','🎩','#7a4fd0'],
+  ['mecekit','Мецекіт','Допомогти котикам {n} разів, розкриваючи себе','🖼️','#d9a400',{tiers:[10,20,50],val:()=>stt().helpPub||0}],
+  ['dobro','Добродій','Допомогти котикам {n} разів','💝','#e0558f',{tiers:[10,20,50],val:()=>stt().help||0}],
+  ['wizard','Чарівник','Анонімно допомогти котику','🪄','#7a4fd0'],
+  ['santa','Таємний Санта','Анонімно допомогти котикам {n} разів','🎅','#d33',{tiers:[10,20,30,50],val:()=>stt().helpAnon||0}],
+  ['hogwarts','Випускник Хогвартсу','Допомогти котикам 100 разів і жодного разу не розкрити себе','🧙','#2b2a6b',{val:()=>(stt().helpPub?0:stt().help||0),max:100}],
+  ['snow','Як сніг на голову','Отримати першу анонімну допомогу','❄️','#59c8f0'],
+  ['magic','Магія існує!','Отримати {n} анонімних допомог','✨','#a882ff',{tiers:[10,20,50],val:()=>stt().anonRcv||0}],
+  ['friendback',"Я тобі напам'ятаю",'Покласти Фікси під котика друга, який сам туди нічого не клав пів року','📌','#f08a24'],
+  ['nightTr','Щоб ніхто не побачив','Зробити переказ між 22:30 і 06:30','🌙','#2b2a6b'],
+  ['shock','З одного шока в другой шок','Отримати переказ і за 5 хвилин знову мати на картці стільки, скільки було до нього','⚡','#f2c230'],
+  ['zero','Пропало всьо','Залишитися з нулем на картці','🕳️','#8a83a3'],
+  ['sign','Підпис здесь і підпис здесь','Підписати договір (з\'явиться разом із кредитом)','✍️','#3a7bd5',{soon:1}]]],
+ ['Шахраї',[
+  ['scamCatch','Заходе до хати бабай волохатий','Впіймати шахрая','🕵️','#3a7bd5'],
+  ['scam5','Вийди звідси, розбійник','Відігнати 5 шахраїв','🚪','#2fa36b',{val:()=>(me.sc&&me.sc.ok)||0,max:5}],
+  ['scamAll','Охоронець інтернету','Відігнати кожного з 5 видів шахраїв по 5 разів','🛡️','#7a4fd0',{val:()=>Object.keys(SCAMS).reduce((s,k)=>s+Math.min(5,((me.sc&&me.sc.tc)||{})[k]||0),0),max:25}],
+  ['scamFail','У вас пропущений','Потрапити в руки шахраїв','📞','#d33']]],
+ ['Інше',[
+  ['dream','Мрія','Отримати на картку загалом 1000 Ф (сумуються всі надходження)','🌠','#a882ff',{val:()=>incomeSum()/100,max:1000,u:' Ф'}],
+  ['guard','Хочу знати все','Знайти кота-охоронця мішка','🐈‍⬛','#2b2a3a'],
+  ['bug1','Комашня','Показати вчителю 1 баг (видає вчитель)','🐜','#2fa36b'],
+  ['bug5','Багаюзер','Показати вчителю 5 багів (видає вчитель)','🐞','#d33'],
+  ['bug10','Дихлофос','Показати вчителю 10 багів (видає вчитель)','🧴','#7a4fd0']]],
+ ['Секретні',[
+  ['ny','Новорічне диво','Анонімно допомогти котику з 23:55 31 грудня до 07:00 1 січня','🎆','#2b2a6b',{sec:1}],
+  ['xmas','Атмосфера Різдва','Допомогти котику з 19:30 24 грудня до кінця 25 грудня','🎄','#2fa36b',{sec:1}],
+  ['hb','З Днем Народження!','Зробити переказ чи допомогу іменинникові з 23:45 напередодні до кінця дня народження','🎂','#e0558f',{sec:1}],
+  ['bf','Найкращий друг','Зробити переказ чи допомогу іменинникові з 23:58 напередодні до 00:30 дня народження','💌','#d33',{sec:1}],
+  ['candy','Мертва цукерка','Зробити переказ чи допомогу 31 жовтня з 15:00 до кінця дня','🍬','#f08a24',{sec:1}]]]];
+const ACH=ACHS.flatMap(s=>s[1]);
+const achO=id=>ACH.find(a=>a[0]===id);
+const SKUNL={gray:'kit1',ginger:'paw',black:'nightTr',blue:'scamCatch',pink:'noble',mint:'g100',gold:'saver:4',cosmic:'scamAll'};
+function skinOpen(id){const r=SKUNL[id];if(!r||!me)return !r;const[a,l]=r.split(':');return l?(me.achL&&me.achL[a]||0)>=+l:!!(me.ach&&me.ach[a])}
+function achName(r){const[a,l]=(r||'').split(':');const o=achO(a);return o?o[1]+(l?' — '+TIERN[l-1]:''):''}
+const stt=()=>me.st||(me.st={});
+
+function prep(u){if(!u||u.id==='fix')return;u.ach=u.ach||{};u.achL=u.achL||{};u.kits=u.kits||[];u.wd=u.wd||[];u.st=u.st||{};u.lost=u.lost||{};u.fr=u.fr||[];u.notes=u.notes||[];u.exiled=u.exiled||[];u.pd=u.pd||[];
+ if(!u.sc)u.sc={next:kNow()+(1+Math.random()*2)*DAY,ok:0,fail:0,types:[]};u.sc.tc=u.sc.tc||{};
+ u.kits.forEach(k=>{if(!k.c)k.c=+(String(k.id).slice(1))||kNow();if(k.own==null)k.own=k.bal;if(k.done&&k.ack===undefined)k.ack=1})}
+function giveAch(id,lvl){if(!me||ADM||me.id==='fix')return;prep(me);const o=achO(id);if(!o)return;
+ if(id==='clean'&&me.lost.clean)return;
+ if(lvl){if((me.achL[id]||0)>=lvl)return;me.achL[id]=lvl;if(!me.ach[id])me.ach[id]=kNow()}else{if(me.ach[id])return;me.ach[id]=kNow()}
+ sv();achQ.push([id,lvl||0]);if(!achT)achNext();updAchBtn()}
+function revokeAch(id){if(!me)return;prep(me);if(me.lost[id])return;me.lost[id]=kNow();delete me.ach[id];sv();updAchBtn();
+ const o=achO(id);toast('💔 Досягнення «'+o[1]+'» втрачено назавжди')}
+function achNext(){const q=achQ.shift();if(!q){achT=null;return}const[id,l]=Array.isArray(q)?q:[q,0],a=achO(id);if(!a)return achNext();
+ const o=$('#achpop');if(o)o.remove();const e=document.createElement('div');e.id='achpop';
+ e.innerHTML=`<div class="apc" style="background:${a[4]};${l?'box-shadow:0 0 0 3px '+TIERC[l-1]:''}">${a[3]}</div><div><small>${l>1?'Новий рівень!':'Нове досягнення!'}</small><b>${a[1]}${l?' · '+TIERN[l-1]:''}</b></div>`;document.body.appendChild(e);
+ achT=setTimeout(()=>{e.classList.add('out');setTimeout(()=>{e.remove();achNext()},400)},3000)}
+const achCount=()=>ACH.filter(a=>me.ach&&me.ach[a[0]]).length;
+function updAchBtn(){const n=document.querySelector('.achn');if(!n||!me)return;const k=achCount();n.textContent=k;n.style.display=k?'':'none'}
+
+// --- часові вікна
+function bdayIn(dob,t,fromMin,toMin){const m=(dob||'').match(/^(\d{2})\.(\d{2})\./);if(!m)return false;const y0=kParts(t).y;
+ for(const y of [y0-1,y0,y0+1]){const b=kEpoch(y,+m[2],+m[1],0,0);if(t>=b+fromMin*6e4&&t<b+toMin*6e4)return true}return false}
+function giftTimeAch(u,isHelp,anon){const t=kNow(),P=kParts(t),M=P.M,D=P.D,x=P.h*60+P.m;
+ if(u&&u.dob){if(bdayIn(u.dob,t,-15,1440))giveAch('hb');if(bdayIn(u.dob,t,-2,30))giveAch('bf')}
+ if(M===10&&D===31&&x>=900)giveAch('candy');
+ if(isHelp&&((M===12&&D===24&&x>=1170)||(M===12&&D===25)))giveAch('xmas');
+ if(isHelp&&anon&&((M===12&&D===31&&x>=1435)||(M===1&&D===1&&x<420)))giveAch('ny')}
+
+// --- перевірка досягнень (на пристрої власника)
+function tierCheck(id){const o=achO(id),f=o[5];if(!f||!f.tiers)return;const v=f.val();let l=0;f.tiers.forEach((t,i)=>{if(v>=t)l=i+1});if(l)giveAch(id,l)}
+function chkAch(){if(!me||ADM||me.id==='fix')return;prep(me);const S=stt();
+ const ks=kitSum();me.kmax=Math.max(me.kmax||0,ks);tierCheck('saver');
+ if(me.kits.filter(k=>k.bal>0).length>=3)giveAch('shelter');
+ if(me.kits.length>=10)giveAch('family');
+ if((S.exp||0)>=10)giveAch('heartless');
+ me.kits.forEach(k=>{if(k.done&&!k.ack){k.ack=1;goalDone(k,true)}});
+ if((S.rose||0)>=10)giveAch('fairy');
+ ['pawClub','mecekit','dobro','santa','magic'].forEach(tierCheck);
+ if((S.tr||0)>=1)giveAch('paw');if((S.helpPub||0)>=1)giveAch('noble');if((S.helpAnon||0)>=1)giveAch('wizard');
+ if((S.help||0)>=100&&!S.helpPub)giveAch('hogwarts');if((S.anonRcv||0)>=1)giveAch('snow');
+ const sc=me.sc;if(sc.ok>=1)giveAch('scamCatch');if(sc.ok>=5)giveAch('scam5');if(sc.fail>=1)giveAch('scamFail');
+ if(Object.keys(SCAMS).every(k=>(sc.tc[k]||0)>=5))giveAch('scamAll');
+ const now=kNow();
+ me.cards.forEach(c=>{if(c.bal===0&&(c.ops||[]).some(o=>o.a<0))giveAch('zero');
+  (c.ops||[]).forEach(o=>{if(o.tr&&o.a>0&&o.ts&&now-o.ts<=5*6e4&&o.ba!=null&&c.bal<=o.ba-o.a&&c.bal<o.ba)giveAch('shock')})})}
+function goalDone(k,silent){const own=k.own||0;
+ if(k.goal>=10000)giveAch('g100');if(k.goal>=20000)giveAch('g200');if(k.goal>=50000)giveAch('g500');
+ if(!k.took)giveAch('focused');
+ if(own<=0){stt().rose=(stt().rose||0)+1;giveAch('rose');if(stt().rose>=10)giveAch('fairy')}
+ const age=(k.done||kNow())-(k.c||kNow());if(age>=90*DAY)giveAch('g3m');if(age>=365*DAY)giveAch('g1y');
+ sv();if(silent&&!$('#ov.on'))setTimeout(()=>{if(!document.querySelector('#ov.on'))kCongrats(k)},600)}
+
+// --- вікно досягнень
+function achCircle(a,big){const id=a[0],f=a[5]||{},on=me.ach[id],l=(me.achL||{})[id]||0,sec=f.sec&&!on,lost=f.lose&&me.lost&&me.lost[id];
+ const ring=f.tiers&&l?`box-shadow:0 0 0 4px ${TIERC[l-1]},0 4px 14px #0003;`:'';
+ return `<div class="ac ${big?'big':''} ${lost?'lost':''}" style="${on?'background:'+a[4]+';':''}${ring}">${on?a[3]:lost?'✖':sec?'❓':'🔒'}${f.tiers&&l?`<i class="alv" style="background:${TIERC[l-1]}">${l}</i>`:''}</div>`}
+function achOpen(){prep(me);
+ sheet(`<h3>Досягнення <span style="color:var(--mut);font-size:15px">${achCount()} / ${ACH.length}</span></h3>${ACHS.map(([sn,L])=>`<div class="ash">${sn}</div><div class="agrid">${L.map(a=>{const on=me.ach[a[0]],sec=a[5]&&a[5].sec&&!on;
+ return `<div class="ach ${on?'on':''}" onclick="achInfo('${a[0]}')">${achCircle(a)}<small>${sec?'Секрет':a[1]}</small></div>`}).join('')}</div>`).join('')}<button class="btn" onclick="closeS()">Закрити</button>`)}
+function achDesc(a,l){const f=a[5]||{};if(!f.tiers)return a[2];const n=f.tiers[Math.min(l,f.tiers.length-1)];return a[2].replace('{n}',n)}
+function achInfo(id){const a=achO(id),f=a[5]||{},on=me.ach[id],sec=f.sec&&!on,l=(me.achL||{})[id]||0,lost=f.lose&&me.lost[id];
+ let prog='';if(!sec&&(f.tiers||f.max)&&!(f.max&&on)){const v=Math.floor(f.val()),tg=f.tiers?f.tiers[Math.min(l,f.tiers.length-1)]:f.max,done=f.tiers&&l>=f.tiers.length;
+  prog=done?`<p style="color:#2fa36b;font-weight:800">Усі рівні пройдено! 👑</p>`:`<div class="aprog"><i style="width:${Math.min(100,v/tg*100)}%"></i></div><p style="color:var(--mut);margin-top:4px">${Math.min(v,tg)} / ${tg}${f.u||''}</p>`}
+ const tiers=f.tiers?`<div class="atiers">${f.tiers.map((t,i)=>`<span style="border-color:${TIERC[i]};${l>i?'background:'+TIERC[i]+';color:#fff':''}">${t}${f.u||''}</span>`).join('')}</div>`:'';
+ const sk=Object.keys(SKUNL).find(x=>SKUNL[x].split(':')[0]===id);
+ sheet(`<div style="text-align:center">${achCircle(a,1)}<h3 style="margin-top:12px">${sec?'Секретне досягнення':a[1]}${l?` <span style="color:${TIERC[l-1]}">· ${TIERN[l-1]}</span>`:''}</h3>
+ <p style="color:var(--mut)">${sec?'Як його отримати — таємниця. Шукай!':f.soon?a[2]:achDesc(a,l)}</p>${tiers}${prog}
+ ${lost?`<p style="color:#d33;font-weight:800">Втрачено назавжди</p>`:''}
+ ${sk&&!sec?`<div class="arew">Нагорода: ${skinOpen(sk)?catImg(sk):'<span>🔒</span>'} кіт «${skinOpen(sk)?skinOf(sk)[1]:'???'}»</div>`:''}
+ ${on&&!f.tiers?`<p style="color:#2fa36b;font-weight:700">Отримано ${new Date(on).toLocaleDateString('uk-UA')}</p>`:''}</div><button class="btn" onclick="achOpen()">Назад</button>`)}
+
+// --- шахраї: рахуємо види
+function scamDo(ok){const s=SCAMS[scamK],sc=me.sc,c=card(),f=DB.fix&&DB.fix.cards[0];const e=$('#scam');if(e)e.remove();scamOn=false;
+ sc.next=kNow()+(6+Math.random()*2)*DAY;sc.tc=sc.tc||{};
+ if(ok){sc.ok=(sc.ok||0)+1;sc.types=sc.types||[];if(!sc.types.includes(scamK))sc.types.push(scamK);sc.tc[scamK]=(sc.tc[scamK]||0)+1;
+  c.bal+=300;if(f){f.bal-=300;addOp(f,'Нагорода за пильність: '+uname(me),-300)}addOp(c,'Нагорода: розпізнав шахрая',300);sv();
+  sheet(`<div style="text-align:center"><div style="font-size:54px">🎉</div><h3>Молодець! Це справді був шахрай</h3><p>${s.x}</p><p style="color:#2fa36b;font-weight:800;font-size:18px">+3 Ф на картку</p></div><button class="btn" onclick="closeS();home()">Супер!</button>`)}
+ else{sc.fail=(sc.fail||0)+1;const a=Math.min(500,Math.max(0,c.bal));
+  if(a>0){c.bal-=a;if(f){f.bal+=a;addOp(f,'Від шахрая (урок): '+uname(me),a)}addOp(c,'Шахрай вкрав Фікси',-a)}sv();
+  sheet(`<div style="text-align:center"><div style="font-size:54px">😿</div><h3>Ой! Це був шахрай</h3><p>${s.x}</p><p style="color:#d33;font-weight:800;font-size:18px">${a>0?'−'+fmt(a)+' Ф з картки':'Добре, що на картці не було Фіксів'}</p>
+  <p style="color:var(--mut);font-size:13px">Як розпізнати: тиснуть («через 10 хвилин!»), обіцяють приз, просять секретні дані, а ім'я відправника буває з помилкою.</p></div><button class="btn" onclick="closeS();home()">Зрозуміло</button>`)}
+ chkAch()}
+
+// --- операції з часом
+function addOp(c,t,a,x){c.ops.unshift(Object.assign({t,a,d:now(),ts:kNow()},x||{}))}
+
+// --- котики: внески, забирання, вигнання
+const dkey=t=>{const P=kParts(t);return P.y+'-'+String(P.M).padStart(2,'0')+'-'+String(P.D).padStart(2,'0')};
+const wkey=t=>{const P=kParts(t),u=Date.UTC(P.y,P.M-1,P.D),wd=(new Date(u).getUTCDay()+6)%7,d=new Date(u-wd*DAY);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
+function putStreaks(){const S=new Set(me.pd),t=kNow();let ok=true;for(let i=0;i<7;i++)if(!S.has(dkey(t-i*DAY)))ok=false;if(ok)giveAch('daily');
+ const W=new Set(me.pd.map(k=>{const[a,b,c]=k.split('-').map(Number);return wkey(kEpoch(a,b,c,12,0))}));ok=true;for(let i=0;i<4;i++)if(!W.has(wkey(t-i*7*DAY)))ok=false;if(ok)giveAch('weekly')}
+function kPutOk(){const k=me.kits[kEd],c=card(),a=KF($('#km').value);if(!k||!(a>0)||a>c.bal)return;prep(me);const t=kNow();
+ const last=k.lp||(k.own>0?null:k.c);if(last&&t-last>=182*DAY&&k.goal>0)giveAch('selfback');
+ c.bal-=a;k.bal+=a;k.own=(k.own||0)+a;k.lp=t;addOp(c,'Котику під животик: '+k.name,-a);
+ const dk=dkey(t);if(!me.pd.includes(dk)){me.pd.push(dk);if(me.pd.length>60)me.pd=me.pd.slice(-60)}
+ const fin=kDoneCheck(k);if(fin)k.ack=1;sv();closeS();kitTab();giveAch('kit1');giveAch('clean');putStreaks();
+ if(fin){goalDone(k);kCongrats(k)}chkAch()}
+function kTakeOk(){const k=me.kits[kEd],c=card(),a=KF($('#km').value);if(!k||!(a>0)||a>k.bal)return;prep(me);
+ k.bal-=a;k.took=1;c.bal+=a;addOp(c,'З-під котика: '+k.name,a);sv();closeS();kitTab();if(me.ach.clean||!me.lost.clean)revokeAch('clean')}
+function kEditOk(){const k=me.kits[kEd],n=$('#kn').value.trim(),g=readGoal();if(!n)return $('#er').textContent='Напиши, на що збираєш';if(isNaN(g))return $('#er').textContent='Некоректна сума';
+ k.name=n;k.goal=g>0?g:0;k.gcur=kCur;k.skin=kSel;const fin=kDoneCheck(k);if(fin)k.ack=1;sv();closeS();kitTab();if(fin){goalDone(k);kCongrats(k)}chkAch()}
+function kDelOk(){const k=me.kits[kEd],c=card();if(!k)return;prep(me);if(k.bal>0){c.bal+=k.bal;addOp(c,'З-під котика: '+k.name,k.bal)}
+ me.kits.splice(kEd,1);stt().exp=(stt().exp||0)+1;
+ if(!k.done){giveAch('sadcat');me.exiled.push({name:k.name,skin:k.skin,goal:k.goal,gcur:k.gcur,c:k.c,at:kNow(),ask:kNow()+(2+Math.random()*2)*DAY})}
+ sv();closeS();kitTab();chkAch()}
+function kNewOk(){const n=$('#kn').value.trim(),g=readGoal();if(!n)return $('#er').textContent='Напиши, на що збираєш';if(isNaN(g))return $('#er').textContent='Некоректна сума';
+ const t=kNow();me.kits.push({id:'k'+t,c:t,skin:kSel,name:n,goal:g,gcur:kCur,bal:0,own:0});sv();closeS();kitTab();chkAch()}
+// вигнаний котик приходить проситись
+function exileCheck(){if(!me||ADM||document.querySelector('#ov.on'))return false;prep(me);const i=me.exiled.findIndex(e=>kNow()>=e.ask);if(i<0)return false;const e=me.exiled[i];
+ sheet(`<div style="text-align:center"><div class="kph big">${catImg(e.skin,'sad')}</div><h3>Котик «${esc(e.name)}» сумує за тобою 🥺</h3><p style="color:var(--mut)">Він повернувся і тихенько шкрябає в двері. Пустиш його назад?</p></div>
+ <button class="btn" onclick="exileYes(${i})">Пустити котика</button><button class="btn s" onclick="exileNo(${i})">Ні, хай іде</button>`);return true}
+function exileYes(i){const e=me.exiled[i];if(!e)return closeS();if(actK().length>=KMAX){e.ask=kNow()+DAY;sv();closeS();return toast('Немає місця — у тебе вже 3 котики. Котик прийде ще завтра')}
+ me.exiled.splice(i,1);const t=kNow();me.kits.push({id:'k'+t,c:e.c||t,skin:e.skin,name:e.name,goal:e.goal,gcur:e.gcur,bal:0,own:0});sv();closeS();giveAch('returned');if(SCR==='kit')kitTab();toast('Котик знову вдома 🐾')}
+function exileNo(i){me.exiled.splice(i,1);sv();closeS()}
+
+// --- переказ з досягненнями
+function send(){const c=card(),a=Math.round(parseFloat($('#am').value)*100),E=t=>$('#er').textContent=t;
+ if(c.blocked)return E('Вашу картку заблоковано');if(!pick)return E('Оберіть отримувача');
+ const rc=lst().flatMap(u=>u.cards).find(x=>x.num===pick.num);if(!rc)return E('Отримувача не знайдено');if(rc.blocked)return E('Картку отримувача заблоковано');
+ if(!(a>0))return E('Вкажіть суму');if(a>c.bal)return E('Недостатньо Фіксів');
+ const ru=lst().find(u=>u.cards.includes(rc));c.bal-=a;rc.bal+=a;addOp(c,'Переказ → '+uname(ru),-a);addOp(rc,'Переказ від '+uname(me),a,{tr:1,ba:rc.bal});
+ if(!ADM&&ru&&ru.id!=='fix'&&ru.id!==me.id){prep(me);stt().tr=(stt().tr||0)+1;const x=kHM();if(x>=1350||x<390)giveAch('nightTr');giftTimeAch(ru,false,false)}
+ sv();closeS();home()}
+
+// --- друзі
+const fullN=u=>`${esc(u.surname||'')} ${esc(u.name||'')}${u.nick?` <span class="fnk">(@${esc(u.nick)})</span>`:''}`;
+const others=()=>DB.users.filter(u=>u.id!=='fix'&&me&&u.id!==me.id);
+let frQ='';
+function friendsTab(){TAB='home';SCR='fr';prep(me);const mine=me.fr.map(id=>DB.users.find(u=>u.id===id)).filter(Boolean);
+ const fans=others().filter(u=>(u.fr||[]).includes(me.id)&&!me.fr.includes(u.id));
+ app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Друзі</b></div>
+ <div style="padding:14px 16px 90px"><div class="back" onclick="home()">‹ Картки</div>
+ <div class="fsrch"><input id="fq" value="${esc(frQ)}" placeholder="Ім'я, прізвище, нікнейм або номер картки" oninput="frQ=this.value;frFind()"></div><div id="fres"></div>
+ ${fans.length?`<div class="frh">Тебе додали в друзі</div>${fans.map(u=>frRow(u)).join('')}`:''}
+ <div class="frh">Мої друзі ⭐</div>${mine.length?mine.map(u=>frCard(u)).join(''):'<div class="fempty">Поки нікого. Знайди друга через пошук і натисни ☆</div>'}
+ </div>${drawerHTML()}`;showTabs();frFind()}
+function frRow(u){const on=me.fr.includes(u.id),mut=on&&(u.fr||[]).includes(me.id);
+ return `<div class="frow"><div class="fav">${u.avatar?`<img src="${u.avatar}">`:esc((u.name||'?')[0])}</div><div class="fnm">${fullN(u)}${mut?'<small class="fmut">🤝 взаємні друзі</small>':''}</div><button class="fstar ${on?'on':''}" onclick="frStar('${u.id}')" title="${on?'Прибрати з друзів':'Додати в друзі'}">${on?'★':'☆'}</button></div>`}
+function frCard(u){prep(u);const ks=(u.kits||[]).map((k,i)=>[k,i]).filter(([k])=>!k.done&&k.goal>0);
+ return `<div class="fcard">${frRow(u)}${ks.length?ks.map(([k,i])=>{const p=Math.min(100,Math.round(k.bal/k.goal*100));return `<div class="fkit"><div class="kph sm">${catImg(k.skin)}</div><div class="kin"><b>Збирає на: ${esc(k.name)}</b><div class="kbar"><i style="width:${p}%"></i></div><small>${fmt(k.bal)} Ф з ${goalTxt(k)}</small></div><button class="fhelp" onclick="helpK('${u.id}',${i})">Допомогти</button></div>`}).join(''):'<div class="fempty sm">Немає котиків із ціллю</div>'}</div>`}
+function frFind(){const r=$('#fres');if(!r)return;const q=frQ.trim().toLowerCase().replace(/^@/,''),d=frQ.replace(/\D/g,'');if(q.length<2){r.innerHTML='';return}
+ const L=others().filter(u=>(u.name||'').toLowerCase()===q||(u.surname||'').toLowerCase()===q||(u.nick&&u.nick.toLowerCase()===q)||(d.length>=16&&u.cards.some(c=>c.num===d)));
+ r.innerHTML=L.length?`<div class="frh">Знайдено</div>${L.map(frRow).join('')}`:'<div class="fempty">Нікого не знайдено. Ім\'я, прізвище чи нікнейм треба написати повністю, а номер картки — усі 16 цифр.</div>'}
+function frStar(id){prep(me);const u=DB.users.find(x=>x.id===id);if(!u)return;const i=me.fr.indexOf(id);
+ if(i>=0){me.fr.splice(i,1)}else{me.fr.push(id);prep(u);if(!u.notes.some(n=>n.t==='friend'&&n.from===me.id))u.notes.push({t:'friend',from:me.id,ts:kNow()});toast('⭐ '+(u.name||'')+' тепер у твоїх друзях')}
+ sv();friendsTab()}
+let hlp=null,hAnon=false;
+function helpK(uid,i){const u=DB.users.find(x=>x.id===uid),k=u&&u.kits[i],c=card();if(!k)return;hlp={uid,i,id:k.id};hAnon=false;
+ sheet(`<h3>Допомогти котику</h3><div class="fkit" style="box-shadow:none;padding:0 0 8px"><div class="kph sm">${catImg(k.skin)}</div><div class="kin"><b>${fullN(u)}</b><small>Збирає на: ${esc(k.name)} · ${fmt(k.bal)} Ф з ${goalTxt(k)}</small></div></div>
+ <p style="color:var(--mut);margin:0 0 6px">На картці: ${fmt(c.bal)} Ф</p><input id="km" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Сума у Фіксах" oninput="mLive(${c.bal})">
+ <div class="kcur"><button id="haP" class="on" onclick="hSet(0)">😊 Розкрити себе</button><button id="haA" onclick="hSet(1)">🙈 Залишитись анонімом</button></div>
+ <div id="kok" style="display:none"><button class="btn" onclick="helpOk()">Покласти під котика</button></div><div class="err" id="ker" style="display:none">Недостатньо фіксів на картці</div>
+ <p style="color:var(--mut);font-size:12.5px;margin:6px 0 0">Забрати Фікси з-під чужого котика не можна.</p><button class="btn s" onclick="closeS()">Скасувати</button>`)}
+function hSet(a){hAnon=!!a;$('#haA').classList.toggle('on',hAnon);$('#haP').classList.toggle('on',!hAnon)}
+function helpOk(){const u=DB.users.find(x=>x.id===hlp.uid),k=u&&u.kits.find(x=>x.id===hlp.id),c=card(),a=KF($('#km').value);
+ if(!k||k.done||!(a>0)||a>c.bal||c.blocked)return;prep(me);prep(u);const t=kNow();
+ const lastOwn=k.lp||k.c||t;if(t-lastOwn>=182*DAY)giveAch('friendback');
+ c.bal-=a;addOp(c,'Допомога котику: '+uname(u)+(hAnon?' (анонімно)':''),-a);k.bal+=a;k.donT=(k.donT||0)+a;if(k.goal>0&&k.bal>=k.goal){k.done=t;k.ack=0}
+ u.notes.push({t:'don',from:hAnon?null:me.id,a,k:k.name,ts:t,fin:!!k.done});
+ const S=stt();S.help=(S.help||0)+1;if(hAnon)S.helpAnon=(S.helpAnon||0)+1;else S.helpPub=(S.helpPub||0)+1;
+ giftTimeAch(u,true,hAnon);sv();closeS();friendsTab();toast(k.done?'🎉 Завдяки тобі котик зібрав ціль!':'🐾 Котику стало тепліше');chkAch()}
+
+// --- повідомлення (друзі, допомога, досягнення від вчителя)
+function noteCheck(){if(!me||ADM||document.querySelector('#ov.on'))return false;prep(me);if(!me.notes.length)return false;const n=me.notes[0];
+ if(n.t==='ach'){me.notes.shift();sv();if(n.id==='bug'&&!me.ach.bug){me.ach.bug=kNow();sv();achQ.push(['bug',0]);if(!achT)achNext();updAchBtn()}return noteCheck()}
+ const u=n.from&&DB.users.find(x=>x.id===n.from);
+ if(n.t==='friend'){if(!u){me.notes.shift();sv();return noteCheck()}const on=me.fr.includes(u.id);
+  sheet(`<div style="text-align:center"><div style="font-size:50px">⭐</div><h3>${fullN(u)} ${/[ая]$/i.test(u.name||'')?'додала':'додав'} тебе в друзі!</h3></div>${on?'':`<button class="btn" onclick="noteFr('${u.id}')">Додати у відповідь ⭐</button>`}<button class="btn ${on?'':'s'}" onclick="noteOk()">Добре</button>`);return true}
+ if(n.t==='don'){
+  sheet(`<div style="text-align:center"><div style="font-size:50px">${n.from?'🎁':'🪄'}</div><h3>${n.from&&u?fullN(u):'Хтось анонімно'} поклав ${fmt(n.a)} Ф під котика «${esc(n.k)}»!</h3>${n.fin?'<p style="color:#2fa36b;font-weight:800">Котик зібрав ціль! 🎉</p>':''}</div><button class="btn" onclick="noteOk()">Дякую!</button>`);return true}
+ me.notes.shift();sv();return noteCheck()}
+function noteOk(){const n=me.notes[0];if(n&&n.t==='don'&&!n.from)stt().anonRcv=(stt().anonRcv||0)+1;me.notes.shift();sv();closeS();chkAch();setTimeout(()=>noteCheck()||exileCheck(),300)}
+function noteFr(id){if(!me.fr.includes(id))me.fr.push(id);const u=DB.users.find(x=>x.id===id);if(u){prep(u);if(!u.notes.some(n=>n.t==='friend'&&n.from===me.id))u.notes.push({t:'friend',from:me.id,ts:kNow()})}noteOk()}
+
+// --- головний екран: Друзі + Переказати, курс внизу
+function homeMods(){if(ADM||!me)return;const m=document.querySelector('.menus');if(!m)return;
+ m.innerHTML=`<button onclick="friendsTab()">Друзі</button><button onclick="tr()">Переказати на картку</button>`;
+ if(!document.querySelector('.rate'))m.insertAdjacentHTML('afterend',`<div class="rate">Курс: <b>10 Ф = 1 грн</b> · на картці ≈ ${UAH(card().bal)} грн</div>`)}
+const _hF3=home;home=function(){_hF3();homeMods()};
+
+// --- унікальний нікнейм
+const nickTaken=(n,self)=>!!n&&DB.users.some(u=>u!==self&&u.nick&&u.nick.toLowerCase()===n.toLowerCase());
+const _doReg=doReg;doReg=function(){const n=($('#rk').value||'').trim().replace(/^@/,'');$('#rk').value=n;if(n&&!/^[\wА-Яа-яІіЇїЄєҐґ'.-]{2,20}$/.test(n))return $('#er').textContent='Нікнейм: 2–20 літер або цифр, без пробілів';if(nickTaken(n))return $('#er').textContent='Такий нікнейм уже зайнятий — придумай інший';_doReg()};
+const _saveP=saveP;saveP=function(){const n=($('#pk').value||'').trim().replace(/^@/,'');$('#pk').value=n;if(n&&!/^[\wА-Яа-яІіЇїЄєҐґ'.-]{2,20}$/.test(n))return $('#er').textContent='Нікнейм: 2–20 літер або цифр, без пробілів';if(nickTaken(n,me))return $('#er').textContent='Такий нікнейм уже зайнятий — придумай інший';_saveP()};
+
+// --- кіт-охоронець мішка
+const _cat=cat;cat=function(){const r=_cat.apply(this,arguments);try{if(me&&!ADM&&me.id!=='fix')giveAch('guard')}catch(e){}return r};
+
+// --- мішок: усі досягнення + Багаюзер
+function admAch(){drawer(0);sheet(`<h3>Усі досягнення</h3><p style="color:var(--mut);margin-top:0">Діти не бачать опису секретних — лише ти.</p>${ACHS.map(([sn,L])=>`<div class="ash">${sn}</div>${L.map(a=>{const f=a[5]||{};return `<div class="arow"><span class="ac sm" style="background:${a[4]}">${a[3]}</span><div><b>${a[1]}</b>${f.sec?' <i class="asec">секретне</i>':''}${f.soon?' <i class="asec">скоро</i>':''}<small>${f.tiers?a[2].replace('{n}',f.tiers.join(' / ')):a[2]}</small></div></div>`}).join('')}`).join('')}<button class="btn s" onclick="closeS();drawer(1)">Назад</button>`)}
+function admBug(){drawer(0);sheet(`<h3>Видати «Багаюзер» 🐞</h3><p style="color:var(--mut)">Для учня, який знайшов баг і розповів тобі.</p><select id="bgu">${DB.users.filter(u=>u.id!=='fix').map(u=>`<option value="${u.id}">${uname(u)}</option>`).join('')}</select><button class="btn" onclick="admBugOk()">Видати</button><button class="btn s" onclick="closeS();drawer(1)">Назад</button>`)}
+function admBugOk(){const u=DB.users.find(x=>x.id===$('#bgu').value);if(!u)return;prep(u);if(u.ach.bug)return toast('У цього учня вже є «Багаюзер»');u.notes.push({t:'ach',id:'bug',ts:kNow()});sv();closeS();toast('🐞 Видано! Учень побачить, коли зайде')}
+function admDrawer(){if(!ADM)return;const d=$('#dr');if(!d||d.querySelector('.it-wd'))return;const ex=[...d.querySelectorAll('.it')].find(e=>/Вийти з мішка/.test(e.textContent));
+ const n=DB.users.reduce((s,u)=>s+(u.wd||[]).filter(w=>w.st==='wait').length,0);
+ const h=`<div class="it it-wd" onclick="admWd()">Заявки на зняття готівки${n?` <b class="wn">${n}</b>`:''}</div><div class="it" onclick="admScam()">Тест шахрая</div><div class="it" onclick="admAch()">Усі досягнення</div><div class="it" onclick="admBug()">Видати «Багаюзер»</div>`;
+ if(ex)ex.insertAdjacentHTML('beforebegin',h);else d.insertAdjacentHTML('beforeend',h)}
+
+function showTabs(){if(!me)return;app.insertAdjacentHTML('beforeend',tabbarHTML());achBtn();admDrawer();if(!ADM){prep(me);chkAch();setTimeout(()=>{if(!noteCheck()&&!exileCheck())scamCheck()},400)}}
+function refresh(){rebind();if(!me)return;const o=$('#ov'),d=$('#dr'),ae=document.activeElement;
+ if((o&&o.classList.contains('on'))||(d&&d.classList.contains('on'))||(ae&&ae.tagName==='INPUT'&&app.contains(ae))){const b=$('#bl');if(b)b.innerHTML=FX(fmt(card().bal));return}
+ if(ADM)return home();({kit:kitTab,wd:wdTab,acts:actsTab,shop:shopTab,fr:friendsTab}[SCR]||home)()}
+
+// ===== v1.1.6 =====
+// --- час за Києвом за серверним годинником (зміна годинника на телефоні нічого не дає)
+function kTZ(){if(!window._ktz){try{new Intl.DateTimeFormat('en',{timeZone:'Europe/Kyiv'});window._ktz='Europe/Kyiv'}catch(e){window._ktz='Europe/Kiev'}}return window._ktz}
+function kFmt(){return window._kfm||(window._kfm=new Intl.DateTimeFormat('en-GB',{timeZone:kTZ(),year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}))}
+function kNow(){return Date.now()+(window._soff||0)}
+function kParts(t){const o={};kFmt().formatToParts(new Date(t==null?kNow():t)).forEach(p=>{if(p.type!=='literal')o[p.type]=+p.value});return {y:o.year,M:o.month,D:o.day,h:o.hour%24,m:o.minute,s:o.second}}
+function kEpoch(y,M,D,h,m){const g=Date.UTC(y,M-1,D,h||0,m||0),P=kParts(g),off=Date.UTC(P.y,P.M-1,P.D,P.h,P.m)-g;return g-off}
+function kHM(){const P=kParts();return P.h*60+P.m}
+function kNowStr(){return new Date(kNow()).toLocaleString('uk-UA',{timeZone:kTZ(),day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function kDate(t){return new Date(t).toLocaleDateString('uk-UA',{timeZone:kTZ()})}
+async function syncTime(){try{const r=await fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'});const d=r.headers.get('date');const t=d&&Date.parse(d);if(t)window._soff=t+500-Date.now()}catch(e){}}
+syncTime();setInterval(syncTime,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTime()});
+
+// --- підготовка даних користувача
+function prep(u){if(!u||u.id==='fix')return;u.ach=u.ach||{};u.achL=u.achL||{};u.achNew=u.achNew||{};u.kits=u.kits||[];u.wd=u.wd||[];u.st=u.st||{};u.lost=u.lost||{};u.fr=u.fr||[];u.notes=u.notes||[];u.exiled=u.exiled||[];u.pd=u.pd||[];
+ if(!u.sc)u.sc={next:kNow()+(1+Math.random()*2)*DAY,ok:0,fail:0,types:[]};u.sc.tc=u.sc.tc||{};
+ u.kits.forEach(k=>{if(!k.c)k.c=+(String(k.id).slice(1))||kNow();if(k.own==null)k.own=k.bal;if(k.done&&k.ack===undefined)k.ack=1});
+ if(!u.expN){u.expN=1;u.notes.push({t:'exp',ts:kNow()})}}
+
+// --- досягнення: видача, нові, спливашка з пропуском
+function giveAch(id,lvl){if(!me||ADM||me.id==='fix')return;prep(me);const o=achO(id);if(!o)return;
+ if(id==='clean'&&me.lost.clean)return;
+ if(lvl){if((me.achL[id]||0)>=lvl)return;me.achL[id]=lvl;if(!me.ach[id])me.ach[id]=kNow()}else{if(me.ach[id])return;me.ach[id]=kNow()}
+ me.achNew[id]=1;sv();achQ.push([id,lvl||0]);if(!achT)achNext();updAchBtn()}
+const newCount=()=>me&&me.achNew?Object.keys(me.achNew).filter(achO).length:0;
+function updAchBtn(){const n=document.querySelector('.achn');if(!n||!me)return;const k=ADM?0:newCount();n.textContent=k;n.style.display=k?'':'none'}
+function achBtn(){const t=document.querySelector('.top');if(!t||!me||t.querySelector('.achb'))return;
+ t.insertAdjacentHTML('beforeend',`<button class="achb" onclick="achOpen()" title="Досягнення">${TROPHY}<i class="achn"></i></button>`);updAchBtn()}
+document.addEventListener('pointerdown',()=>{const e=$('#achpop');if(!e||e.dataset.t>Date.now())return;clearTimeout(achT);e.remove();achT=null;achNext()},true);
+const _achNext=achNext;achNext=function(){_achNext();const e=$('#achpop');if(e)e.dataset.t=Date.now()+250};
+
+// --- вікно досягнень: сітка, гортання свайпом, закриття свайпом вниз або ✕
+let AV={mode:'grid',id:null,who:null};
+const kidUsers=()=>DB.users.filter(u=>u.id!=='fix');
+const hasA=(u,id)=>!!(u.ach&&u.ach[id]);
+function achOpen(){AV={mode:'grid',id:null};avRender(true)}
+function avClose(){AV.mode='closed';closeS();updAchBtn()}
+function avBack(){AV.mode=AV.mode==='detail'?(AV.from||'grid'):'grid';avRender()}
+function avSheet(h,fresh){let s=document.querySelector('#ov .sheet.achs');if(!s||fresh||!$('#ov').classList.contains('on')){sheet(h);s=document.querySelector('#ov .sheet');s.classList.add('achs');avBind(s)}else{s.innerHTML=h;s.scrollTop=0}}
+function avRender(fresh){if(AV.mode==='detail')return avDetail(fresh);if(AV.mode==='stats')return avStats();if(AV.mode==='who')return avWho();
+ prep(me);const adm=!!ADM;
+ avSheet(`<div class="avh"><b>Досягнення</b>${adm?'':`<span>${achCount()} / ${ACH.length}</span>`}<button class="avx" onclick="avClose()" title="Закрити">✕</button></div>
+ ${adm?`<button class="avstat" onclick="AV.mode='stats';avRender()">📊 Статистика виконання досягнень</button>`:''}
+ ${ACHS.map(([sn,L])=>`<div class="ash">${sn}</div><div class="agrid">${L.map(a=>{const on=adm||me.ach[a[0]],sec=!adm&&a[5]&&a[5].sec&&!on;
+ return `<div class="ach ${on?'on':''}" onclick="avOpen('${a[0]}')">${adm?admCircle(a):achCircle(a)}${!adm&&me.achNew[a[0]]?'<i class="anew">1</i>':''}<small>${sec?'Секрет':a[1]}</small></div>`}).join('')}</div>`).join('')}`,fresh)}
+function admCircle(a){return `<div class="ac" style="background:${a[4]}">${a[3]}</div>`}
+function avOpen(id){AV.mode='detail';AV.from='grid';AV.id=id;if(!ADM&&me.achNew&&me.achNew[id]){delete me.achNew[id];sv();updAchBtn()}avRender()}
+function avStep(d){const i=ACH.findIndex(a=>a[0]===AV.id),n=ACH.length;AV.id=ACH[(i+d+n)%n][0];if(!ADM&&me.achNew[AV.id]){delete me.achNew[AV.id];sv();updAchBtn()}avDetail(false,d)}
+function avDetail(fresh,dir){const id=AV.id,a=achO(id),f=a[5]||{},adm=!!ADM,i=ACH.findIndex(x=>x[0]===id);let body='';
+ if(adm){const us=kidUsers(),hv=us.filter(u=>hasA(u,id)),p=us.length?Math.round(hv.length/us.length*100):0;
+  body=`${admCircle(a).replace('class="ac"','class="ac huge"')}<h2>${a[1]}</h2>${f.sec?'<i class="asec">секретне</i> ':''}${f.soon?'<i class="asec">скоро</i>':''}
+  <p class="avd">${f.tiers?a[2].replace('{n}',f.tiers.join(' / ')):a[2]}</p><div class="avpct"><div class="aprog"><i style="width:${p}%"></i></div><b>${p}%</b> учнів · ${hv.length} з ${us.length}</div>
+  <div class="avwho">${hv.length?hv.map(u=>`<div class="frow"><div class="fav">${u.avatar?`<img src="${u.avatar}">`:esc((u.name||'?')[0])}</div><div class="fnm">${fullN(u)}<small class="fmut" style="color:var(--mut)">${f.tiers&&u.achL&&u.achL[id]?TIERN[u.achL[id]-1]+' · ':''}${kDate(u.ach[id])}</small></div></div>`).join(''):'<p style="color:var(--mut)">Поки ні в кого</p>'}</div>`}
+ else{const on=me.ach[id],sec=f.sec&&!on,l=(me.achL||{})[id]||0,lost=f.lose&&me.lost[id];
+  let prog='';if(!sec&&(f.tiers||f.max)&&!(f.max&&on)){const v=Math.floor(f.val()),tg=f.tiers?f.tiers[Math.min(l,f.tiers.length-1)]:f.max,done=f.tiers&&l>=f.tiers.length;
+   prog=done?`<p class="avok">Усі рівні пройдено! 👑</p>`:`<div class="aprog"><i style="width:${Math.min(100,v/tg*100)}%"></i></div><p class="avsm">${Math.min(v,tg)} / ${tg}${f.u||''}</p>`}
+  const tiers=f.tiers?`<div class="atiers">${f.tiers.map((t,j)=>`<span style="border-color:${TIERC[j]};${l>j?'background:'+TIERC[j]+';color:#fff':''}">${t}${f.u||''}</span>`).join('')}</div>`:'';
+  const sk=Object.keys(SKUNL).find(x=>SKUNL[x].split(':')[0]===id);
+  body=`${achCircle(a,1).replace('class="ac big','class="ac huge')}<h2>${sec?'Секретне досягнення':a[1]}${l?` <span style="color:${TIERC[l-1]}">· ${TIERN[l-1]}</span>`:''}</h2>
+  <p class="avd">${sec?'Як його отримати — таємниця. Шукай!':f.soon?a[2]:achDesc(a,l)}</p>${tiers}${prog}
+  ${lost?`<p class="avbad">Втрачено назавжди</p>`:''}
+  ${sk&&!sec?`<div class="arew">Нагорода: ${skinOpen(sk)?catImg(sk):'<span>🔒</span>'} кіт «${skinOpen(sk)?skinOf(sk)[1]:'???'}»</div>`:''}
+  ${on&&!f.tiers?`<p class="avok">Отримано ${kDate(on)}</p>`:''}`}
+ avSheet(`<div class="avh"><button class="avbk" onclick="avBack()" title="До всіх досягнень">‹</button><span>${i+1} / ${ACH.length}</span><button class="avx" onclick="avBack()" title="Закрити">✕</button></div>
+ <div class="avbody ${dir>0?'inR':dir<0?'inL':''}"><button class="avar l" onclick="avStep(-1)">‹</button><div class="avc">${body}</div><button class="avar r" onclick="avStep(1)">›</button></div>
+ <p class="avhint">Гортай вліво-вправо · вниз — назад</p>`,fresh)}
+function avStats(){const us=kidUsers(),n=us.length||1;const L=ACH.map(a=>[a,us.filter(u=>hasA(u,a[0])).length]).sort((x,y)=>y[1]-x[1]);
+ avSheet(`<div class="avh"><button class="avbk" onclick="avBack()">‹</button><b>Статистика виконання</b><button class="avx" onclick="avClose()">✕</button></div>
+ <p style="color:var(--mut);margin:0 0 10px">Учнів: ${us.length}. Від найпоширеніших до найрідкісніших.</p>
+ ${L.map(([a,c])=>{const p=Math.round(c/n*100);return `<div class="srow" onclick="AV.mode='who';AV.id='${a[0]}';avRender()">${admCircle(a).replace('class="ac"','class="ac sm"')}<div class="sin"><b>${a[1]}</b><div class="aprog sm"><i style="width:${p}%"></i></div></div><div class="spct">${p}%<small>${c} учн.</small></div></div>`}).join('')}`)}
+function avWho(){AV.mode='detail';AV.from='stats';avDetail()}
+function avBind(s){let x0=0,y0=0,st0=0,on=false,mv=false,wx=0,wt=0;
+ s.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;st0=s.scrollTop;on=true;mv=false},true);
+ s.addEventListener('pointermove',e=>{if(on&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10))mv=true});
+ s.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=e.clientX-x0,dy=e.clientY-y0;
+  if(AV.mode==='detail'&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.2)return avStep(dx<0?1:-1);
+  if(dy>90&&dy>Math.abs(dx)*1.2&&st0<=2){if(AV.mode==='grid')avClose();else avBack()}});
+ s.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true);
+ s.addEventListener('wheel',e=>{if(AV.mode!=='detail'||Math.abs(e.deltaX)<Math.abs(e.deltaY))return;wx+=e.deltaX;const t=Date.now();if(t-wt<450)return;if(Math.abs(wx)>70){wt=t;avStep(wx>0?1:-1);wx=0}},{passive:true});
+ s.style.touchAction='pan-y'}
+
+// --- перевірка досягнень (додано Мрія)
+const NOTINC=/^(З-під котика|Зібрано на|Повернення заявки)/;
+function incomeSum(){if(!me)return 0;return me.cards.reduce((s,c)=>s+(c.ops||[]).filter(o=>o.a>0&&!NOTINC.test(o.t)).reduce((x,o)=>x+o.a,0),0)}
+const _chkAch5=chkAch;chkAch=function(){_chkAch5();if(!me||ADM||me.id==='fix')return;if(incomeSum()>=100000)giveAch('dream')};
+// На чорний день
+const _kPutOk5=kPutOk;kPutOk=function(){const c=card(),a=KF($('#km').value);const all=a>0&&a===c.bal;_kPutOk5();if(all&&card().bal===0)giveAch('rainy')};
+
+// --- повідомлення (+ термін дії картки, багонагороди)
+function noteCheck(){if(!me||ADM||document.querySelector('#ov.on'))return false;prep(me);if(!me.notes.length)return false;const n=me.notes[0];
+ if(n.t==='ach'){me.notes.shift();if(achO(n.id)&&!me.ach[n.id]){me.ach[n.id]=kNow();me.achNew[n.id]=1;achQ.push([n.id,0]);if(!achT)achNext();updAchBtn()}sv();return noteCheck()}
+ if(n.t==='exp'){sheet(`<div style="text-align:center"><div style="font-size:50px">💳</div><h3>Термін дії картки оновлено</h3><p style="color:var(--mut)">Тепер твої картки діють до <b>06/27</b>.</p></div><button class="btn" onclick="noteOk()">Добре</button>`);return true}
+ const u=n.from&&DB.users.find(x=>x.id===n.from);
+ if(n.t==='friend'){if(!u){me.notes.shift();sv();return noteCheck()}const on=me.fr.includes(u.id);
+  sheet(`<div style="text-align:center"><div style="font-size:50px">⭐</div><h3>${fullN(u)} ${/[ая]$/i.test(u.name||'')?'додала':'додав'} тебе в друзі!</h3></div>${on?'':`<button class="btn" onclick="noteFr('${u.id}')">Додати у відповідь ⭐</button>`}<button class="btn ${on?'':'s'}" onclick="noteOk()">Добре</button>`);return true}
+ if(n.t==='don'){sheet(`<div style="text-align:center"><div style="font-size:50px">${n.from?'🎁':'🪄'}</div><h3>${n.from&&u?fullN(u):'Хтось анонімно'} поклав ${fmt(n.a)} Ф під котика «${esc(n.k)}»!</h3>${n.fin?'<p style="color:#2fa36b;font-weight:800">Котик зібрав ціль! 🎉</p>':''}</div><button class="btn" onclick="noteOk()">Дякую!</button>`);return true}
+ me.notes.shift();sv();return noteCheck()}
+
+// --- головний екран: рядок курсу
+function homeMods(){if(ADM||!me)return;const m=document.querySelector('.menus');if(!m)return;
+ m.innerHTML=`<button onclick="friendsTab()">Друзі</button><button onclick="tr()">Переказати на картку</button>`;
+ if(!document.querySelector('.rate'))m.insertAdjacentHTML('afterend',`<div class="rate"><div>На картці ≈ <b>${UAH(card().bal)} грн</b></div><div class="rk">Курс: <b>${FX('10')} = 1 грн</b></div></div>`)}
+
+// --- вигнані котики: рахуємо приходи й відмови
+function exileYes(i){const e=me.exiled[i];if(!e)return closeS();e.came=(e.came||0)+1;if(actK().length>=KMAX){e.ask=kNow()+DAY;sv();closeS();return toast('Немає місця — у тебе вже 3 котики. Котик прийде ще завтра')}
+ me.exiled.splice(i,1);const t=kNow();me.kits.push({id:'k'+t,c:e.c||t,skin:e.skin,name:e.name,goal:e.goal,gcur:e.gcur,bal:0,own:0});stt().ret=(stt().ret||0)+1;sv();closeS();giveAch('returned');if(SCR==='kit')kitTab();toast('Котик знову вдома 🐾')}
+function exileNo(i){const e=me.exiled[i];if(e){e.came=(e.came||0)+1;e.ref=(e.ref||0)+1;e.ask=kNow()+(2+Math.random()*2)*DAY}sv();closeS()}
+
+// --- «Дії з карткою»: учень і вчитель
+const DEPIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v1M12 14.5v1M15.5 12h-1M9.5 12h-1M7 20v1.5M17 20v1.5"/></svg>';
+const SHIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M12 8.5v4.5M12 16h.01"/></svg>';
+const AIT2=[['cash','Обміняти віртуальні Фікси на готівкові','Заявка вчителю','#2fa36b','#5fd08f','wdTab()'],['back','Кешбек','Повертати Фікси за покупки','#f08a24','#ffb45c'],['cat','Покласти котику під животик','Скарбничка для Фіксів','#e0558f','#ff8fbf','kitTab()'],['dep','Оформити депозит','Фікси під відсоток','#159a8c','#4fd1c1'],['parts','Оплата частинами','Розбити покупку на частини','#3a7bd5','#6fa8ff'],['bank','Оформити кредит','Взяти Фікси в борг у банку','#7a4fd0','#a882ff']];
+const aIco=k=>k==='dep'?DEPIC:AIC[k];
+function tileH(ic,t,s,c1,c2,go,badge){return `<div class="atile" style="--ac:${c1};--ac2:${c2};--acs:${c1}55" onclick="${go||"toast('🔒 Ще в розробці — скоро буде доступно')"}"><div class="aic">${ic}</div><div class="att"><b>${t}</b><small>${s}</small></div>${badge?`<b class="wn">${badge}</b>`:''}${go?'<span class="aar">›</span>':`<span class="alk" title="Скоро">${LOCK}</span>`}</div>`}
+function actsTab(){TAB='acts';SCR='acts';
+ if(ADM){const nO=ordersAll().length;
+  app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Керування</b></div><div style="padding:16px 16px 90px">
+  ${tileH(AIC.cash,'Замовлення карток та готівки','Хто з учнів подав заявку','#2fa36b','#5fd08f','admOrders()',nO||'')}
+  ${tileH(AIC.cat,'Котики-скарбнички','Статистика і вигнані котики','#e0558f','#ff8fbf','admKits()')}
+  ${tileH(SHIC,'Шахраї','Надіслати шахрая учням','#d33','#ff7b7b','admScam2()')}
+  ${tileH('<span style="font-size:24px">🐞</span>','Багонагороди','Комашня, Багаюзер, Дихлофос','#7a4fd0','#a882ff','admBugs()')}</div>${drawerHTML()}`;return showTabs()}
+ app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Дії з карткою</b></div>
+ <div style="padding:16px 16px 90px">${AIT2.map(([ic,t,s,c1,c2,go])=>tileH(aIco(ic),t,s,c1,c2,go)).join('')}
+ <div class="asep"></div>${tileH(SHIC,'Про шахрайство','Як не потрапити на гачок','#d33','#ff7b7b','scamInfo()')}</div>${drawerHTML()}`;showTabs()}
+function admDrawer(){}
+
+// --- пам'ятка про шахрайство
+const SCI={cvv:'🔢',pass:'🔑',pin:'🏧',sms:'💬',card:'💳'},SCN={cvv:'Просять CVV-код',pass:'Просять пароль від застосунку',pin:'Просять ПІН-код картки',sms:'Просять код із SMS',card:'Просять номер картки і термін дії'};
+function scamInfo(){TAB='acts';SCR='scinfo';prep(me);const sc=me.sc;
+ app.innerHTML=`<div class="top"><button class="ib" onclick="drawer(1)">☰</button><b>Про шахрайство</b></div>
+ <div style="padding:14px 16px 90px"><div class="back" onclick="actsTab()">‹ Дії з карткою</div>
+ <div class="scst"><div><b>${sc.ok||0}</b><small>відігнано</small></div><div><b>${sc.fail||0}</b><small>повівся</small></div><div><b>${Object.keys(SCAMS).filter(k=>(sc.tc[k]||0)>0).length} / 5</b><small>видів знаю</small></div></div>
+ <div class="scrule">🛑 Справжній банк <b>ніколи</b> не просить CVV, ПІН-код, пароль чи код із SMS.</div>
+ ${Object.keys(SCAMS).map(k=>`<div class="sccard"><div class="sci">${SCI[k]}</div><div><b>${SCN[k]}</b><p class="scm">«${SCAMS[k].m[0]}»</p><p>${SCAMS[k].x}</p>${sc.tc[k]?`<small class="scok">Відігнано: ${sc.tc[k]}</small>`:''}</div></div>`).join('')}
+ <div class="sccard"><div class="sci">🕵️</div><div><b>Як розпізнати шахрая</b><p>• Тиснуть і лякають: «через 10 хвилин картку заблокують!»<br>• Обіцяють приз чи бонус за твої дані<br>• Просять секретні коди<br>• Ім'я відправника з помилкою: «Мяо6анк»</p><b>Що робити</b><p>Нічого не надсилай. Натисни «🚨 Це шахрай!» і розкажи дорослим чи вчителю.</p></div></div></div>${drawerHTML()}`;showTabs()}
+
+// --- мішок: замовлення карток та готівки
+function ordersAll(){const L=[];DB.users.forEach(u=>{if(u.id==='fix')return;(u.wd||[]).filter(w=>w.st==='wait').forEach(w=>L.push({k:'cash',u,w}));u.cards.filter(c=>c.phys===1).forEach(c=>L.push({k:'card',u,c}))});return L}
+function admOrders(){const L=ordersAll(),cash=L.filter(x=>x.k==='cash'),cards=L.filter(x=>x.k==='card');const by={};L.forEach(x=>{(by[x.u.id]=by[x.u.id]||{u:x.u,L:[]}).L.push(x)});
+ sheet(`<h3>Замовлення карток та готівки</h3><div class="scst"><div><b>${L.length}</b><small>усього заявок</small></div><div><b>${cash.length}</b><small>на готівку · ${fmt(cash.reduce((s,x)=>s+x.w.a,0))} Ф</small></div><div><b>${cards.length}</b><small>на фізичну картку</small></div></div>
+ ${Object.values(by).map(({u,L})=>{const cs=L.filter(x=>x.k==='cash');return `<div class="ordu"><b>${fullN(u)}</b><small>${cs.length?`${cs.length} на готівку (${fmt(cs.reduce((s,x)=>s+x.w.a,0))} Ф)`:''}${cs.length&&L.length>cs.length?' · ':''}${L.length>cs.length?'фізична картка':''}</small>
+ ${L.map(x=>x.k==='cash'?`<div class="ordi"><span>💵 ${fmt(x.w.a)} Ф <small>≈ ${UAH(x.w.a)} грн · ${x.w.d}${x.w.kit?' · з котика':''}</small></span><button class="ob ok" onclick="admWdDo('${u.id}','${x.w.id}',1)">Видати</button><button class="ob no" onclick="admWdDo('${u.id}','${x.w.id}',0)">Відхилити</button></div>`
+ :`<div class="ordi"><span>🪪 Фізична картка •••• ${x.c.num.slice(-4)}</span><button class="ob ok" onclick="admPhys('${x.c.num}')">Видано</button></div>`).join('')}</div>`}).join('')||'<p style="color:var(--mut)">Нових заявок немає ✨</p>'}
+ <button class="btn s" onclick="closeS()">Закрити</button>`)}
+function admWdDo(uid,wid,ok){const u=DB.users.find(x=>x.id===uid),w=u&&(u.wd||[]).find(x=>x.id===wid);if(!w||w.st!=='wait')return admOrders();
+ const f=DB.fix.cards[0];if(ok){w.st='ok';f.bal+=w.a;addOp(f,'Обмін на готівку: '+uname(u),w.a)}
+ else{w.st='no';const c=u.cards.find(x=>x.num===w.num)||u.cards[0];if(c){c.bal+=w.a;addOp(c,'Повернення заявки на готівку',w.a)}}sv();admOrders();if(SCR==='acts')actsTab()}
+function admPhys(num){const c=allCards().find(x=>x.num===num);if(c){c.phys=2;sv()}admOrders();if(SCR==='acts')actsTab()}
+
+// --- мішок: котики-скарбнички
+function admKits(){const us=kidUsers();us.forEach(prep);const act=us.reduce((s,u)=>s+u.kits.filter(k=>!k.done).length,0),dn=us.reduce((s,u)=>s+u.kits.filter(k=>k.done).length,0);
+ const ex=us.flatMap(u=>u.exiled.map((e,i)=>({u,e,i}))),ret=us.reduce((s,u)=>s+(u.st.ret||0),0),exp=us.reduce((s,u)=>s+(u.st.exp||0),0),ref=ex.reduce((s,x)=>s+(x.e.ref||0),0);
+ sheet(`<h3>Котики-скарбнички</h3><div class="scst"><div><b>${act}</b><small>активні</small></div><div><b>${dn}</b><small>зібрали ціль</small></div><div><b>${exp}</b><small>вигнано</small></div></div>
+ <div class="scst"><div><b>${ret}</b><small>повернулись</small></div><div><b>${ex.length}</b><small>блукають</small></div><div><b>${ref}</b><small>відмов</small></div></div>
+ <div class="frh">Вигнані котики</div>${ex.length?ex.map(({u,e,i})=>`<div class="exr"><div class="kph sm">${catImg(e.skin,'sad')}</div><div class="kin"><b>«${esc(e.name)}»</b><small>${fullN(u)}<br>Приходив: ${e.came||0} · відмов: ${e.ref||0}${e.ask>kNow()?' · наступний візит '+kDate(e.ask):' · чекає, коли власник зайде'}</small></div><button class="fhelp" style="background:#2fa36b" onclick="admKitSend('${u.id}',${i})">Відіслати</button></div>`).join(''):'<p style="color:var(--mut)">Вигнаних котиків немає</p>'}
+ <div class="frh">Котики учнів</div>${us.filter(u=>u.kits.length).map(u=>`<div class="ordi"><span>${fullN(u)}</span><small>${u.kits.filter(k=>!k.done).length} акт. · ${u.kits.filter(k=>k.done).length} зібр. · ${fmt(u.kits.reduce((s,k)=>s+k.bal,0))} Ф</small></div>`).join('')||'<p style="color:var(--mut)">Поки ні в кого немає котиків</p>'}
+ <button class="btn s" onclick="closeS()">Закрити</button>`)}
+function admKitSend(uid,i){const u=DB.users.find(x=>x.id===uid),e=u&&u.exiled[i];if(!e)return;e.ask=0;sv();toast('🐾 Котик піде до власника, щойно той зайде');admKits()}
+
+// --- мішок: шахраї (кілька учнів + пошук)
+let scSel=new Set(),scQ='';
+function admScam2(){scSel=new Set();scQ='';admScamR()}
+function admScamR(){const us=kidUsers().filter(u=>!scQ||(uname(u)+' '+(u.nick||'')).toLowerCase().includes(scQ.toLowerCase()));us.forEach(prep);
+ const h=`<h3>Шахраї</h3><p style="color:var(--mut);margin-top:0">Обрані учні побачать шахрая, щойно відкриють Мяобанк.</p><input id="scq" value="${esc(scQ)}" placeholder="Пошук учня" oninput="scQ=this.value;admScamList()">
+ <div class="row" style="gap:8px;margin:6px 0"><button class="ob" onclick="kidUsers().forEach(u=>scSel.add(u.id));admScamList()">Обрати всіх</button><button class="ob" onclick="scSel.clear();admScamList()">Зняти всіх</button></div><div id="scl"></div>
+ <button class="btn" id="scgo" onclick="admScamGo()">Надіслати шахрая</button><button class="btn s" onclick="closeS()">Закрити</button>`;
+ sheet(h);admScamList()}
+function admScamList(){const us=kidUsers().filter(u=>!scQ||(uname(u)+' '+(u.nick||'')).toLowerCase().includes(scQ.toLowerCase()));const l=$('#scl');if(!l)return;
+ l.innerHTML=us.map(u=>{prep(u);return `<label class="chk"><input type="checkbox" ${scSel.has(u.id)?'checked':''} onchange="this.checked?scSel.add('${u.id}'):scSel.delete('${u.id}');admScamBtn()"><span>${fullN(u)}<small>✅ ${u.sc.ok||0} · ❌ ${u.sc.fail||0}${u.sc.next===0?' · ⏳ шахрай чекає':''}</small></span></label>`}).join('')||'<p style="color:var(--mut)">Нікого не знайдено</p>';admScamBtn()}
+function admScamBtn(){const b=$('#scgo');if(b)b.textContent=scSel.size?`Надіслати шахрая (${scSel.size})`:'Обери учнів'}
+function admScamGo(){if(!scSel.size)return;scSel.forEach(id=>{const u=DB.users.find(x=>x.id===id);if(u){prep(u);u.sc.next=0}});sv();toast('🕵️ Шахрая надіслано: '+scSel.size);scSel.clear();admScamList()}
+
+// --- мішок: багонагороди з 7 секундами на скасування
+const BUGS=[['bug1','Комашня','1 баг','🐜'],['bug5','Багаюзер','5 багів','🐞'],['bug10','Дихлофос','10 багів','🧴']];
+let bgA='bug1',bgU=null,bgQ='',bgP=null;
+function admBugs(){bgQ='';bgU=null;admBugsR()}
+function admBugsR(){sheet(`<h3>Багонагороди</h3><div class="bgch">${BUGS.map(b=>`<button class="${bgA===b[0]?'on':''}" onclick="bgA='${b[0]}';admBugsR()"><span>${b[3]}</span>${b[1]}<small>${b[2]}</small></button>`).join('')}</div>
+ <input id="bgq" value="${esc(bgQ)}" placeholder="Пошук учня" oninput="bgQ=this.value;admBugList()"><div id="bgl"></div><div id="bgst"></div>
+ <button class="btn" onclick="admBugGo()">Видати</button><button class="btn s" onclick="closeS()">Закрити</button>`);admBugList();bgStatus()}
+function admBugList(){const l=$('#bgl');if(!l)return;const us=kidUsers().filter(u=>!bgQ||(uname(u)+' '+(u.nick||'')).toLowerCase().includes(bgQ.toLowerCase()));
+ l.innerHTML=us.map(u=>`<label class="chk"><input type="radio" name="bgu" ${bgU===u.id?'checked':''} onchange="bgU='${u.id}'"><span>${fullN(u)}<small>${BUGS.filter(b=>hasA(u,b[0])).map(b=>b[3]).join(' ')||'—'}</small></span></label>`).join('')||'<p style="color:var(--mut)">Нікого не знайдено</p>'}
+function admBugGo(){const u=DB.users.find(x=>x.id===bgU);if(!u)return toast('Обери учня');prep(u);if(hasA(u,bgA))return toast('У цього учня вже є ця нагорода');
+ bugCommit();bgP={uid:u.id,id:bgA,end:Date.now()+7000};bgP.t=setInterval(bgStatus,250);bgStatus()}
+function bgStatus(){const s=$('#bgst');if(!bgP){if(s)s.innerHTML='';return}const left=Math.ceil((bgP.end-Date.now())/1000);if(left<=0)return bugCommit();
+ const u=DB.users.find(x=>x.id===bgP.uid),b=BUGS.find(x=>x[0]===bgP.id);if(s)s.innerHTML=`<div class="bgp">${b[3]} «${b[1]}» → ${u?uname(u):''}<button onclick="bugCancel()">Скасувати (${left})</button></div>`}
+function bugCancel(){if(!bgP)return;clearInterval(bgP.t);bgP=null;bgStatus();toast('Скасовано')}
+function bugCommit(){if(!bgP)return;clearInterval(bgP.t);const p=bgP;bgP=null;const u=DB.users.find(x=>x.id===p.uid);if(u){prep(u);if(!u.notes.some(n=>n.t==='ach'&&n.id===p.id))u.notes.push({t:'ach',id:p.id,ts:kNow()});sv()}bgStatus();admBugList()}
+const _closeS6=closeS;closeS=function(){bugCommit();_closeS6()};
+
+// --- мішок: переказ / списання з призначенням платежу
+function oc(n){oN=n;const c=allCards().find(x=>x.num===n);sheet(`<h3>${spc(n)}</h3><p style="margin-bottom:8px">Баланс: ${FX(fmt(c.bal))}</p><input id="am" type="number" min="0" step="0.01" placeholder="Сума у Фіксах"><input id="pp" maxlength="60" placeholder="Призначення платежу (обов'язково)"><div class="err" id="er"></div>
+ <button class="btn" onclick="oa('t')">Переказати на картку</button><button class="btn s" onclick="oa('w')">Списати з картки</button><button class="btn s" onclick="oa('b')">${c.blocked?'Розблокувати':'Заблокувати'} картку</button><button class="btn s" onclick="oth()">Назад</button>`)}
+function oa(k){const t=allCards().find(x=>x.num===oN),f=card();
+ if(k==='b'){t.blocked=!t.blocked;sv();return oc(oN)}
+ const a=Math.round(parseFloat($('#am').value)*100),p=($('#pp').value||'').trim(),E=x=>$('#er').textContent=x;if(!(a>0))return E('Вкажіть суму');if(!p)return E('Вкажіть призначення платежу');
+ const u=DB.users.find(x=>x.cards.includes(t));
+ if(k==='t'){if(a>f.bal)return E('Недостатньо Фіксів');f.bal-=a;t.bal+=a;addOp(f,p+' → '+(u?uname(u):'•••• '+oN.slice(-4)),-a);addOp(t,p,a,{tr:1,ba:t.bal})}
+ else{if(a>t.bal)return E('На картці немає стільки Фіксів');t.bal-=a;f.bal+=a;addOp(t,p,-a);addOp(f,p+' ← '+(u?uname(u):'•••• '+oN.slice(-4)),a)}
+ sv();oc(oN);toast('Готово ✅')}
+
+// --- панель «Повідомлення від кота»: згортається при натисканні деінде
+document.addEventListener('pointerdown',e=>{const p=$('#cp');if(!p||!p.classList.contains('on'))return;const t=e.target;if(t.closest&&(t.closest('#cpt,#cpu,#cph')||t.closest('button[onclick="cpSend()"]')))return;cpOpen(0)},true);
+
+// --- старт
+function welcome(){LU=null;app.innerHTML=`<div class="auth wl"><div class="wt">МЯОБАНК</div><div class="wb"><button class="btn" onclick="reg()">Зареєструватись</button><button class="btn s" onclick="login()">Увійти</button></div></div>`}
+
+// --- покрокова реєстрація
+const DIM=(m,y)=>m===2?((y%4===0&&y%100!==0)||y%400===0?29:28):[4,6,9,11].includes(m)?30:31;
+const YRS=[];for(let y=1950;y<=2018;y++)YRS.push(y);
+let RG={},RSTEP=0;
+const RSTEPS=['phone','name','surname','dob','nick','pass','pin','sys'];
+function regStart(){RG={d:1,m:1,y:2012,sys:'Visa'};RSTEP=0;regR()}
+reg=regStart;
+function regR(){const s=RSTEPS[RSTEP],n=RSTEPS.length;let b='',next='Продовжити';
+ if(s==='phone')b=`<h2>Твій номер телефону</h2><div class="ph"><span>+38</span><input id="ri" inputmode="numeric" maxlength="10" placeholder="0XXXXXXXXX" value="${RG.phone||''}" oninput="this.value=this.value.replace(/\\D/g,'')"></div>`;
+ if(s==='name')b=`<h2>Як тебе звати?</h2><input id="ri" placeholder="Ім'я" value="${esc(RG.name||'')}">`;
+ if(s==='surname')b=`<h2>Твоє прізвище</h2><input id="ri" placeholder="Прізвище" value="${esc(RG.surname||'')}">`;
+ if(s==='dob')b=`<h2>Дата народження</h2><div class="whs"><div class="whsel"></div>${whH('wd',dayL(),1)}${whH('wm',MON,1)}${whH('wy',YRS,0)}</div><p class="rnote">🔮 Обери уважно: дата народження впливає на подальше майбутнє.</p>`;
+ if(s==='nick')b=`<h2>Нікнейм</h2><p class="rnote" style="margin-top:0">За ним друзі зможуть тебе знайти. Можна пропустити.</p><input id="ri" placeholder="Нікнейм" value="${esc(RG.nick||'')}">`;
+ if(s==='pass')b=`<h2>Пароль для входу</h2><p class="rnote" style="margin-top:0">4 цифри — ним ти входитимеш у Мяобанк.</p><input id="ri" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${RG.pass||''}">`;
+ if(s==='pin')b=`<h2>ПІН-код картки</h2><p class="rnote" style="margin-top:0">Інші 4 цифри — секретний код твоєї картки. Нікому його не кажи!</p><input id="ri" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${RG.pin||''}">`;
+ if(s==='sys')b=`<h2>Обери картку</h2><div class="syspick"><div class="sysc ${RG.sys==='Visa'?'on':''}" onclick="RG.sys='Visa';regR()"><span class="vs">VISA</span></div><div class="sysc ${RG.sys==='Mastercard'?'on':''}" onclick="RG.sys='Mastercard';regR()"><span class="mc"><i style="position:static"></i><i style="position:static"></i></span><small>Mastercard</small></div></div>`;
+ if(s==='sys')next='Створити картку';
+ app.innerHTML=`<div class="auth rg"><div class="rgp"><i style="width:${(RSTEP+1)/n*100}%"></i></div><div class="rgs">Крок ${RSTEP+1} з ${n}</div>${b}<div class="err" id="er"></div>
+ <button class="btn" onclick="regNext()">${next}</button>${s==='nick'?'<button class="btn s" onclick="RG.nick=\'\';RSTEP++;regR()">Пропустити</button>':''}<button class="btn s" onclick="regBack()">Назад</button></div>`;
+ if(s==='dob')dobInit();const i=$('#ri');if(i){i.focus();i.addEventListener('keydown',e=>{if(e.key==='Enter')regNext()})}}
+function regBack(){if(RSTEP===0)return welcome();if(RSTEPS[RSTEP]==='dob')dobRead();RSTEP--;regR()}
+function regNext(){const s=RSTEPS[RSTEP],v=($('#ri')||{}).value,E=t=>$('#er').textContent=t,V=(v||'').trim();
+ if(s==='phone'){if(!/^\d{10}$/.test(V))return E('Номер телефону: 10 цифр після +38');if(DB.users.some(u=>u.phone==='+38'+V))return E('Акаунт з таким номером уже існує');RG.phone=V}
+ if(s==='name'){if(!V)return E("Напиши ім'я");RG.name=V}
+ if(s==='surname'){if(!V)return E('Напиши прізвище');RG.surname=V}
+ if(s==='dob')dobRead();
+ if(s==='nick'){const n=V.replace(/^@/,'');if(n&&!/^[\wА-Яа-яІіЇїЄєҐґ'.-]{2,20}$/.test(n))return E('Нікнейм: 2–20 літер або цифр, без пробілів');if(nickTaken(n))return E('Такий нікнейм уже зайнятий — придумай інший');RG.nick=n}
+ if(s==='pass'){if(!/^\d{4}$/.test(V))return E('Пароль — рівно 4 цифри');RG.pass=V}
+ if(s==='pin'){if(!/^\d{4}$/.test(V))return E('ПІН-код — рівно 4 цифри');RG.pin=V}
+ if(s==='sys')return regFinish();
+ RSTEP++;regR()}
+function regFinish(){const dob=String(RG.d).padStart(2,'0')+'.'+String(RG.m).padStart(2,'0')+'.'+RG.y;
+ const u={id:'u'+kNow(),surname:RG.surname,name:RG.name,dob,phone:'+38'+RG.phone,nick:RG.nick||'',pin:RG.pass,avatar:'',cards:[newCard(RG.sys)],expN:1};u.cards[0].cpin=RG.pin;
+ const ow=OW.find(o=>o[0].toLowerCase()===u.surname.toLowerCase()&&o[1].toLowerCase()===u.name.toLowerCase()&&o[2]===u.dob&&!allCards().some(c=>c.num===o[3]));
+ if(ow){u.owner=true;u.cards[0].num=ow[3];u.cards[0].bal=500000;addOp(u.cards[0],'Кіт з мішка',500000)}
+ DB.users.push(u);me=u;ci=0;st=0;try{localStorage.setItem('fixlast',u.id)}catch(e){}sv();home();if(ow)cat(ow[4],{ms:9000})}
+// колеса дати: дні й місяці крутяться по колу, роки 1950–2018
+const dayL=()=>Array.from({length:DIM(RG.m,RG.y)},(_,i)=>i+1);
+function whH(id,items,loop){const r=loop?7:1;let h='';for(let k=0;k<r;k++)items.forEach((x,i)=>h+=`<div class="wi" data-i="${i}">${x}</div>`);return `<div class="wh" id="${id}" data-n="${items.length}" data-loop="${loop?1:0}">${h}</div>`}
+function wSet(id,i){const w=$('#'+id);if(!w)return;const n=+w.dataset.n;w.scrollTop=((w.dataset.loop==='1'?3*n:0)+i)*40;wHl(w)}
+function wGet(id){const w=$('#'+id);if(!w)return 0;const n=+w.dataset.n;return ((Math.round(w.scrollTop/40))%n+n)%n}
+function wHl(w){const k=Math.round(w.scrollTop/40);[...w.children].forEach((e,j)=>e.classList.toggle('on',j===k))}
+function wBind(id,cb){const w=$('#'+id);let t;w.onscroll=()=>{wHl(w);clearTimeout(t);t=setTimeout(()=>{if(!w.isConnected||$('#'+id)!==w)return;const n=+w.dataset.n,i=wGet(id);if(w.dataset.loop==='1'){const k=Math.round(w.scrollTop/40);if(k<2*n||k>=5*n){w.scrollTop=(3*n+i)*40;wHl(w)}}cb&&cb(i)},120)};
+ w.onclick=e=>{const it=e.target.closest('.wi');if(!it)return;w.scrollTo({top:[...w.children].indexOf(it)*40,behavior:'smooth'})}}
+function dobInit(){wSet('wd',RG.d-1);wSet('wm',RG.m-1);wSet('wy',YRS.indexOf(RG.y));
+ wBind('wd',i=>{RG.d=i+1});wBind('wm',i=>{RG.m=i+1;dayFix()});wBind('wy',i=>{RG.y=YRS[i];dayFix()})}
+function dayFix(){const n=DIM(RG.m,RG.y),w=$('#wd');if(!w||+w.dataset.n===n)return;RG.d=Math.min(RG.d,n);w.outerHTML=whH('wd',dayL(),1);wSet('wd',RG.d-1);wBind('wd',i=>{RG.d=i+1})}
+function dobRead(){if(!$('#wd'))return;RG.m=wGet('wm')+1;RG.y=YRS[wGet('wy')];RG.d=Math.min(wGet('wd')+1,DIM(RG.m,RG.y))}
+
+function refresh(){rebind();if(!me)return;const o=$('#ov'),d=$('#dr'),ae=document.activeElement;
+ if((o&&o.classList.contains('on'))||(d&&d.classList.contains('on'))||(ae&&ae.tagName==='INPUT'&&app.contains(ae))){const b=$('#bl');if(b)b.innerHTML=FX(fmt(card().bal));return}
+ if(ADM)return SCR==='acts'?actsTab():home();({kit:kitTab,wd:wdTab,acts:actsTab,shop:shopTab,fr:friendsTab,scinfo:scamInfo}[SCR]||home)()}
+
+// ===== v1.1.7: легкий сніжок на всіх екранах (справжні маленькі сніжинки) =====
+(function snow(){if(window._snow)return;window._snow=1;
+ const cv=document.createElement('canvas');cv.id='snow';document.body.appendChild(cv);const cx=cv.getContext('2d');
+ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ // заготовки сніжинок: 6 променів з гілочками
+ function flake(R,branch){const s=Math.ceil(R*2+4),c=document.createElement('canvas'),d=Math.min(window.devicePixelRatio||1,2);c.width=c.height=s*d;const g=c.getContext('2d');g.scale(d,d);g.translate(s/2,s/2);
+  g.strokeStyle='#fff';g.lineCap='round';g.lineWidth=Math.max(.9,R/6);g.shadowColor='#ffffff99';g.shadowBlur=1.5;
+  for(let i=0;i<6;i++){g.save();g.rotate(i*Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-R);
+   if(branch){const b=R*.55,l=R*.32;g.moveTo(0,-b);g.lineTo(-l*.7,-b-l*.7);g.moveTo(0,-b);g.lineTo(l*.7,-b-l*.7)}g.stroke();g.restore()}
+  return {c,s}}
+ const SPR=[flake(3,0),flake(3.5,1),flake(4.5,1),flake(5.5,1)];
+ let W=0,H=0,dpr=1,F=[];
+ function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(40,Math.max(16,W*H/22000))*(RM?.4:1));while(F.length<n)F.push(mk(true));F.length=n}
+ function mk(any){const k=Math.floor(Math.random()*SPR.length);return {x:Math.random()*W,y:any?Math.random()*H:-12,k,vy:12+k*4+Math.random()*10,sw:8+Math.random()*16,sp:.25+Math.random()*.6,ph:Math.random()*6.28,rot:Math.random()*6.28,vr:(Math.random()-.5)*.8,a:.45+Math.random()*.35}}
+ let last=performance.now();
+ function fr(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(document.hidden)return requestAnimationFrame(fr);cx.clearRect(0,0,W,H);
+  for(const f of F){f.y+=f.vy*dt*(RM?.5:1);f.ph+=f.sp*dt;f.rot+=f.vr*dt;const x=f.x+Math.sin(f.ph)*f.sw;
+   if(f.y>H+12){Object.assign(f,mk(false))}const S=SPR[f.k];
+   cx.globalAlpha=f.a;cx.save();cx.translate(x,f.y);cx.rotate(f.rot);cx.drawImage(S.c,-S.s/2,-S.s/2,S.s,S.s);cx.restore()}
+  requestAnimationFrame(fr)}
+ addEventListener('resize',size);size();requestAnimationFrame(fr)})();
+
+// ===== v1.1.8: паролі, ПІН-коди і код-слово зберігаються лише як хеш =====
+function H(s){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const b=new TextEncoder().encode(s),l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const bl=l*8;m[n-4]=bl>>>24;m[n-3]=bl>>>16&255;m[n-2]=bl>>>8&255;m[n-1]=bl&255;m[n-5]=Math.floor(bl/2**32)&255;
+ let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Array(64),r=(x,k)=>x>>>k|x<<(32-k);
+ for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=m[o+i*4]<<24|m[o+i*4+1]<<16|m[o+i*4+2]<<8|m[o+i*4+3];
+  for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3,s1=r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10;w[i]=w[i-16]+s0+w[i-7]+s1|0}
+  let[a,bb,c,d,e,f,g,hh]=h;for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=e&f^~e&g,t1=hh+S1+ch+K[i]+w[i]|0,S0=r(a,2)^r(a,13)^r(a,22),mj=a&bb^a&c^bb&c,t2=S0+mj|0;hh=g;g=f;f=e;e=d+t1|0;d=c;c=bb;bb=a;a=t1+t2|0}
+  h=h.map((x,i)=>x+[a,bb,c,d,e,f,g,hh][i]|0)}
+ return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const ADM_H='96c53c10979bcf33fa8c1c3819fd3c99bb2d053c42b8e0c0ad353463304972b9';
+const wH=w=>H('myaobank-adm|'+w);
+function wordOk(v){return wH(v)===(DB.wordH||ADM_H)}
+function pinOk(u,v){if(!u)return false;if(u.pinH)return u.pinH===H(u.id+'|'+v);return u.pin!=null&&u.pin===v}
+function setPin(u,v){u.pinH=H(u.id+'|'+v);delete u.pin}
+function hashAll(){let ch=false;if(DB.word){DB.wordH=wH(DB.word);DB.word=null;ch=true}
+ (DB.users||[]).forEach(u=>{if(u.pin!=null){setPin(u,u.pin);ch=true}(u.cards||[]).forEach(c=>{if(c.cpin!=null){c.cpinH=H(c.num+'|'+c.cpin);delete c.cpin;ch=true}})});return ch}
+const _build8=build;build=function(m){_build8(m);if(hashAll()&&ready)setTimeout(sv,50)};
+function docsOf(){const o={},add=u=>{const{cards,...r}=u,cs=cards||[];o['users/'+u.id]=JSON.stringify({...r,cn:cs.map(c=>c.num)});cs.forEach(c=>o['cards/'+c.num]=JSON.stringify({...c,own:u.id}))};
+ DB.users.forEach(add);if(DB.fix)add(DB.fix);o['meta/adm']=JSON.stringify({wh:DB.wordH||ADM_H});return o}
+// реєстрація: пароль і ПІН-код одразу хешуються
+const _regFinish8=regFinish;regFinish=function(){const p=RG.pass,c=RG.pin;_regFinish8();if(me&&me.id!=='fix'){setPin(me,p);const k=me.cards[0];if(k){delete k.cpin;k.cpinH=H(k.num+'|'+c)}sv()}};
+if(hashAll())sv();
+
+// ===== v1.1.9: резервна копія всіх даних у мішку =====
+function backupJSON(){const o=docsOf();return JSON.stringify({app:'myaobank',ver:'v1.1.9',at:new Date(kNow()).toISOString(),docs:o},null,1)}
+function admBackup(){const j=backupJSON(),n=Object.keys(JSON.parse(j).docs).length,P=kParts(),name=`myaobank-backup-${P.y}-${String(P.M).padStart(2,'0')}-${String(P.D).padStart(2,'0')}.json`;
+ let ok=false;try{const b=new Blob([j],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok=true}catch(e){}
+ sheet(`<h3>Резервна копія</h3><p>Записів у копії: <b>${n}</b> (учні, картки, налаштування).</p>
+ <p style="color:var(--mut)">Файл <b>${name}</b> має завантажитися сам. Якщо не завантажився — натисни «Скопіювати» і встав текст у порожній файл.</p>
+ <button class="btn" onclick="admBackupCopy()">Скопіювати</button><button class="btn s" onclick="closeS()">Закрити</button><div id="bkst" class="avsm"></div>`)}
+function admBackupCopy(){const j=backupJSON();try{navigator.clipboard.writeText(j).then(()=>{$('#bkst').textContent='Скопійовано ✅'},()=>{$('#bkst').textContent='Не вдалося скопіювати'})}catch(e){$('#bkst').textContent='Не вдалося скопіювати'}}
+const _acts9=actsTab;actsTab=function(){_acts9();if(!ADM)return;const w=document.querySelector('#app .top+div');if(w)w.insertAdjacentHTML('beforeend',tileH('<span style="font-size:24px">💾</span>','Резервна копія','Скачати всі дані одним файлом','#3a7bd5','#6fa8ff','admBackup()'))};
+
 me?home():welcome();
 </script></body></html>
