@@ -1,0 +1,126 @@
+rules_version = '2';
+// Мяобанк v1.2.0 — правила бази. Кожен учень бачить лише своє + публічні дані інших.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed() { return request.auth != null; }
+
+    // Вчитель: є запис admins/{uid}, створений із правильним код-словом, і 2 години ще не минули
+    function admin() {
+      return signed()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.until > request.time;
+    }
+    // Хто я (номер учня) — для читання
+    function myId() {
+      return signed() && exists(/databases/$(database)/documents/owners/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/owners/$(request.auth.uid)).data.id : '-';
+    }
+    // Хто я — для запису (враховує записи в тій самій пачці)
+    function myIdAfter() {
+      return signed() && existsAfter(/databases/$(database)/documents/owners/$(request.auth.uid))
+        ? getAfter(/databases/$(database)/documents/owners/$(request.auth.uid)).data.id : '-';
+    }
+
+    // Зв'язок «акаунт входу → учень»
+    match /owners/{uid} {
+      allow read: if admin() || (signed() && request.auth.uid == uid);
+      allow create: if admin() || (signed() && request.auth.uid == uid && (
+        // новий учень: такого учня ще не було, і він створюється в цій самій пачці
+        (!('rk' in request.resource.data)
+          && !exists(/databases/$(database)/documents/priv/$(request.resource.data.id))
+          && existsAfter(/databases/$(database)/documents/priv/$(request.resource.data.id)))
+        // відновлення паролю кодом від вчителя
+        || ('rk' in request.resource.data
+          && exists(/databases/$(database)/documents/resets/$(request.resource.data.rk))
+          && get(/databases/$(database)/documents/resets/$(request.resource.data.rk)).data.id == request.resource.data.id
+          && get(/databases/$(database)/documents/resets/$(request.resource.data.rk)).data.until > request.time)
+      ));
+      allow update: if admin();
+      allow delete: if admin() || (signed() && resource.data.id == myIdAfter());
+    }
+
+    // Версія входу для номера телефону (ключ — хеш номера). Читати може будь-хто, щоб увійти.
+    match /lg/{k} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if admin() || (signed()
+        && getAfter(/databases/$(database)/documents/priv/$(myIdAfter())).data.ph == k);
+      allow update: if admin() || (signed()
+        && existsAfter(/databases/$(database)/documents/owners/$(request.auth.uid))
+        && 'rk' in getAfter(/databases/$(database)/documents/owners/$(request.auth.uid)).data
+        && get(/databases/$(database)/documents/resets/$(getAfter(/databases/$(database)/documents/owners/$(request.auth.uid)).data.rk)).data.ph == k);
+      allow delete: if admin();
+    }
+
+    // Особисті дані учня (телефон, дата народження, операції, котики) — лише власник і вчитель
+    match /priv/{id} {
+      allow read: if admin() || myId() == id;
+      allow create, update: if admin() || (id != 'fix' && myIdAfter() == id);
+      allow delete: if admin();
+    }
+
+    // Картки (баланс, операції, CVV) — лише власник і вчитель
+    match /card/{num} {
+      allow read: if admin() || (signed() && resource.data.own == myId());
+      allow create: if admin() || (request.resource.data.own != 'fix' && request.resource.data.own == myIdAfter());
+      allow update: if admin() || (resource.data.own == myIdAfter() && request.resource.data.own == resource.data.own);
+      allow delete: if admin();
+    }
+
+    // Публічне: ім'я, прізвище, нікнейм, аватарка, номери карток, досягнення — бачать усі, хто увійшов
+    match /pub/{id} {
+      allow read: if signed();
+      allow create, update: if admin() || (id != 'fix' && myIdAfter() == id);
+      allow delete: if admin();
+    }
+
+    // Активні котики — лише власник, друзі зі списку fr і вчитель
+    match /fk/{id} {
+      allow read: if admin() || (signed() && (myId() == id || myId() in resource.data.fr));
+      allow create, update: if admin() || myIdAfter() == id;
+      allow delete: if admin();
+    }
+
+    // «Посилки»: перекази, допомога котикам, «додав у друзі». Отримувач зараховує сам або вчитель.
+    match /inbox/{m} {
+      allow create: if signed()
+        && request.resource.data.keys().hasOnly(['to', 'from', 'ts', 'j'])
+        && request.resource.data.from == myId()
+        && request.resource.data.to is string
+        && request.resource.data.ts == request.time
+        && request.resource.data.j is string && request.resource.data.j.size() < 20000;
+      allow read, delete: if admin() || (signed() && resource.data.to == myId());
+    }
+
+    // Сесія мішка: створюється лише з правильним код-словом, максимум на 2 години
+    match /admins/{uid} {
+      allow create, update: if signed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['w', 'until'])
+        && request.resource.data.w == get(/databases/$(database)/documents/secret/adm).data.word
+        && request.resource.data.until < request.time + duration.value(2, 'h');
+      allow read, delete: if signed() && request.auth.uid == uid;
+    }
+
+    // Код-слово: ніхто не читає; змінити може лише вчитель у мішку
+    match /secret/{d} {
+      allow read: if false;
+      allow write: if admin();
+    }
+
+    // Коди відновлення від вчителя (ключ знає лише той, хто знає код)
+    match /resets/{k} {
+      allow get: if true;
+      allow list: if admin();
+      allow create, update: if admin();
+      allow delete: if admin() || (signed()
+        && existsAfter(/databases/$(database)/documents/owners/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/owners/$(request.auth.uid)).data.rk == k);
+    }
+
+    // Стара база (до v1.2.0): лише вчитель може прочитати для перенесення
+    match /users/{x} { allow read: if admin(); }
+    match /cards/{x} { allow read: if admin(); }
+    match /meta/{x} { allow read: if admin(); }
+  }
+}

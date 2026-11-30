@@ -404,18 +404,17 @@ body:has(#achpop) #toast{top:92px}
 .sysc small{font-weight:800;font-size:12px}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200}
 </style></head><body>
-<div id="app"></div><div class="ver">v1.1.9</div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+<div id="app"></div><div class="ver">v1.2.0</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
 const FBCFG={apiKey:"AIzaSyBHkE6SLI_T8JwLeN0oWc6KjFmkPCB22w0",authDomain:"bank-fiks.firebaseapp.com",projectId:"bank-fiks",storageBucket:"bank-fiks.firebasestorage.app",messagingSenderId:"381304976464",appId:"1:381304976464:web:b8ba564953064097cd0d55"};
-async function fbInit(){firebase.initializeApp(FBCFG);return firebase.firestore()}
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+async function fbInit(){return null} // v1.2.0: база запускається в fbBoot()
 
 
 const R=14,$=s=>document.querySelector(s),app=$('#app');
 let DB,me=null,ci=0,st=0,ADM=false,realMe=null,tmOn=false,tm=null,ct=null,dbh=null,last={},pt=null,ready=false,rem={};
 const ld=()=>{try{return JSON.parse(localStorage.getItem('fixdb'))||{users:[]}}catch(e){return{users:[]}}};
-const sv=()=>{push();try{if(me&&me.id!=='fix')localStorage.setItem('fixlast',me.id);localStorage.setItem('fixdb',JSON.stringify(DB));localStorage.setItem('fixme',ADM&&realMe?realMe.id:(me&&me.id!=='fix'?me.id:''))}catch(e){}};
-DB=ld();
+const sv=()=>{push()}; // v1.2.0: нічого не зберігаємо в браузері, крім своїх даних (fixmine)
+DB={users:[]};try{localStorage.removeItem('fixdb');localStorage.removeItem('fixme')}catch(e){} // v1.2.0: стара копія всіх даних видаляється
 try{const i=localStorage.getItem('fixme');me=DB.users.find(u=>u.id===i)||null}catch(e){}
 const fmt=b=>Math.floor(b/100)+', '+String(b%100).padStart(2,'0');
 const FX=n=>`${n}<span class="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6.5" ry="5.2"/><line x1="12" y1="2" x2="12" y2="22"/></svg></span>`;
@@ -464,7 +463,7 @@ ${me.cards.length>1?`<div class="dots">${me.cards.map((x,i)=>`<span class="${i==
 ${c.ops.length?'<div class="lnk" onclick="allOps()">Усі операції</div>':''}</div>
 <div class="ov" id="ov" onclick="closeS()"></div><div class="ov" id="dov" onclick="drawer(0)"></div>
 <div class="drawer" id="dr"><div style="text-align:center">${me.avatar?`<img class="av" src="${me.avatar}">`:'<div class="av"></div>'}<b>${uname(me)}</b><div style="font-size:12px;color:var(--mut)">${me.nick?'@'+me.nick:''}</div></div>
-<div class="it" onclick="profile()" style="margin-top:14px">Профіль</div><div class="it" onclick="acts()">Дії з карткою</div><div class="it" onclick="me=null;sv();st=0;welcome()">Вийти</div>
+<div class="it" onclick="profile()" style="margin-top:14px">Профіль</div><div class="it" onclick="acts()">Дії з карткою</div><div class="it" onclick="doLogout()">Вийти</div>
 <div class="adm" onclick="admin()">адміністратор</div></div>`}
 function drawer(o){$('#dr').classList.toggle('on',!!o);$('#dov').classList.toggle('on',!!o);$('#dov').style.zIndex=5}
 const opH=o=>`<div class="op"><div>${o.s?'Таємниця':o.t}<small>${o.d}</small></div><div class="${o.a>0?'pl':'mn'}">${o.a>0?'+':'−'}${fmt(Math.abs(o.a))}</div></div>`;
@@ -554,7 +553,7 @@ ${c.ops.length?'<div class="lnk" onclick="allOps()">Усі операції</div
 <div class="ov" id="ov" onclick="closeS()"></div><div class="ov" id="dov" onclick="drawer(0)"></div>
 <div class="drawer" id="dr"><div style="text-align:center">${me.avatar?`<img class="av" src="${me.avatar}">`:'<div class="av"></div>'}<b>${uname(me)}</b><div style="font-size:12px;color:var(--mut)">${ADM?'Адміністраторський мішок':(me.nick?'@'+me.nick:'')}</div></div>
 ${ADM?`<div class="it" style="margin-top:14px" onclick="acts()">Дії із власною карткою</div><div class="it" onclick="oth()">Дії із іншими картками</div><div class="it" onclick="cw()">Змінити код-слово</div><div class="it" onclick="exitA()">Вийти з мішка</div>`
-:`<div class="it" style="margin-top:14px" onclick="profile()">Профіль</div><div class="it" onclick="acts()">Дії з карткою</div><div class="it" onclick="me=null;sv();st=0;welcome()">Вийти</div><div class="adm" onclick="admin()">адміністраторський мішок</div>`}</div>`}
+:`<div class="it" style="margin-top:14px" onclick="profile()">Профіль</div><div class="it" onclick="acts()">Дії з карткою</div><div class="it" onclick="doLogout()">Вийти</div><div class="adm" onclick="admin()">адміністраторський мішок</div>`}</div>`}
 function acts(){drawer(0);const c=card();sheet(`<h3>${ADM?'Дії із власною карткою':'Дії з карткою'}</h3>${ADM?'':'<button class="btn s" onclick="chPin()">Зміна паролю</button>'}<button class="btn s" onclick="chCvv()">Зміна CVV</button><button class="btn s" onclick="colr()">Змінити колір</button>${ADM?'':'<button class="btn s" onclick="addC()">Додати ще одну картку</button>'}<button class="btn s" onclick="tgB()">${c.blocked?'Розблокувати':'Заблокувати'} картку</button><button class="btn" onclick="closeS();drawer(1)">Назад</button>`)}
 ['chPin','chCvv','addC'].forEach(n=>{const f=window[n];window[n]=function(){f();$('.sheet').insertAdjacentHTML('beforeend',bk())}});
 function tgB(){const c=card();c.blocked=!c.blocked;sv();closeS();home()}
@@ -860,7 +859,7 @@ function goTab(t){if(t==='home')home();else if(t==='acts')actsTab();else shopTab
 function drawerHTML(){return `<div class="ov" id="ov" onclick="closeS()"></div><div class="ov" id="dov" onclick="drawer(0)"></div>
 <div class="drawer" id="dr"><div style="text-align:center">${me.avatar?`<img class="av" src="${me.avatar}">`:'<div class="av"></div>'}<b>${uname(me)}</b><div style="font-size:12px;color:var(--mut)">${ADM?'Адміністраторський мішок':(me.nick?'@'+me.nick:'')}</div></div>
 ${ADM?`<div class="it" style="margin-top:14px" onclick="acts()">Налаштування власної картки</div><div class="it" onclick="oth()">Дії із іншими картками</div><div class="it" onclick="cw()">Змінити код-слово</div><div class="it" onclick="exitA()">Вийти з мішка</div>`
-:`<div class="it" style="margin-top:14px" onclick="profile()">Профіль</div><div class="it" onclick="acts()">Налаштування картки</div><div class="it" onclick="me=null;sv();st=0;welcome()">Вийти</div><div class="adm" onclick="admin()">адміністраторський мішок</div>`}</div>`}
+:`<div class="it" style="margin-top:14px" onclick="profile()">Профіль</div><div class="it" onclick="acts()">Налаштування картки</div><div class="it" onclick="doLogout()">Вийти</div><div class="adm" onclick="admin()">адміністраторський мішок</div>`}</div>`}
 const AIC={
 cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
 back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1"/><path d="M20 20v-4.5h-4.5"/></svg>',
@@ -1650,5 +1649,309 @@ function admBackup(){const j=backupJSON(),n=Object.keys(JSON.parse(j).docs).leng
 function admBackupCopy(){const j=backupJSON();try{navigator.clipboard.writeText(j).then(()=>{$('#bkst').textContent='Скопійовано ✅'},()=>{$('#bkst').textContent='Не вдалося скопіювати'})}catch(e){$('#bkst').textContent='Не вдалося скопіювати'}}
 const _acts9=actsTab;actsTab=function(){_acts9();if(!ADM)return;const w=document.querySelector('#app .top+div');if(w)w.insertAdjacentHTML('beforeend',tileH('<span style="font-size:24px">💾</span>','Резервна копія','Скачати всі дані одним файлом','#3a7bd5','#6fa8ff','admBackup()'))};
 
-me?home():welcome();
+// ===== v1.2.0: захищена база — вхід через Firebase Auth, кожен бачить лише своє =====
+// Колекції: owners/{uid}→{id} · priv/{id} (своє) · card/{num} (свої картки) · pub/{id} (видно всім, хто увійшов)
+// fk/{id} (активні котики — лише друзям) · inbox (посилки) · lg/{телефон-хеш}→{v} · resets (коди від вчителя)
+// admins/{uid} (сесія мішка, 2 год) · secret/adm (код-слово; ніхто не читає, звіряють правила бази)
+document.head.insertAdjacentHTML('beforeend',`<style>
+.lgw{max-width:380px;margin:0 auto}
+.lgw .who{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 10px}.lgw .who b{font-size:20px}
+.lgw .who .ca{width:64px;height:64px;font-size:28px}
+.lgw .hint{text-align:center;color:var(--mut);font-size:14px;margin:6px 0 10px;line-height:1.35}
+.lgw .err{text-align:center;min-height:18px}
+.lgw .lgfg{display:block;text-align:center;margin-top:14px;font-weight:800;color:var(--p2);cursor:pointer}
+.shk{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.rcode{font-size:40px;font-weight:900;letter-spacing:6px;text-align:center;margin:14px 0;color:var(--p2)}
+.rclist .cr{border-bottom:1px solid #b9aad933}
+#offb{position:fixed;top:0;left:0;right:0;z-index:99;background:#d9822b;color:#fff;font-weight:800;font-size:13px;text-align:center;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px}
+.ldg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;color:var(--mut);font-weight:800;gap:14px}
+.ldg i{width:34px;height:34px;border-radius:50%;border:4px solid #b9aad9;border-top-color:var(--p2);animation:spn 1s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+.migl{max-height:40vh;overflow:auto;font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px;margin:8px 0}
+.btn[disabled]{opacity:.55;pointer-events:none}
+</style>`);
+const PEP='~mb26';
+const JS=JSON.stringify;
+const phK=ph=>H('myaobank-ph|'+ph);
+const pEm=(ph,v)=>'p'+ph.replace(/\D/g,'')+(v?'r'+v:'')+'@myaobank.app';
+const pPw=p=>p+PEP;
+const rcKey=(ph,c)=>H('myaobank-rc|'+ph+'|'+c);
+let LDT=0,INBD=[],FA=null,FS=null,MY=null,OFF=false,BUSY=false,LIVE=[],ALIVE=[],BASE={},LASTW={},PUB={},FKS={},MYP=null,MYC=null,PUBOK=false,FRL='[]',OWN={},ADMW='',ADMOK={p:0,c:0},INBQ=[],admIv=null;
+const TS=ms=>firebase.firestore.Timestamp.fromMillis(ms);
+const SRV=()=>firebase.firestore.FieldValue.serverTimestamp();
+function ldg(t){app.innerHTML=`<div class="auth"><div class="ldg"><i></i>${t||'Завантаження…'}</div></div>`}
+function clearLive(){LIVE.forEach(f=>{try{f()}catch(e){}});LIVE=[];PUBOK=false;PUB={};FKS={};MYP=null;MYC=null}
+function remU(u){try{localStorage.setItem('fixlastU',JS({id:u.id,name:u.name,surname:u.surname,phone:u.phone}));localStorage.setItem('fixin','1')}catch(e){}}
+function offBar(on){let b=$('#offb');if(on&&!b){b=document.createElement('div');b.id='offb';b.textContent='Немає інтернету — показую тільки твої дані, дії вимкнено';document.body.appendChild(b)}if(!on&&b)b.remove()}
+
+// ---------- що бачать інші ----------
+const CSTRIP=['bal','ops','cvv','cpin','cpinH'];
+function pubOf(u){return{id:u.id,name:u.name||'',surname:u.surname||'',nick:u.nick||'',avatar:u.avatar||'',owner:!!u.owner,ach:u.ach||{},achL:u.achL||{},
+ cards:(u.cards||[]).map(c=>{const o={};for(const k in c)if(!CSTRIP.includes(k))o[k]=c[k];return o})}}
+function ownDocs(u){const o={},{cards,pin,pinH,...r}=u,cs=cards||[];
+ o['priv/'+u.id]={ph:u.phone?phK(u.phone):'',j:JS({...r,cn:cs.map(c=>c.num)})};
+ cs.forEach(c=>o['card/'+c.num]={own:u.id,j:JS(c)});
+ o['pub/'+u.id]={j:JS(pubOf(u))};
+ if(u.id!=='fix')o['fk/'+u.id]={fr:(u.fkv||[]).slice(-300),j:JS((u.kits||[]).filter(k=>!k.done))};
+ return o}
+function othOf(p,fk){const u={...p,cards:(p.cards||[]).map(c=>({...c,bal:0,ops:[]})),kits:fk?JSON.parse(fk):[],fr:[],notes:[]};return u}
+const FIX0=()=>({id:'fix',name:'Фікс',surname:'Школа',nick:'',avatar:'',v2:1,cards:[{num:'2512152025121520',sys:'Mastercard',bal:0,ops:[],label:'Власна Картка',grad:'linear-gradient(135deg,#f6a9c6,#d3b6e6 55%,#9ec9ee)',tc:'#2b2150'}]});
+
+// ---------- запис ----------
+function writeDocs(o){const ps=[];for(const k in o){const s=JS(o[k]);if(LASTW[k]===s)continue;LASTW[k]=s;
+ ps.push(FS.doc(k).set(o[k]).catch(e=>{delete LASTW[k];wErr(e)}))}return Promise.all(ps)}
+function wErr(e){if(e&&e.code==='permission-denied'&&ADM){toast('⏰ Час мішка вийшов — увійди знову');exitA()}}
+function sendInb(to,p){return FS.collection('inbox').add({to,from:MY.id,ts:SRV(),j:JS(p)}).catch(()=>{})}
+push=function(){if(!FS||OFF&&!ADM){if(OFF&&me){toast('Немає інтернету — дію не збережено');setTimeout(()=>{rebuildOff();home()},300)}return}
+ clearTimeout(pt);pt=setTimeout(()=>{pt=null;
+ if(ADM){if(!ADMOK.p||!ADMOK.c)return;const o={};DB.users.forEach(u=>Object.assign(o,ownDocs(u)));if(DB.fix)Object.assign(o,ownDocs(DB.fix));writeDocs(o);return}
+ if(!me||!MY||MY.id!==me.id)return;
+ const fr=JS(me.fr||[]);if(fr!==FRL){const a=JSON.parse(FRL),b=me.fr||[];b.filter(x=>!a.includes(x)).forEach(x=>sendInb(x,{$fk:1}));a.filter(x=>!b.includes(x)).forEach(x=>sendInb(x,{$fk:-1}));FRL=fr}
+ writeDocs(ownDocs(me));
+ for(const u of DB.users.concat(DB.fix?[DB.fix]:[])){if(!u||u===me)continue;const b=BASE[u.id];if(!b)continue;const cur=JS(u);if(cur===b)continue;
+  const p=flt(dif(JSON.parse(b),JSON.parse(cur)),u.id==='fix');BASE[u.id]=cur;if(p)sendInb(u.id,p)}},150)};
+
+// ---------- «посилки»: різниця, фільтр, застосування ----------
+function dif(a,b){if(JS(a)===JS(b))return;
+ if(typeof a==='number'&&typeof b==='number')return{$d:b-a};
+ if(Array.isArray(a)&&Array.isArray(b)){const kf=x=>x&&typeof x==='object'?(x.id!=null?'id':x.num!=null?'num':null):null,k=b.length?kf(b[0]):(a.length?kf(a[0]):null);
+  if(k){const v={};b.forEach(x=>{const y=a.find(z=>z&&z[k]===x[k]);const d=y?dif(y,x):{$s:x};if(d)v[x[k]]=d});return Object.keys(v).length?{$by:k,v}:undefined}
+  const cnt={};a.forEach(x=>{const s=JS(x);cnt[s]=(cnt[s]||0)+1});const add=[];b.forEach(x=>{const s=JS(x);if(cnt[s])cnt[s]--;else add.push(x)});
+  if(!add.length)return;return{$add:add,f:JS(b[0])===JS(add[0])?1:0}}
+ if(a&&b&&typeof a==='object'&&typeof b==='object'){const o={};for(const x in b){const d=x in a?dif(a[x],b[x]):{$s:b[x]};if(d)o[x]=d}return Object.keys(o).length?{$o:o}:undefined}
+ return{$s:b}}
+function flt(p,fix){if(!p)return null;if(p.$fk===1||p.$fk===-1)return{$fk:p.$fk};if(!p.$o)return null;const s=p.$o,o={},num=x=>typeof x==='number'&&isFinite(x)&&Math.abs(x)<1e10;
+ if(s.cards&&s.cards.$by==='num'){const v={};for(const n in s.cards.v){const c=s.cards.v[n];if(!c||!c.$o)continue;const r={},b=c.$o.bal,op=c.$o.ops;
+   if(b&&num(b.$d)&&(fix||b.$d>0))r.bal={$d:Math.round(b.$d)};
+   if(op&&Array.isArray(op.$add))r.ops={$add:op.$add.slice(0,5).filter(x=>x&&typeof x.t==='string'&&num(x.a)),f:1};
+   if(Object.keys(r).length)v[n]={$o:r}}if(Object.keys(v).length)o.cards={$by:'num',v}}
+ if(s.notes&&Array.isArray(s.notes.$add))o.notes={$add:s.notes.$add.slice(0,5).filter(x=>x&&typeof x.t==='string'),f:0};
+ if(s.kits&&s.kits.$by==='id'){const v={};for(const id in s.kits.v){const k=s.kits.v[id];if(!k||!k.$o)continue;const r={};
+   for(const f of ['bal','donT']){const d=k.$o[f];if(d&&num(d.$d)&&d.$d>0)r[f]={$d:Math.round(d.$d)}}
+   for(const f of ['done','ack']){const d=k.$o[f];if(d&&'$s' in d&&(num(d.$s)||typeof d.$s==='boolean'))r[f]={$s:d.$s}}
+   if(Object.keys(r).length)v[id]={$o:r}}if(Object.keys(v).length)o.kits={$by:'id',v}}
+ return Object.keys(o).length?{$o:o}:null}
+function ap(t,p){if(!p)return t;if('$d' in p)return(typeof t==='number'?t:0)+p.$d;if('$s' in p)return p.$s;
+ if(p.$add){const a=Array.isArray(t)?t:[];p.f?a.unshift(...p.$add):a.push(...p.$add);return a}
+ if(p.$by){const a=Array.isArray(t)?t:[];for(const k in p.v){const x=a.find(z=>z&&String(z[p.$by])===k);if(x)ap(x,p.v[k])}return a}
+ if(p.$o){const o=t&&typeof t==='object'?t:{};for(const k in p.$o)o[k]=ap(o[k],p.$o[k]);return o}return t}
+function applyTo(u,x,id){prep(u);u.inb=u.inb||[];u.inb.push(id);if(u.inb.length>300)u.inb.splice(0,u.inb.length-300);
+ let p=null;try{p=flt(JSON.parse(x.j),u.id==='fix')}catch(e){}if(!p)return;
+ if(p.$fk){u.fkv=u.fkv||[];const i=u.fkv.indexOf(x.from);if(p.$fk>0&&i<0)u.fkv.push(x.from);if(p.$fk<0&&i>=0)u.fkv.splice(i,1);return}
+ ap(u,p);const cs=p.$o.cards;if(cs)for(const n in cs.v){const c=(u.cards||[]).find(z=>z.num===n);if(!c)continue;const ad=cs.v[n].$o.ops;if(ad)ad.$add.forEach(o=>{if('ba' in o)o.ba=c.bal});if(c.ops&&c.ops.length>100)c.ops.length=100}}
+let inbRun=false;
+async function inbGot(docs){if(ADM||!me||!MY||me.id!==MY.id||OFF||inbRun||!docs.length)return;inbRun=true;try{prep(me);let ch=false;
+ for(const d of docs){if((me.inb||[]).includes(d.id))continue;applyTo(me,d.data(),d.id);ch=true}
+ if(ch){await writeDocs(ownDocs(me));MYP=JSON.parse(LASTW['priv/'+me.id]).j;}
+ for(const d of docs)d.ref.delete().catch(()=>{});if(ch){refresh();try{chkAch()}catch(e){}}}finally{inbRun=false}}
+
+// ---------- завантаження учня ----------
+function startPub(){if(PUBOK||LIVE.some(f=>f._pub))return;const f=FS.collection('pub').onSnapshot(q=>{q.docChanges().forEach(ch=>{if(ch.type==='removed')delete PUB[ch.doc.id];else PUB[ch.doc.id]=ch.doc.data().j});PUBOK=true;rebuild()},()=>{});f._pub=1;LIVE.push(f)}
+async function myLoad(user){clearLive();let o;const tok=++LDT;
+ try{o=await FS.collection('owners').doc(user.uid).get()}catch(e){if(tok===LDT)goOff();return}
+ if(tok!==LDT)return;
+ if(!o.exists){MY={uid:user.uid,id:null,anon:user.isAnonymous};startPub();if(!user.isAnonymous&&!BUSY){toast('Акаунт не знайдено');await FA.signOut()}return}
+ MY={uid:user.uid,id:o.data().id};OFF=false;offBar(0);
+ const er=e=>{if(e&&e.code==='permission-denied'){}};
+ LIVE.push(FS.collection('priv').doc(MY.id).onSnapshot(d=>{MYP=d.exists?d.data().j:'';rebuild()},er));
+ LIVE.push(FS.collection('card').where('own','==',MY.id).onSnapshot(q=>{MYC={};q.docs.forEach(d=>MYC[d.id]=d.data().j);rebuild()},er));
+ startPub();
+ LIVE.push(FS.collection('fk').where('fr','array-contains',MY.id).onSnapshot(q=>{FKS={};q.docs.forEach(d=>FKS[d.id]=d.data().j);rebuild()},er));
+ LIVE.push(FS.collection('inbox').where('to','==',MY.id).onSnapshot(q=>{INBD=q.docs;inbGot(q.docs)},er))}
+function rebuild(){if(ADM||!MY)return;if(pt){setTimeout(rebuild,300);return}
+ const others=[];BASE={};
+ for(const id in PUB){if(id===MY.id||id==='fix')continue;let p;try{p=JSON.parse(PUB[id])}catch(e){continue}const u=othOf(p,FKS[id]);prep(u);others.push(u);BASE[id]=JS(u)}
+ let fx=null;try{fx=PUB.fix?othOf(JSON.parse(PUB.fix)):null}catch(e){}fx=fx||FIX0();fx.v2=1;DB.fix=fx;BASE.fix=JS(fx);
+ if(!MY.id){DB.users=others;return}
+ if(MYP==null||MYC==null||!PUBOK)return;
+ if(!MYP){toast('Дані акаунта не знайдено');return}
+ const u=JSON.parse(MYP);u.cards=(u.cn||[]).map(n=>{if(!MYC[n])return null;const c=JSON.parse(MYC[n]);return c}).filter(Boolean);delete u.cn;
+ const first=!me||me.id!==u.id;DB.users=[u].concat(others);me=u;prep(me);FRL=JS(me.fr||[]);
+ const od=ownDocs(me);for(const k in od)if(!(k in LASTW)||k.startsWith('priv/')||k.startsWith('card/'))LASTW[k]=JS(od[k]);
+ try{localStorage.setItem('fixmine',JS({p:MYP,c:MYC}))}catch(e){}remU(me);ready=true;badge('захищена база 🟢');
+ if(first){ci=0;st=0;home()}else refresh();if(INBD.length)setTimeout(()=>inbGot(INBD),50)}
+function rebuildOff(){try{const c=JSON.parse(localStorage.getItem('fixmine'));if(!c)return false;const u=JSON.parse(c.p);u.cards=(u.cn||[]).map(n=>c.c[n]&&JSON.parse(c.c[n])).filter(Boolean);delete u.cn;prep(u);DB.users=[u];DB.fix=FIX0();me=u;return true}catch(e){return false}}
+function goOff(){OFF=true;offBar(1);badge('немає інтернету');if(rebuildOff()){ci=0;st=0;home()}else{app.innerHTML=`<div class="auth"><div class="ldg">📡<br>Немає з'єднання з інтернетом<button class="btn" onclick="location.reload()">Спробувати ще</button></div></div>`}}
+addEventListener('offline',()=>{if(!ADM&&me){OFF=true;offBar(1)}});
+addEventListener('online',()=>{if(OFF){OFF=false;offBar(0);location.reload()}});
+
+// ---------- вихід ----------
+async function doLogout(){drawer(0);clearLive();try{await FA.signOut()}catch(e){}me=null;MY=null;DB.users=[];DB.fix=null;BASE={};LASTW={};ready=false;st=0;
+ try{localStorage.removeItem('fixmine');localStorage.removeItem('fixin')}catch(e){}welcome()}
+
+// ---------- вхід (варіант А) ----------
+let LG={u:null,ph:'',tries:0,lock:0};
+function lgRem(){try{return JSON.parse(localStorage.getItem('fixlastU'))||null}catch(e){return null}}
+function lgWrap(h,back){app.innerHTML=`<div class="auth"><div class="lgw">${back||bkL}${h}</div></div>`}
+function lgLocked(){const s=Math.ceil((LG.lock-Date.now())/1000);return s>0?s:0}
+function lgBad(msg){LG.tries++;if(LG.tries>=5){LG.lock=Date.now()+30000;LG.tries=0;msg='Забагато спроб. Зачекай 30 секунд'}const e=$('#er');if(e)e.textContent=msg;const d=$('.lgw');if(d){d.classList.remove('shk');void d.offsetWidth;d.classList.add('shk')}}
+function lgStart(keep){if(!keep)LG={...LG,u:lgRem(),ph:''};lgA()}
+login=function(){lgStart()};
+function lgA(){const u=LG.u;
+ if(u)lgWrap(`<h2 style="text-align:center">Вхід</h2><div class="who">${avt(u)}<b>${uname(u)}</b></div>
+  <input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="Пароль (4 цифри)" autocomplete="off" onkeydown="if(event.key==='Enter')lgADo()">
+  <div class="err" id="er"></div><button class="btn" id="lgb" onclick="lgADo()">Увійти</button>
+  <span class="lgfg" onclick="lgForgot()">Забув пароль?</span><div class="lnk lw" onclick="lgOther()">Не ти? Увійти за номером телефону</div>`);
+ else lgWrap(`<h2 style="text-align:center">Вхід</h2><div class="lb">Номер телефону</div><div class="ph"><span>+38</span><input id="lg" inputmode="numeric" maxlength="10" placeholder="0XXXXXXXXX" autocomplete="off" value="${LG.ph}" oninput="this.value=this.value.replace(/\\D/g,'');LG.ph=this.value"></div>
+  <div class="lb">Пароль</div><input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="4 цифри" autocomplete="off" onkeydown="if(event.key==='Enter')lgADo()">
+  <div class="err" id="er"></div><button class="btn" id="lgb" onclick="lgADo()">Увійти</button><span class="lgfg" onclick="lgForgot()">Забув пароль?</span>`);
+ setTimeout(()=>{const f=$(u?'#lp':'#lg');if(f)f.focus()},50)}
+function lgOther(){LG.u=null;LG.ph='';lgA()}
+async function fbLogin(P,pw){let v=0;
+ try{const d=await FS.collection('lg').doc(phK(P)).get();if(!d.exists)return'bad';v=d.data().v||0}catch(e){return'net'}
+ try{BUSY=true;if(FA.currentUser)await FA.signOut();await FA.signInWithEmailAndPassword(pEm(P,v),pPw(pw));return'ok'}
+ catch(e){return e.code==='auth/too-many-requests'?'many':e.code==='auth/network-request-failed'?'net':'bad'}finally{BUSY=false}}
+async function lgADo(){const p=$('#lp').value.trim(),E=t=>$('#er').textContent=t;if(lgLocked())return lgBad('Зачекай '+lgLocked()+' с');
+ let P;if(LG.u)P=LG.u.phone;else{if(!/^\d{10}$/.test(LG.ph))return E('Номер: 10 цифр після +38');P='+38'+LG.ph}
+ if(!/^\d{4}$/.test(p))return E('Пароль — 4 цифри');const b=$('#lgb');b.disabled=true;b.textContent='Входжу…';
+ const r=await fbLogin(P,p);if(r==='ok'){LG.tries=0;ldg('Відкриваю Мяобанк…');await myLoad(FA.currentUser);return}
+ b.disabled=false;b.textContent='Увійти';$('#lp').value='';
+ if(r==='net')return E('Немає з\'єднання з інтернетом');if(r==='many')return E('Забагато спроб. Спробуй трохи пізніше');lgBad('Невірний номер або пароль')}
+
+// ---------- забув пароль: код від вчителя ----------
+const rcHint=`<div class="hint">Підійди до вчителя — він видасть тобі <b>код відновлення</b> з 6 цифр. Код діє 24 години.</div>`;
+function lgForgot(){const u=LG.u;
+ lgWrap(`<h2 style="text-align:center">Новий пароль</h2>${rcHint}
+ ${u?`<div class="who">${avt(u)}<b>${uname(u)}</b></div>`:`<div class="lb">Номер телефону</div><div class="ph"><span>+38</span><input id="rph" inputmode="numeric" maxlength="10" placeholder="0XXXXXXXXX" value="${LG.ph}" oninput="this.value=this.value.replace(/\\D/g,'');LG.ph=this.value"></div>`}
+ <div class="lb">Код від вчителя</div><input id="rcc" inputmode="numeric" maxlength="6" placeholder="6 цифр" autocomplete="off" oninput="this.value=this.value.replace(/\\D/g,'')">
+ <div class="lb">Новий пароль</div><input id="rn1" type="password" inputmode="numeric" maxlength="4" placeholder="4 цифри" autocomplete="off">
+ <input id="rn2" type="password" inputmode="numeric" maxlength="4" placeholder="Повтори новий пароль" autocomplete="off">
+ <div class="err" id="er"></div><button class="btn" id="rcb" onclick="rcADo()">Зберегти й увійти</button>`,`<div class="lnk" style="text-align:left;margin:0 0 6px" onclick="lgStart(1)">← До входу</div>`)}
+async function fbReset(P,code,pw){const key=rcKey(P,code);let r;
+ try{const d=await FS.collection('resets').doc(key).get();if(!d.exists)return'bad';r=d.data();if(!r.until||r.until.toMillis()<Date.now())return'bad'}catch(e){return e.code==='permission-denied'?'bad':'net'}
+ let v=0;try{const d=await FS.collection('lg').doc(phK(P)).get();v=d.exists?(d.data().v||0):0}catch(e){return'net'}
+ BUSY=true;try{let cred=null,nv;
+  for(nv=v+1;nv<=v+3&&!cred;nv++){try{if(FA.currentUser)await FA.signOut();cred=await FA.createUserWithEmailAndPassword(pEm(P,nv),pPw(pw))}
+   catch(e){if(e.code==='auth/email-already-in-use'){try{cred=await FA.signInWithEmailAndPassword(pEm(P,nv),pPw(pw))}catch(_){}}else return'net'}if(cred)break}
+  if(!cred)return'net';const uid=cred.user.uid,b=FS.batch();
+  b.set(FS.collection('owners').doc(uid),{id:r.id,rk:key});if(r.old&&r.old!==uid)b.delete(FS.collection('owners').doc(r.old));
+  b.set(FS.collection('lg').doc(phK(P)),{v:nv});b.delete(FS.collection('resets').doc(key));
+  try{await b.commit()}catch(e){try{await FA.signOut()}catch(_){}return'bad'}return'ok'}finally{BUSY=false}}
+async function rcADo(){const E=t=>$('#er').textContent=t,c=$('#rcc').value.trim(),a=$('#rn1').value.trim(),b2=$('#rn2').value.trim();
+ if(lgLocked())return E('Зачекай '+lgLocked()+' с');let P;if(LG.u)P=LG.u.phone;else{if(!/^\d{10}$/.test(LG.ph))return E('Номер: 10 цифр після +38');P='+38'+LG.ph}
+ if(!/^\d{6}$/.test(c))return E('Код — 6 цифр');if(!/^\d{4}$/.test(a))return E('Новий пароль — 4 цифри');if(a!==b2)return E('Паролі не збігаються');
+ const bt=$('#rcb');bt.disabled=true;bt.textContent='Зберігаю…';const r=await fbReset(P,c,a);
+ if(r==='ok'){LG.tries=0;ldg('Відкриваю Мяобанк…');await myLoad(FA.currentUser);setTimeout(()=>{try{cat('Пароль змінено! Не кажи його нікому 🐾',{ms:5000})}catch(e){}},600);return}
+ bt.disabled=false;bt.textContent='Зберегти й увійти';if(r==='net')return E('Немає з\'єднання з інтернетом');lgBad('Код неправильний або застарів. Попроси у вчителя новий')}
+
+// ---------- реєстрація ----------
+const _regStart12=reg;reg=async function(){if(FA&&!FA.currentUser){try{BUSY=true;await FA.signInAnonymously()}catch(e){}finally{BUSY=false}}if(FA&&FA.currentUser&&FA.currentUser.isAnonymous){MY={uid:FA.currentUser.uid,id:null,anon:1};startPub()}_regStart12()};
+const _regNext12=regNext;regNext=async function(){const s=RSTEPS[RSTEP];
+ if(s==='phone'){const V=(($('#ri')||{}).value||'').trim();if(/^\d{10}$/.test(V)){try{const d=await FS.collection('lg').doc(phK('+38'+V)).get();if(d.exists)return $('#er').textContent='Акаунт з таким номером уже існує'}catch(e){return $('#er').textContent='Немає з\'єднання з інтернетом'}}}
+ _regNext12()};
+const _regFinish12=regFinish;regFinish=async function(){const P='+38'+RG.phone,E=t=>{const e=$('#er');if(e)e.textContent=t};
+ const bt=[...document.querySelectorAll('.btn')].find(b=>/Створити/.test(b.textContent));if(bt){bt.disabled=true;bt.textContent='Створюю…'}
+ BUSY=true;try{const cur=FA.currentUser,cr=firebase.auth.EmailAuthProvider.credential(pEm(P,0),pPw(RG.pass));
+  if(cur&&cur.isAnonymous)await cur.linkWithCredential(cr);else{if(cur)await FA.signOut();await FA.createUserWithEmailAndPassword(pEm(P,0),pPw(RG.pass))}}
+ catch(e){BUSY=false;if(/already-in-use/.test(e.code||'')){RSTEP=0;regR();return E('Акаунт з таким номером уже існує')}regR();return E('Немає з\'єднання з інтернетом. Спробуй ще раз')}
+ _regFinish12();delete me.pin;delete me.pinH;const uid=FA.currentUser.uid;MY={uid,id:me.id};
+ const b=FS.batch(),o=ownDocs(me);b.set(FS.collection('owners').doc(uid),{id:me.id});for(const k in o)b.set(FS.doc(k),o[k]);b.set(FS.collection('lg').doc(phK(P)),{v:0});
+ try{await b.commit();for(const k in o)LASTW[k]=JS(o[k])}catch(e){toast('Не вдалося зберегти акаунт — спробуй ще раз')}
+ BUSY=false;remU(me);await myLoad(FA.currentUser)};
+
+// ---------- пароль і CVV: перевірка через Firebase ----------
+async function reauth(p){const u=FA.currentUser;try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pPw(p)));return'ok'}catch(e){return e.code==='auth/network-request-failed'?'net':'bad'}}
+doPin=async function(){const o=$('#o').value,n=$('#n').value,E=t=>$('#er').textContent=t;if(OFF)return E('Немає інтернету');if(!/^\d{4}$/.test(n))return E('Потрібно 4 цифри');
+ const r=await reauth(o);if(r!=='ok')return E(r==='net'?'Немає з\'єднання':'Старий пароль невірний');
+ try{await FA.currentUser.updatePassword(pPw(n));closeS();toast('🔒 Пароль змінено')}catch(e){E('Не вдалося змінити пароль')}};
+doCvv=async function(){const E=t=>$('#er').textContent=t,n=$('#n').value;if(OFF)return E('Немає інтернету');if(!/^\d{3}$/.test(n))return E('CVV — 3 цифри');
+ const r=await reauth($('#o').value);if(r!=='ok')return E(r==='net'?'Немає з\'єднання':'Невірний пароль');card().cvv=n;sv();closeS();home()};
+
+// ---------- мішок ----------
+async function admLogin(w){try{if(!FA.currentUser){BUSY=true;await FA.signInAnonymously();BUSY=false}
+ await FS.collection('admins').doc(FA.currentUser.uid).set({w,until:TS(Date.now()+2*3600e3-5*60e3)});ADMW=w;return true}
+ catch(e){BUSY=false;return e.code==='permission-denied'?false:null}}
+chkA=async function(){const a=AD(),v=$('#w').value;if(!v)return;const bt=[...document.querySelectorAll('#ov .btn')][0];if(bt)bt.disabled=true;
+ const ok=await admLogin(v);if(bt)bt.disabled=false;if(ok===null)return $('#er').textContent='Немає з\'єднання з інтернетом';
+ if(ok){clearInterval(tm);if(tmOn){tmOn=false;smoke()}catX();return enterA()}
+ $('#w').value='';$('#er').textContent='Невірне слово-код';a.w++;clearInterval(tm);if(tmOn){tmOn=false;smoke();catX()}
+ const c=a.pn&&allCards().find(x=>x.num===a.pn);
+ if(a.p5&&c){c.bal=Math.max(0,c.bal-500);a.p5=false;addOp(c,'Повернення 5 Ф',-500);cat('Не думай мене дурити',{peek:1,ms:5000})}
+ const w=a.w;if(w===3)cat('Я - кіт з мішка, спробуй ще',{ms:10000});else if(w===5)cat('Я і досі в мішку',{ms:7000});
+ else if(w===10){cat('Як щодо 5 фіксів і ти забуваєш про кота у мішку?',{ms:8000});timer()}else if(w===20)cat('50 фіксів і ти мене тут ніколи не бачив',{yn:1});
+ else if(w===25){a.lock=true;if(a.p50&&c){cat('Я найкращий кіт у мішку',{ms:8000});drain(c)}else cat('Так і не впіймав кота з мішка',{ms:6000});setTimeout(closeS,6000)}sv()};
+// вхід у мішок без акаунта (з першого екрана) — для вчителя
+function admW(){if(!$('#ov'))app.insertAdjacentHTML('beforeend','<div class="ov" id="ov" onclick="closeS()"></div>');sheet(`<h3>Мішок</h3><input id="w2" type="password" placeholder="Слово-код" onkeydown="if(event.key==='Enter')admW2()"><div class="err" id="er"></div><button class="btn" onclick="admW2()">Увійти</button><button class="btn s" onclick="closeS()">Закрити</button>`);setTimeout(()=>{const i=$('#w2');if(i)i.focus()},50)}
+async function admW2(){const v=$('#w2').value;if(!v)return;const r=await admLogin(v);if(r===null)return $('#er').textContent='Немає з\'єднання з інтернетом';if(!r)return $('#er').textContent='Невірне слово-код';enterA()}
+const _welcome12=welcome;welcome=function(){_welcome12();app.insertAdjacentHTML('beforeend','<div class="adm" style="position:fixed;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));margin:0" onclick="admW()">мішок</div>')};
+enterA=function(){closeS();realMe=me;ADM=true;me=null;ADMOK={p:0,c:0};LASTW={};ldg('Відкриваю мішок…');admStart()};
+function admStart(){const P={},C={};ALIVE.forEach(f=>f());ALIVE=[];
+ const er=e=>{if(e&&e.code==='permission-denied'&&ADM){toast('⏰ Час мішка вийшов — увійди знову');exitA()}};
+ ALIVE.push(FS.collection('priv').onSnapshot(q=>{q.docChanges().forEach(ch=>{if(ch.type==='removed')delete P[ch.doc.id];else P[ch.doc.id]=ch.doc.data().j});ADMOK.p=1;admBuild(P,C)},er));
+ ALIVE.push(FS.collection('card').onSnapshot(q=>{q.docChanges().forEach(ch=>{if(ch.type==='removed')delete C[ch.doc.id];else C[ch.doc.id]=ch.doc.data().j});ADMOK.c=1;admBuild(P,C)},er));
+ ALIVE.push(FS.collection('owners').onSnapshot(q=>{OWN={};q.docs.forEach(d=>{OWN[d.data().id]=d.id})},er));
+ ALIVE.push(FS.collection('inbox').onSnapshot(q=>{INBQ=q.docs;admDeliver()},er));
+ clearInterval(admIv);admIv=setInterval(admDeliver,30000)}
+function admBuild(P,C){if(!ADM||!ADMOK.p||!ADMOK.c)return;if(pt){setTimeout(()=>admBuild(P,C),300);return}
+ const us=[];for(const id in P){let u;try{u=JSON.parse(P[id])}catch(e){continue}u.id=u.id||id;u.cards=(u.cn||[]).map(n=>C[n]&&JSON.parse(C[n])).filter(Boolean);delete u.cn;us.push(u)}
+ const first=!me;DB.users=us.filter(u=>u.id!=='fix');DB.fix=us.find(u=>u.id==='fix')||null;
+ const o={};DB.users.forEach(u=>Object.assign(o,ownDocs(u)));if(DB.fix)Object.assign(o,ownDocs(DB.fix));for(const k in o)if(!(k in LASTW)||k.startsWith('priv/')||k.startsWith('card/'))LASTW[k]=JS(o[k]);
+ if(!DB.fix){ensureFix();DB.fix.v2=1}
+ me=DB.fix;if(realMe)realMe=DB.users.find(x=>x.id===realMe.id)||realMe;ready=true;badge('мішок 🟠');
+ if(first){ci=0;st=0;home()}else refresh();admDeliver()}
+let admDel=false;
+async function admDeliver(){if(!ADM||!ADMOK.p||!ADMOK.c||admDel||!INBQ.length)return;admDel=true;try{const now=Date.now(),ch=new Set(),gone=[];
+ for(const d of INBQ){const x=d.data(),t=x.to==='fix'?DB.fix:DB.users.find(u=>u.id===x.to);if(!t)continue;
+  const ts=x.ts&&x.ts.toMillis?x.ts.toMillis():now;if(x.to!=='fix'&&now-ts<60000)continue;
+  if(!(t.inb||[]).includes(d.id)){applyTo(t,x,d.id);ch.add(t)}gone.push(d.ref)}
+ if(ch.size){const o={};ch.forEach(u=>Object.assign(o,ownDocs(u)));await writeDocs(o);refresh()}
+ for(const r of gone)r.delete().catch(()=>{})}finally{admDel=false}}
+exitA=async function(){ADM=false;badge('захищена база 🟢');clearInterval(admIv);ALIVE.forEach(f=>{try{f()}catch(e){}});ALIVE=[];ADMW='';
+ try{if(FA.currentUser)await FS.collection('admins').doc(FA.currentUser.uid).delete()}catch(e){}
+ me=null;realMe=null;LASTW={};DB.users=[];DB.fix=null;ci=0;st=0;
+ if(FA.currentUser&&!FA.currentUser.isAnonymous){ldg();await myLoad(FA.currentUser)}else{try{await FA.signOut()}catch(e){}welcome()}};
+cwOk=async function(){const E=t=>$('#er').textContent=t,o=$('#o').value,n=$('#n1').value;
+ if(o!==ADMW)return E('Старе код-слово невірне');if(n.length<4)return E('Нове код-слово — щонайменше 4 символи');if(n!==$('#n2').value)return E('Нові код-слова не збігаються');
+ try{await FS.collection('secret').doc('adm').set({word:n});await FS.collection('admins').doc(FA.currentUser.uid).set({w:n,until:TS(Date.now()+2*3600e3-5*60e3)});ADMW=n;closeS();toast('🔑 Код-слово змінено')}catch(e){E('Не вдалося змінити')}};
+
+// ---------- мішок: код відновлення ----------
+function admRc(q){q=q||'';const ql=q.toLowerCase(),L=DB.users.filter(u=>!q||(uname(u)+' '+(u.nick||'')+' '+(u.phone||'')).toLowerCase().includes(ql)).slice(0,40);
+ sheet(`<h3>Код відновлення</h3><p style="color:var(--mut);margin:4px 0 10px">Учень забув пароль? Обери його — і скажи йому код. Код діє 24 години і спрацьовує один раз.</p>
+ <input id="rcq" placeholder="Пошук: ім'я, нікнейм або телефон" value="${q.replace(/"/g,'&quot;')}" oninput="admRcF()">
+ <div class="rclist">${L.map(u=>`<div class="cr" onclick="admRcGo('${u.id}')">${avt(u)}<span><b>${uname(u)}</b><small>${u.nick?'@'+u.nick+' · ':''}${u.phone||'немає телефону'}${u.rsu>kNow()?' · є активний код':''}</small></span></div>`).join('')||'<p style="color:var(--mut)">Нікого не знайдено</p>'}</div>
+ <button class="btn s" onclick="closeS()">Закрити</button>`);const i=$('#rcq');if(i&&q){i.focus();i.setSelectionRange(q.length,q.length)}}
+let rcT=null;function admRcF(){clearTimeout(rcT);rcT=setTimeout(()=>admRc($('#rcq').value),200)}
+async function admRcGo(id){const u=DB.users.find(x=>x.id===id);if(!u)return;if(!u.phone)return toast('У цього учня немає номера телефону');
+ const c=String(Math.floor(100000+Math.random()*900000)),key=rcKey(u.phone,c),until=Date.now()+86400000;
+ try{if(u.rsk)await FS.collection('resets').doc(u.rsk).delete().catch(()=>{});await FS.collection('resets').doc(key).set({id:u.id,ph:phK(u.phone),old:OWN[u.id]||null,until:TS(until)})}catch(e){return toast('Не вдалося створити код')}
+ u.rsk=key;u.rsu=until;sv();
+ sheet(`<h3>Код для ${uname(u)}</h3><div class="rcode">${c.slice(0,3)} ${c.slice(3)}</div><p style="color:var(--mut);text-align:center">Скажи цей код учню. Він натискає «Забув пароль?», вводить код і придумує новий пароль.<br>Код діє 24 години. Старий код (якщо був) більше не працює.</p><button class="btn" onclick="closeS()">Готово</button><button class="btn s" onclick="admRc()">Інший учень</button>`)}
+
+// ---------- мішок: перенесення учнів зі старої бази ----------
+function migUI(){sheet(`<h3>Перенести учнів</h3><p style="color:var(--mut);margin:4px 0 10px">Кожен учень отримає захищений вхід зі своїм старим номером і паролем — для учнів нічого не зміниться. Можна натискати кілька разів: уже перенесених буде пропущено.</p>
+ <button class="btn" onclick="migOld()">Зі старої бази</button><label class="btn s" style="display:block;text-align:center">З файлу резервної копії<input type="file" accept=".json,application/json" style="display:none" onchange="migFile(this)"></label>
+ <div id="migs" class="migl" style="display:none"></div><button class="btn s" onclick="closeS()">Закрити</button>`)}
+const migLog=t=>{const e=$('#migs');if(e){e.style.display='block';e.insertAdjacentHTML('beforeend','<div>'+t+'</div>');e.scrollTop=1e9}};
+async function migOld(){migLog('Читаю стару базу…');const m={};try{for(const c of ['users','cards']){const q=await FS.collection(c).get();q.docs.forEach(d=>{const j=(d.data()||{}).j;if(j)m[c+'/'+d.id]=j})}}catch(e){return migLog('❌ Не вдалося прочитати стару базу')}
+ if(!Object.keys(m).length)return migLog('У старій базі нікого немає');migRun(m)}
+function migFile(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.docs)throw 0;migRun(o.docs)}catch(e){migLog('❌ Це не файл резервної копії Мяобанку')}};r.readAsText(f)}
+function pinFind(u){if(u.pin!=null&&/^\d{4}$/.test(String(u.pin)))return String(u.pin);if(!u.pinH)return null;for(let i=0;i<10000;i++){const p=String(i).padStart(4,'0');if(H(u.id+'|'+p)===u.pinH)return p}return null}
+async function migRun(m){const us={},cs={};for(const k in m){const[c,i]=k.split('/');let v;try{v=JSON.parse(m[k])}catch(e){continue}if(c==='users')us[i]=v;else if(c==='cards')cs[i]=v}
+ const arr=Object.values(us).map(u=>{const{cn,...r}=u;r.cards=(cn||[]).map(n=>{const c=cs[n];if(!c)return null;const{own,...cc}=c;return cc}).filter(Boolean);return r});
+ arr.forEach(u=>{u.fkv=arr.filter(x=>x.id!==u.id&&(x.fr||[]).includes(u.id)).map(x=>x.id)});
+ const ap2=firebase.apps.find(a=>a.name==='mig')||firebase.initializeApp(FBCFG,'mig'),SA=ap2.auth();let ok=0,skip=0,bad=[];
+ migLog('Учнів у копії: '+arr.filter(u=>u.id!=='fix').length);
+ for(const u of arr){if(u.id==='fix'){if(!DB.fix||!DB.fix.cards||!DB.fix.cards.some(c=>c.ops&&c.ops.length)){u.v2=1;await writeDocs(ownDocs(u));DB.fix=u;migLog('✅ Картка Фікса')}continue}
+  if(DB.users.some(x=>x.id===u.id)){skip++;continue}
+  const name=uname(u),pin=pinFind(u);delete u.pin;delete u.pinH;
+  if(!u.phone||!/^\+380\d{9}$/.test(u.phone)||!pin){await writeDocs(ownDocs(u));DB.users.push(u);bad.push(name+(u.phone?' (пароль не знайдено)':' (немає телефону)'));continue}
+  let uid=null;try{uid=(await SA.createUserWithEmailAndPassword(pEm(u.phone,0),pPw(pin))).user.uid}catch(e){if(/already-in-use/.test(e.code||'')){try{uid=(await SA.signInWithEmailAndPassword(pEm(u.phone,0),pPw(pin))).user.uid}catch(_){}}}
+  if(!uid){bad.push(name+' (не вдалося створити вхід)');await writeDocs(ownDocs(u));DB.users.push(u);continue}
+  try{const b=FS.batch(),o=ownDocs(u);b.set(FS.collection('owners').doc(uid),{id:u.id});for(const k in o)b.set(FS.doc(k),o[k]);b.set(FS.collection('lg').doc(phK(u.phone)),{v:0});await b.commit();for(const k in o)LASTW[k]=JS(o[k]);DB.users.push(u);ok++;migLog('✅ '+esc(name))}
+  catch(e){bad.push(name+' (помилка запису)')}}
+ try{await SA.signOut()}catch(e){}
+ migLog(`<b>Готово.</b> Перенесено: ${ok}. Уже були: ${skip}.`+(bad.length?`<br>⚠️ Потребують уваги (${bad.length}): ${bad.map(esc).join(', ')}`:''));refresh()}
+const _acts12=actsTab;actsTab=function(){_acts12();if(!ADM)return;const w=document.querySelector('#app .top+div');if(w){w.insertAdjacentHTML('beforeend',tileH('<span style="font-size:24px">🔑</span>','Код відновлення','Для учня, що забув пароль','#d9822b','#f5b04c','admRc()'));w.insertAdjacentHTML('beforeend',tileH('<span style="font-size:24px">📦</span>','Перенести учнів','Зі старої бази або з резервної копії','#2a9d8f','#57cc99','migUI()'))}};
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// ---------- старт ----------
+badge=function(t){const v=document.querySelector('.ver');if(v)v.textContent='v1.2.0 · '+t};
+function fbBoot(){try{firebase.initializeApp(FBCFG);FA=firebase.auth();FS=firebase.firestore()}catch(e){return goOff()}
+ let first=true;
+ FA.onAuthStateChanged(async u=>{const f=first;first=false;if(BUSY||ADM)return;
+  if(!u){if(f||me){me=null;MY=null;clearLive();welcome()}return}
+  if(u.isAnonymous){MY={uid:u.uid,id:null,anon:1};startPub();if(f)welcome();return}
+  if(!MY||MY.uid!==u.uid){if(f)ldg();await myLoad(u)}})}
+let _isIn=false;try{_isIn=!!localStorage.getItem('fixin')}catch(e){}
+if(typeof firebase==='undefined'){goOff()}else{_isIn?ldg():welcome();fbBoot()}
+
 </script></body></html>
