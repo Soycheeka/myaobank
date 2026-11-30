@@ -677,15 +677,15 @@ DB.users=arr.filter(u=>u.id!=='fix');DB.fix=arr.find(u=>u.id==='fix')||DB.fix}
 function push(){if(!dbh||!ready)return;clearTimeout(pt);pt=setTimeout(async()=>{const o=docsOf();for(const k in o){if(last[k]===o[k])continue;last[k]=o[k];const[c,i]=k.split('/');try{await dbh.collection(c).doc(i).set({j:o[k]});rem[k]=o[k]}catch(e){delete last[k]}}pt=null},150)}
 function rebind(){if(ADM){me=DB.fix;if(realMe)realMe=DB.users.find(u=>u.id===realMe.id)||realMe}else if(me){me=DB.users.find(x=>x.id===me.id)||null}}
 function refresh(){rebind();if(!me)return;const o=$('#ov'),d=$('#dr');if((o&&o.classList.contains('on'))||(d&&d.classList.contains('on'))){const b=$('#bl');if(b)b.innerHTML=FX(fmt(card().bal));return}home()}
-function badge(t){const v=document.querySelector('.ver');if(v)v.textContent='v1.1.9 · '+t}
-badge('локально');
+function badge(t){const v=document.querySelector('.ver');if(v)v.textContent='v1.2.0 · '+t}
+badge('підключення…');
 (async()=>{try{const db=await fbInit();if(!db)return;
 for(const c of ['users','cards','meta']){const q=await db.collection(c).get();q.docs.forEach(d=>{const j=(d.data()||{}).j;if(j)rem[c+'/'+d.id]=j})}
 last={...rem};const loc=docsOf();for(const k in loc)if(!(k in rem))rem[k]=loc[k];
 build(rem);mig();dbh=db;ready=true;push();badge('спільна база 🟢');
 ['users','cards','meta'].forEach(c=>db.collection(c).onSnapshot(sn=>{sn.docChanges().forEach(ch=>{const k=c+'/'+ch.doc.id,j=(ch.doc.data()||{}).j;if(ch.type==='removed'){delete rem[k];delete last[k]}else if(j){rem[k]=j;last[k]=j}});if(!pt){build(rem);refresh()}}));
 if(!me){const u=DB.users.find(x=>x.id===localStorage.getItem('fixme'));if(u){me=u;home()}}else refresh()
-}catch(e){badge('локально')}})();
+}catch(e){}})();
 
 function age(d){const m=(d||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return 0;const n=new Date();let a=n.getFullYear()-+m[3];if(n.getMonth()+1<+m[2]||(n.getMonth()+1===+m[2]&&n.getDate()<+m[1]))a--;return a}
 const lbl=u=>u.owner?'Картка Власника':(a=>a<14?'Дитяча картка':a<18?'Підліткова картка':'Доросла картка')(age(u.dob));
@@ -1947,7 +1947,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 badge=function(t){const v=document.querySelector('.ver');if(v)v.textContent='v1.2.0 · '+t};
 function fbBoot(){try{firebase.initializeApp(FBCFG);FA=firebase.auth();FS=firebase.firestore()}catch(e){return goOff()}
  let first=true;
- FA.onAuthStateChanged(async u=>{const f=first;first=false;if(BUSY||ADM)return;
+ FA.onAuthStateChanged(async u=>{const f=first;first=false;if(!ADM&&!OFF)badge('захищена база 🟢');if(BUSY||ADM)return;
   if(!u){if(f||me){me=null;MY=null;clearLive();welcome()}return}
   if(u.isAnonymous){MY={uid:u.uid,id:null,anon:1};startPub();if(f)welcome();return}
   if(!MY||MY.uid!==u.uid){if(f)ldg();await myLoad(u)}})}
