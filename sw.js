@@ -1,9 +1,9 @@
-// Мяобанк — service worker v1.2.4b
+// Мяобанк — service worker v1.2.5
 // Сторінку завжди беремо свіжу з інтернету. Збережена копія — лише запасний варіант:
 // коли немає мережі або сайт тимчасово недоступний (наприклад, кілька хвилин під час оновлення).
 // Запити до Firebase і шрифтів не чіпаємо взагалі.
 // Основний і тестовий сайт живуть на одній адресі soycheeka.github.io, тому в кожного свій кеш.
-const VER = 'v1.2.4b';
+const VER = 'v1.2.5';
 const SCOPE = self.registration.scope;
 const CACHE = 'myaobank-' + VER + '@' + SCOPE;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
